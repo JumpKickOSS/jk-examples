@@ -22,7 +22,7 @@ java = 25
 
 [application]
 main     = "demo.App"
-assembly = true # also writes target/assembly-0.0.1-all.jar
+assembly = true # also writes target/assembly-0.0.1-SNAPSHOT-all.jar
 
 # Bundled into the fat jar — main hashes with it, so the jar cannot run without it.
 [dependencies]
@@ -43,8 +43,12 @@ Artifacts are **additive** — the thin jar is always written too:
 
 | Artifact | Size here | Contains |
 |----------|-----------|----------|
-| `target/assembly-0.0.1.jar` | 2,212 B | project classes only |
-| `target/assembly-0.0.1-all.jar` | 421,380 B | project classes **+** commons-codec |
+| `target/assembly-0.0.1-SNAPSHOT.jar` | 2,212 B | project classes only |
+| `target/assembly-0.0.1-SNAPSHOT-all.jar` | 421,380 B | project classes **+** commons-codec |
+
+Every build but a release names them for the next release's snapshot, `-SNAPSHOT` after the
+declared version; a release build (a clean checkout of the version's tag, `jk release`, `jk publish`)
+writes `assembly-0.0.1.jar` and `assembly-0.0.1-all.jar`.
 
 ## Run it
 
@@ -52,16 +56,16 @@ Output below is real, captured with `--no-ansi` so it pastes cleanly.
 
 ```console
 $ jk build -u
-jk: + Build > Build successful. Built target/assembly-0.0.1-all.jar - took 143ms
+jk: + Build > Build successful. Built target/assembly-0.0.1-SNAPSHOT-all.jar - took 143ms
 
 $ jk test -u
 + Test Successful: Passed 2 tests - took 47ms
 
 $ jk assemble -u          # same work, named for the packaging step
-jk: + Build > Build successful. Built target/assembly-0.0.1-all.jar - took 64ms
+jk: + Build > Build successful. Built target/assembly-0.0.1-SNAPSHOT-all.jar - took 64ms
 
 $ jk run -u
-jk: > Run > Executing `java -jar target/assembly-0.0.1-all.jar`
+jk: > Run > Executing `java -jar target/assembly-0.0.1-SNAPSHOT-all.jar`
 
 sha256(assembly-app) = 7b3f920f1dd85d7741b976d4c7e8a075fc6447c3fee820cec387b93ea7499e03
 ```
@@ -69,10 +73,10 @@ sha256(assembly-app) = 7b3f920f1dd85d7741b976d4c7e8a075fc6447c3fee820cec387b93ea
 `jk run` launches the fat jar itself. Standalone, with arguments, no classpath:
 
 ```console
-$ java -jar target/assembly-0.0.1-all.jar
+$ java -jar target/assembly-0.0.1-SNAPSHOT-all.jar
 sha256(assembly-app) = 7b3f920f1dd85d7741b976d4c7e8a075fc6447c3fee820cec387b93ea7499e03
 
-$ java -jar target/assembly-0.0.1-all.jar hello world
+$ java -jar target/assembly-0.0.1-SNAPSHOT-all.jar hello world
 sha256(hello world) = b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9
 ```
 
@@ -86,21 +90,21 @@ $ printf 'assembly' | sha256sum
 ## The dependency is really inside the jar
 
 ```console
-$ unzip -l target/assembly-0.0.1-all.jar | grep -E 'demo/App.class|DigestUtils.class'
+$ unzip -l target/assembly-0.0.1-SNAPSHOT-all.jar | grep -E 'demo/App.class|DigestUtils.class'
      1348  02-01-1980 00:00   demo/App.class
     15573  02-01-1980 00:00   org/apache/commons/codec/digest/DigestUtils.class
 
-$ unzip -l target/assembly-0.0.1-all.jar | grep -c 'org/apache/commons/codec/'
+$ unzip -l target/assembly-0.0.1-SNAPSHOT-all.jar | grep -c 'org/apache/commons/codec/'
 285
 ```
 
 Two things are deliberately **not** in there:
 
 ```console
-$ unzip -l target/assembly-0.0.1-all.jar | grep -c jspecify
+$ unzip -l target/assembly-0.0.1-SNAPSHOT-all.jar | grep -c jspecify
 0
 
-$ unzip -l target/assembly-0.0.1-all.jar | grep -c 'META-INF/versions'
+$ unzip -l target/assembly-0.0.1-SNAPSHOT-all.jar | grep -c 'META-INF/versions'
 0
 ```
 
@@ -115,7 +119,7 @@ The thin jar carries the same `Main-Class`, so it launches — and then cannot f
 it never bundled. This is the whole reason the fat jar exists:
 
 ```console
-$ java -jar target/assembly-0.0.1.jar
+$ java -jar target/assembly-0.0.1-SNAPSHOT.jar
 Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/commons/codec/digest/DigestUtils
 	at demo.App.describe(App.java:16)
 	at demo.App.main(App.java:11)
@@ -129,8 +133,8 @@ The thin jar is not broken — it is the artifact you publish, and its consumers
 commons-codec from the POM. It is only unusable *alone*.
 
 ```console
-$ unzip -l target/assembly-0.0.1.jar
-Archive:  target/assembly-0.0.1.jar
+$ unzip -l target/assembly-0.0.1-SNAPSHOT.jar
+Archive:  target/assembly-0.0.1-SNAPSHOT.jar
   Length      Date    Time    Name
 ---------  ---------- -----   ----
       122  02-01-1980 00:00   META-INF/MANIFEST.MF

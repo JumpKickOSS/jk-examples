@@ -12,10 +12,10 @@ Environments (dev / test / prod configuration) are **none** of these — that is
 configuration (env vars, config files, Spring profiles): build once, promote the same artifact.
 
 ```sh
-jk build && java -jar target/profiles-vs-variants-1.0.0-all.jar
+jk build && java -jar target/profiles-vs-variants-1.0.0-SNAPSHOT-all.jar
 jk build --profile strict
 jk tree --no-default-features     # (no dependencies): gson leaves with the json feature
-jk build --release && java -jar target/profiles-vs-variants-1.0.0-all.jar
+jk build --release && java -jar target/profiles-vs-variants-1.0.0-SNAPSHOT-all.jar
 jk guard
 ./run.sh                          # all of the above, then back to debug
 ```

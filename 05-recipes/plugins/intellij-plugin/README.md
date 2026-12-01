@@ -7,7 +7,7 @@ installs.
 
 ```sh
 jk build                     # compile against the pinned IntelliJ IDEA, run the tests in a headless IDE
-ls target/sort-lines-1.0.0.zip
+ls target/sort-lines-1.0.0-SNAPSHOT.zip
 ```
 
 Install it with **Settings → Plugins → ⚙ → Install Plugin from Disk…** and pick the zip.

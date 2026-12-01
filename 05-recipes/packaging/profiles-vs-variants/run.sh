@@ -2,7 +2,7 @@
 # One project, three axes: profile (how), feature (what capability), variant (which product).
 set -euo pipefail
 cd "$(dirname "$0")"
-JAR=target/profiles-vs-variants-1.0.0-all.jar
+JAR=target/profiles-vs-variants-1.0.0-SNAPSHOT-all.jar
 
 echo "=== debug (default variant), default features"
 jk build --skip-tests
