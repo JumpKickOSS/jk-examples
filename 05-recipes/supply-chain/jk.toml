@@ -24,8 +24,10 @@ commons-io = "commons-io:commons-io:2.13.0"
 [deny.sources]
 deny = ["jcenter.bintray.com", "repo.spring.io"]
 
+# GPL-2.0-with-classpath-exception is the licence of the Checker Framework's dataflow jars, which
+# [nullness] brings to the compiler (scope processor): nothing of theirs ships in the jar.
 [deny.licenses]
-allow = ["Apache-2.0", "MIT", "BSD-*", "EPL-2.0"]
+allow = ["Apache-2.0", "MIT", "BSD-*", "EPL-2.0", "GPL-2.0-with-classpath-exception"]
 
 # A reviewed advisory: reported, never counted, until the date says to look again.
 [audit]
