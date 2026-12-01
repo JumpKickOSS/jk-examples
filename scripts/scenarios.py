@@ -13,6 +13,8 @@ A manifest:
   check      = ["jk build", "jk guard"]
   dev        = true                 # also run under `jk dev` by jk's example-dev-smoke.sh
   dev-checks = ["/api/hello=hello"] # paths fetched through the first front door, with expected text
+  refused    = "…"                  # a jk that refuses the scenario on purpose says this: counted
+                                    # as refused as documented, not as failed
 
 `list --cadence nightly` selects every scenario a nightly runs: pr and nightly. `--have docker`
 admits scenarios whose needs are all available. Python 3.11+, standard library only.
@@ -27,7 +29,7 @@ import tomllib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CADENCES = ["pr", "nightly", "weekly", "manual"]
 NEEDS = {"docker", "android-sdk", "graalvm", "idle-host"}
-KEYS = {"cadence", "needs", "check", "dev", "dev-checks"}
+KEYS = {"cadence", "needs", "check", "dev", "dev-checks", "refused"}
 
 
 VERSION = re.compile(r"\d+(?:\.\d+)+(?:[.-][A-Za-z0-9]+)*")
@@ -80,6 +82,8 @@ def load(path):
         raise SystemExit(f"{path}: unknown needs {sorted(bad)}; known: {sorted(NEEDS)}")
     if not data.get("check"):
         raise SystemExit(f"{path}: check names no command")
+    if "refused" in data and not (isinstance(data["refused"], str) and data["refused"].strip()):
+        raise SystemExit(f"{path}: refused must be the text jk's refusal says")
     if data.get("dev-checks") and not data.get("dev"):
         raise SystemExit(f"{path}: dev-checks without dev = true")
     return data
@@ -105,9 +109,24 @@ def cmd_list(args):
 def cmd_check(args):
     d = (ROOT / args.dir).resolve()
     m = load(d / "scenario.toml")
+    refused = m.get("refused")
     for command in m["check"]:
         print(f"== {rel(d)}: {command}", flush=True)
-        if subprocess.run(["bash", "-c", command], cwd=d).returncode != 0:
+        if not refused:
+            code, said = subprocess.run(["bash", "-c", command], cwd=d).returncode, ""
+        else:
+            # Shown as it runs, and kept, to tell a documented refusal from a failure.
+            p = subprocess.Popen(["bash", "-c", command], cwd=d, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, text=True, errors="replace")
+            lines = []
+            for line in p.stdout:
+                sys.stdout.write(line)
+                lines.append(line)
+            code, said = p.wait(), "".join(lines)
+        if code != 0:
+            if refused and refused in said:
+                print(f"== {rel(d)}: refused as documented: {refused}", flush=True)
+                return 0
             print(f"!! {rel(d)}: `{command}` failed", file=sys.stderr)
             return 1
     return 0

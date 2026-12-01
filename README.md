@@ -203,7 +203,12 @@ needs   = ["docker"]                 # docker, android-sdk, graalvm, idle-host
 check   = ["jk build", "jk test -s integration", "jk guard"]
 dev     = true                       # also run under `jk dev` until its front doors answer
 dev-checks = ["/api/hello=hello"]    # fetched through the first front door
+refused = "…"                        # what a jk that refuses the scenario on purpose says: a run
+                                     # that stops with it is refused as documented, not failed
 ```
+
+The two Android scenarios declare `refused`: JumpKick 0.70.0 does not build Android (planned after
+its first release) and says so before any work; jk 0.60.0 and older build them.
 
 ```sh
 scripts/scenarios.py list --cadence nightly --have docker   # what a nightly with Docker runs

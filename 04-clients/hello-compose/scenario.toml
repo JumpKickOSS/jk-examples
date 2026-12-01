@@ -1,3 +1,6 @@
 cadence = "nightly"
 needs   = ["android-sdk"]
 check   = ["jk build", "jk guard"]
+# JumpKick 0.70.0 refuses Android on purpose (planned after its first release): a run that stops
+# with this text counts as refused as documented, not failed. jk 0.60.0 and older build it.
+refused = "Android is not built by this release of JumpKick"
