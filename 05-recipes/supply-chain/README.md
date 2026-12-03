@@ -21,8 +21,8 @@ jk build                     # lock-checked fetch, compile, tests, guards
 jk run -- src/test/resources/guests.csv
 jk audit                     # OSV advisories for the locked closure; reports the accepted one
 jk deny                      # the repository and licence policy against the lock
-jk publish -S -U             # dry run: writes target/sbom/csvjson-0.1.0.{cdx,spdx}.json
-unzip -p target/csvjson-0.1.0.jar META-INF/sbom/application.cdx.json
+../../scripts/publish-dry-run.sh   # jk publish -S -U as a release: target/sbom/csvjson-0.1.0.{cdx,spdx}.json
+unzip -p target/csvjson-0.1.0-SNAPSHOT.jar META-INF/sbom/application.cdx.json
 ```
 
 ## The accepted advisory

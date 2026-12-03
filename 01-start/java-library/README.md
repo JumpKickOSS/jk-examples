@@ -15,20 +15,18 @@ It starts from `jk new -t library` and adds what a release needs:
 
 ```sh
 jk build                 # jar, sources jar, javadoc jar, POM; runs the tests
-jk publish -S -U         # dry run: assemble the bundle and write the SBOMs; uploads nothing
-jk snapshot              # into the local repository as a -SNAPSHOT, for another project on this machine
+jk publish -S -U         # dry run at a clean checkout of tag v0.1.0: the bundle and the SBOMs; uploads nothing
+../../scripts/publish-dry-run.sh   # the same dry run anywhere else: a copy outside git is a release
 jk guard
 ```
 
-Another jk project on the same machine then depends on it like anything from Central:
+JumpKick 0.70.0 has no `jk snapshot` (jk 0.60's install into the local repository, for another
+project on this machine).
 
-```toml
-[dependencies]
-money = "dev.jkexamples:money:0.1.0-SNAPSHOT"
-```
-
-A real release is `jk publish -c -I -f <key>` to the Central Portal, signed; see jk's
-[publish docs](https://github.com/JumpKickOSS/jk/blob/main/docs/user/publish.md).
+Every build but a release names its outputs `-SNAPSHOT` (`money-0.1.0-SNAPSHOT.jar`), and `jk publish`
+refuses a tree that is not a clean checkout of the version's tag. A real release is `jk publish -R
+central` there, signed with `[publish] key-file`; see jk's
+[packaging docs](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/packaging.md).
 
 ## Teaches
 

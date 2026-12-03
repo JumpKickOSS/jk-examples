@@ -36,7 +36,7 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 | Dir | Language | Shows |
 |---|---|---|
 | `01-start/java-cli/` | Java | A plain CLI with no framework or plugin, plus core JVM AOT (`jk build --aot-cache`). |
-| `01-start/java-library/` | Java | A library packaged for release: sources and javadoc jars, a Central-ready POM from `[publish]`, `git.properties`, CycloneDX and SPDX SBOMs, `jk snapshot`, JSpecify. |
+| `01-start/java-library/` | Java | A library packaged for release: sources and javadoc jars, a Central-ready POM from `[publish]`, `git.properties`, CycloneDX and SPDX SBOMs, JSpecify. |
 | `01-start/java-workspace/` | Java | A framework-free three-module workspace: identity and versions declared once, `[export-dependencies]` vs `[dependencies]`, a contract test shared with `kind = "tests"`, `-m`, `--affected`. |
 | `01-start/kotlin-cli/` | Kotlin | Project-declared Kotlin compiler plugins (`[[kotlin-plugins]]`) via kotlinx-serialization. |
 | `01-start/kotlin-library/` | Kotlin | The `library` template as `jk new` writes it: sources and **Dokka** javadoc jars beside the jar, `git.properties` from `[build-info]`, the `library` guard pack, exact pins. |
@@ -167,14 +167,12 @@ benchmarks are not members.
 
 ## Running
 
-Prerequisite: a **current** JumpKick — scenarios track `jk` `main` closely; stale installed workers
-fail in confusing ways.
+Prerequisite: **JumpKick 0.70.0** or later. Every manifest and lock here is in its format (`jk
+migrate` wrote them from the Java-only jk's): jk 0.60 and earlier cannot build them.
 
 ```sh
-# release install
+# release install (`jk self update` moves an installed jk to the newest release)
 curl -fsSL https://jumpkick.build/install.sh | bash
-# or from a jk checkout (with a released jk on PATH): its client, engine and workers take over ~/.jk
-jk snapshot -S
 
 # then, in this repo:
 cd 01-start/java-cli && jk build && jk run

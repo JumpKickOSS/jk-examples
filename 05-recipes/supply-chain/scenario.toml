@@ -1,2 +1,2 @@
 cadence = "nightly"
-check   = ["jk build", "jk guard", "jk audit", "jk deny", "jk publish -S -U"]
+check   = ["jk build", "jk guard", "jk audit", "jk deny", "../../scripts/publish-dry-run.sh"]
