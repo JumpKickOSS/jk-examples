@@ -3,7 +3,7 @@
 name    = "example"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 common = { workspace = true }
 buffer = { workspace = true }
 transport = { workspace = true }
@@ -26,7 +26,7 @@ bcpkix-jdk15on = "1.70"
 bctls-jdk15on = "1.70"
 javax-activation = "1.2.0"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

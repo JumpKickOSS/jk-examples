@@ -1,28 +1,30 @@
 name    = "nia-core-analytics"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.core.analytics"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 compose     = true
 
-[variants.contentType.demo]
+[java.variants.contentType.demo]
 extra-src = ["src/demo/kotlin"]
 
-[variants.contentType.prod]
+[java.variants.contentType.prod]
 extra-src = ["src/prod/kotlin"]
 
-[platform-dependencies]
+[java.platform-dependencies]
 compose = "androidx.compose:compose-bom-alpha:2026.07.01"
 
-[dependencies]
+[java.dependencies]
 compose-runtime = "androidx.compose.runtime:runtime"
 hilt-android    = "2.60.1"
 
-[processor-dependencies]
+[java.processor-dependencies]
 hilt-compiler = "com.google.dagger:hilt-android-compiler:2.60.1"

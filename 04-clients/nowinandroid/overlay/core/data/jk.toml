@@ -1,16 +1,18 @@
 name    = "nia-core-data"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.core.data"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 
-[dependencies]
+[java.dependencies]
 nia-core-common        = { workspace = true }
 nia-core-database      = { workspace = true }
 nia-core-datastore     = { workspace = true }
@@ -21,5 +23,5 @@ nia-core-model         = { workspace = true }
 tracing-ktx = "1.3.0"
 hilt-android           = "2.60.1"
 
-[processor-dependencies]
+[java.processor-dependencies]
 hilt-compiler = "com.google.dagger:hilt-android-compiler:2.60.1"

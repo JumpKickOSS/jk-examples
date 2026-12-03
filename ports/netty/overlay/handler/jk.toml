@@ -5,10 +5,10 @@ name    = "handler"
 
 # OpenJdkSelfSignedCertGenerator reaches sun.security.x509, as Maven's compilerArgs and Mill's
 # javacOptions export it.
-[javac]
+[java.javac]
 args = ["--add-exports=java.base/sun.security.x509=ALL-UNNAMED"]
 
-[dependencies]
+[java.dependencies]
 common = { workspace = true }
 resolver = { workspace = true }
 buffer = { workspace = true }
@@ -16,7 +16,7 @@ transport = { workspace = true }
 transport-native-unix-common = { workspace = true }
 codec = { workspace = true }
 
-[provided-dependencies]
+[java.provided-dependencies]
 bcpkix-jdk15on = "1.70"
 bctls-jdk15on = "1.70"
 conscrypt-openjdk-uber = "2.5.2"
@@ -24,7 +24,7 @@ netty-tcnative-classes = "2.0.84.Final"
 alpn-api = "org.eclipse.jetty.alpn:alpn-api:1.1.2.v20150522"
 npn-api = "org.eclipse.jetty.npn:npn-api:1.1.1.v20141010"
 
-[test-dependencies]
+[java.test-dependencies]
 # Mill testModuleDeps = transport.test / Maven test-jar
 transport = { workspace = true, kind = "tests" }
 junit-jupiter-api = "5.14.3"

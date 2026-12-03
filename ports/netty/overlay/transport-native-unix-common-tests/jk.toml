@@ -3,14 +3,14 @@
 name    = "transport-native-unix-common-tests"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 transport = { workspace = true }
 transport-native-unix-common = { workspace = true }
 # The shared socket suites live under src/main, so Jupiter is a compile dependency (as in the POM).
 junit-jupiter-api = "5.14.3"
 junit-jupiter-engine = "5.14.3"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

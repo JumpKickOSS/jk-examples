@@ -3,7 +3,7 @@
 name    = "codec-http"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 brotli4j = "1.23.0"
 brotli4j-native-linux-x86_64 = "com.aayushatharva.brotli4j:native-linux-x86_64:1.23.0"
 jzlib = "1.1.3"
@@ -13,11 +13,11 @@ transport = { workspace = true }
 codec = { workspace = true }
 handler = { workspace = true }
 
-[provided-dependencies]
+[java.provided-dependencies]
 jzlib = "1.1.3"
 brotli4j = "1.23.0"
 
-[test-dependencies]
+[java.test-dependencies]
 # Mill testModuleDeps = transport.test / Maven test-jar
 transport = { workspace = true, kind = "tests" }
 junit-jupiter-api = "5.14.3"

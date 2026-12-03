@@ -3,12 +3,12 @@
 name    = "codec-haproxy"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 buffer = { workspace = true }
 transport = { workspace = true }
 codec = { workspace = true }
 
-[test-dependencies]
+[java.test-dependencies]
 # Mill testModuleDeps = transport.test / Maven test-jar
 transport = { workspace = true, kind = "tests" }
 junit-jupiter-api = "5.14.3"

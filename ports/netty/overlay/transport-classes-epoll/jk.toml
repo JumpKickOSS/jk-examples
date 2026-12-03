@@ -3,13 +3,13 @@
 name    = "transport-classes-epoll"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 common = { workspace = true }
 buffer = { workspace = true }
 transport = { workspace = true }
 transport-native-unix-common = { workspace = true }
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

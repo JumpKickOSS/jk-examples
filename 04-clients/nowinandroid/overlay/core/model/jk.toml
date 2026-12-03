@@ -1,8 +1,10 @@
 name    = "nia-core-model"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[dependencies]
+[java.dependencies]
 kotlinx-datetime = "0.6.1"

@@ -1,10 +1,12 @@
 name    = "nia-app"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid"
 compile-sdk = 36
 min-sdk     = 24
@@ -12,28 +14,28 @@ hilt        = true
 compose     = true
 build-config = true
 
-[android.signing.release]
+[java.android.signing.release]
 store-file     = "env:RELEASE_KEYSTORE"
 store-password = "env:RELEASE_STORE_PASSWORD"
 key-alias      = "upload"
 key-password   = "env:RELEASE_KEY_PASSWORD"
 
-[variants.build-type.release.android]
+[java.variants.build-type.release.android]
 proguard-files = ["proguard-rules.pro", "jk-missing-rules.pro"]
 signing        = "release"
 
-[variants.contentType.demo.android]
+[java.variants.contentType.demo.android]
 application-id-suffix = ".demo"
 
-[variants.contentType.prod]
+[java.variants.contentType.prod]
 
-[[kotlin-plugins]]
+[[java.kotlin-plugins]]
 coordinate = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable"
 
-[platform-dependencies]
+[java.platform-dependencies]
 compose = "androidx.compose:compose-bom-alpha:2026.07.01"
 
-[dependencies]
+[java.dependencies]
 nia-feature-interests-api = { workspace = true }
 nia-feature-interests-impl = { workspace = true }
 nia-feature-foryou-api    = { workspace = true }
@@ -72,5 +74,5 @@ kotlinx-serialization-json = "1.8.0"
 coroutines-guava  = "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.10.1"
 profileinstaller  = "1.4.1"
 
-[processor-dependencies]
+[java.processor-dependencies]
 hilt-compiler = "com.google.dagger:hilt-android-compiler:2.60.1"

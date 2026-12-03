@@ -1,20 +1,22 @@
 name    = "nia-core-ui"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.core.ui"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 compose     = true
 
-[platform-dependencies]
+[java.platform-dependencies]
 compose = "androidx.compose:compose-bom-alpha:2026.07.01"
 
-[dependencies]
+[java.dependencies]
 metrics              = "androidx.metrics:metrics-performance:1.0.0-beta01"
 kotlinx-datetime     = "0.6.1"
 nia-core-analytics   = { workspace = true }

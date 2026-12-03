@@ -5,13 +5,15 @@
 # Applied by setup.sh over a clean Netty checkout. Sources stay upstream.
 
 name    = "netty-parent"
-group   = "io.netty"
 version = "4.1.139.Final"
+
+[java]
+group   = "io.netty"
 # Netty Maven/Mill use -source/-target 1.8; jk compiles the same sources at release 25
-java    = 25
+version = 25
 
 [workspace]
-modules = [
+members = [
     "common",
     "buffer",
     "resolver",
@@ -56,8 +58,8 @@ modules = [
 
 # Netty's parent POM manages slf4j-api for every module; without it logback and metrics-core
 # would pull 1.7.32 / 1.7.36 beside the 1.7.30 common declares.
-[managed-dependencies]
+[java.managed-dependencies]
 slf4j-api = "org.slf4j:slf4j-api:1.7.30"
 
-[repositories]
+[java.repositories]
 central = "https://repo.maven.apache.org/maven2/"

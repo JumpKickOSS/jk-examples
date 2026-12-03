@@ -3,13 +3,13 @@
 name    = "transport-blockhound-tests"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 transport = { workspace = true }
 handler = { workspace = true }
 resolver-dns = { workspace = true }
 blockhound = "1.0.16.RELEASE"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

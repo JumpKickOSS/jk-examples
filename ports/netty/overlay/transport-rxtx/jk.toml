@@ -3,12 +3,12 @@
 name    = "transport-rxtx"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 buffer = { workspace = true }
 transport = { workspace = true }
 rxtx = "org.rxtx:rxtx:2.1.7"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

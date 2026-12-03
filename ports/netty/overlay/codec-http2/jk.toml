@@ -3,7 +3,7 @@
 name    = "codec-http2"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 brotli4j = "1.23.0"
 common = { workspace = true }
 buffer = { workspace = true }
@@ -12,10 +12,10 @@ codec = { workspace = true }
 handler = { workspace = true }
 codec-http = { workspace = true }
 
-[provided-dependencies]
+[java.provided-dependencies]
 brotli4j = "1.23.0"
 
-[test-dependencies]
+[java.test-dependencies]
 # Mill testModuleDeps = transport.test / Maven test-jar
 transport = { workspace = true, kind = "tests" }
 junit-jupiter-api = "5.14.3"
@@ -42,5 +42,5 @@ brotli4j-native-windows-x86_64 = "com.aayushatharva.brotli4j:native-windows-x86_
 
 # The HPACK tests size dynamic tables at the 4 GiB protocol maximum (a ~512 MiB entry array each),
 # several at once under Netty's parallel Jupiter config.
-[test]
+[java.test]
 jvm-args = ["-Xmx2g"]

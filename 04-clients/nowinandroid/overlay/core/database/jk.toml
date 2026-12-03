@@ -1,26 +1,28 @@
 name    = "nia-core-database"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.core.database"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 
-[build]
+[java.build]
 # Room auto-migrations read the committed schema JSONs (AGP: room.schemaDirectory).
 ksp-options = ["room.schemaLocation=schemas"]
 
-[dependencies]
+[java.dependencies]
 kotlinx-datetime = "0.6.1"
 nia-core-model   = { workspace = true }
 room-runtime     = "2.8.4"
 room-ktx         = "2.8.4"
 hilt-android     = "2.60.1"
 
-[processor-dependencies]
+[java.processor-dependencies]
 room-compiler = "2.8.4"
 hilt-compiler = "com.google.dagger:hilt-android-compiler:2.60.1"

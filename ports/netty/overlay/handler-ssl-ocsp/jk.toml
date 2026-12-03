@@ -3,14 +3,14 @@
 name    = "handler-ssl-ocsp"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 codec-http = { workspace = true }
 transport = { workspace = true }
 resolver-dns = { workspace = true }
 bcpkix-jdk15on = "1.70"
 bctls-jdk15on = "1.70"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

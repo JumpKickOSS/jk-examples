@@ -1,11 +1,13 @@
 name    = "nia"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
 [workspace]
-modules = [
+members = [
     "core/model",
     "core/common",
     "core/datastore-proto",
@@ -35,6 +37,6 @@ modules = [
     "app",
 ]
 
-[repositories]
+[java.repositories]
 central = "https://repo.maven.apache.org/maven2/"
 google  = "https://dl.google.com/dl/android/maven2/"

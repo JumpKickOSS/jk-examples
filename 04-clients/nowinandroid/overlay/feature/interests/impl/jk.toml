@@ -1,23 +1,25 @@
 name    = "nia-feature-interests-impl"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.feature.interests.impl"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 compose     = true
 
-[[kotlin-plugins]]
+[[java.kotlin-plugins]]
 coordinate = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable"
 
-[platform-dependencies]
+[java.platform-dependencies]
 compose = "androidx.compose:compose-bom-alpha:2026.07.01"
 
-[dependencies]
+[java.dependencies]
 nia-core-ui = { workspace = true }
 nia-core-designsystem = { workspace = true }
 lifecycle-rt-compose = "androidx.lifecycle:lifecycle-runtime-compose:2.11.0"
@@ -36,5 +38,5 @@ adaptive-layout   = "androidx.compose.material3.adaptive:adaptive-layout"
 adaptive-nav        = "androidx.compose.material3.adaptive:adaptive-navigation"
 adaptive-nav3       = "androidx.compose.material3.adaptive:adaptive-navigation3"
 nia-core-data = { workspace = true }
-[processor-dependencies]
+[java.processor-dependencies]
 hilt-compiler = "com.google.dagger:hilt-android-compiler:2.60.1"

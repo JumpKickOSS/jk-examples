@@ -3,7 +3,7 @@
 name    = "microbench"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 handler = { workspace = true }
 codec-http = { workspace = true }
 codec-http2 = { workspace = true }
@@ -18,7 +18,7 @@ jmh-core = "org.openjdk.jmh:jmh-core:1.36"
 jmh-generator-annprocess = "org.openjdk.jmh:jmh-generator-annprocess:1.36"
 agrona = "org.agrona:Agrona:0.5.1"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

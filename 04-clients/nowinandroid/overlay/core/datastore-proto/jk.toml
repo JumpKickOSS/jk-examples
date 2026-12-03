@@ -1,14 +1,16 @@
 name    = "nia-core-datastore-proto"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[protobuf]
+[java.protobuf]
 version = "4.29.2"
 src     = "src/main/proto"
 lite    = true
 kotlin  = true
 
-[dependencies]
+[java.dependencies]
 protobuf-kotlin-lite = "4.29.2"

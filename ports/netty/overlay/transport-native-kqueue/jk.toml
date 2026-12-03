@@ -3,7 +3,7 @@
 name    = "transport-native-kqueue"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 transport-native-unix-common-tests = { workspace = true }
 testsuite = { workspace = true }
 common = { workspace = true }
@@ -12,7 +12,7 @@ transport = { workspace = true }
 transport-native-unix-common = { workspace = true }
 transport-classes-kqueue = { workspace = true }
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

@@ -1,27 +1,29 @@
 name    = "nia-core-navigation"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.core.navigation"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 compose     = true
 
-[[kotlin-plugins]]
+[[java.kotlin-plugins]]
 coordinate = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable"
 
-[platform-dependencies]
+[java.platform-dependencies]
 compose = "androidx.compose:compose-bom-alpha:2026.07.01"
 
-[dependencies]
+[java.dependencies]
 navigation3-runtime  = "1.2.0"
 savedstate-compose   = "1.4.0"
 lifecycle-vm-nav3    = "androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0"
 kotlinx-serialization-json   = "1.8.0"
 hilt-android         = "2.60.1"
-[processor-dependencies]
+[java.processor-dependencies]
 hilt-compiler = "com.google.dagger:hilt-android-compiler:2.60.1"

@@ -3,12 +3,12 @@
 name    = "resolver-dns-native-macos"
 # group/version/java inherit from workspace root
 
-[dependencies]
+[java.dependencies]
 resolver = { workspace = true }
 resolver-dns = { workspace = true }
 resolver-dns-classes-macos = { workspace = true }
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter-api = "5.14.3"
 junit-jupiter-params = "5.14.3"
 junit-jupiter-engine = "5.14.3"

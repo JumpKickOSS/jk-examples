@@ -1,16 +1,18 @@
 name    = "nia-core-domain"
-group   = "com.google.samples.apps.nowinandroid"
 version = "0.1.0"
-java    = 21
+
+[java]
+group   = "com.google.samples.apps.nowinandroid"
+version = 21
 kotlin  = "2.4.20"
 
-[android]
+[java.android]
 namespace   = "com.google.samples.apps.nowinandroid.core.domain"
 compile-sdk = 36
 min-sdk     = 24
 library     = true
 
-[dependencies]
+[java.dependencies]
 nia-core-data  = { workspace = true }
 nia-core-model = { workspace = true }
 javax-inject   = "1"
