@@ -2,19 +2,21 @@
 # Groovy calls the Java record and Java calls the Groovy class. Spock specs run on the JUnit Platform.
 
 name    = "groovy-cli"
-group   = "dev.jkexamples"
 version = "0.1.0"
-java    = 25
+
+[java]
+group   = "dev.jkexamples"
+version = 25
 groovy  = "6.0.0"
 
-[application]
+[java.application]
 main = "dev.jkexamples.tally.Main"
 
-[dependencies]
+[java.dependencies]
 groovy-cli-picocli = "org.apache.groovy:groovy-cli-picocli:6.0.0"
 groovy-json        = "org.apache.groovy:groovy-json:6.0.0"
 
-[test-dependencies]
+[java.test-dependencies]
 spock-core = "org.spockframework:spock-core:2.5-groovy-6.0"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -40,4 +42,4 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

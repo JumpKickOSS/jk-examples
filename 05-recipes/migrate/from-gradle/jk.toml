@@ -1,7 +1,9 @@
-group    = "dev.jkexamples"
 name     = "wordfreq"
 version  = "0.1.0"
-java     = 25
+
+[java]
+group    = "dev.jkexamples"
+version  = 25
 
 [workspace]
-modules = ["app", "core"]
+members = ["app", "core"]

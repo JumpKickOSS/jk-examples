@@ -1,19 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:c0c12aaf35baf6c035cffa22798f56e7e911fdd25a0ad51a7164be879613d50b"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:quarkus"
+root = "."
+sha256 = "0872f75648e4464cc170cabd6846ae55fc50aae6cc3c3800776d65b87d2e6347"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "211fb66b21439a02e69e9cffedfb094b7bd43712c91fc88c2c3833a7c7a7dee1"
-project-id = "be896323bf758a01a0ca68a83a3b9a1a"
-
-[jdk]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [native]
 metadata-repository = "1.1.19"
@@ -1005,9 +1009,6 @@ deps = [
   "io.quarkus:quarkus-core:jar:@3.40.1.2",
   "org.flywaydb:flyway-database-postgresql:jar:@12.0.0",
 ]
-added-by = [
-  "io.quarkus:quarkus-jdbc-postgresql when io.quarkus:quarkus-flyway",
-]
 
 [[artifact]]
 name     = "io.quarkus:quarkus-flyway:jar:"
@@ -1151,7 +1152,6 @@ licenses = ["Apache-2.0"]
 deps = [
   "io.quarkus:quarkus-agroal:jar:@3.40.1.2",
   "io.quarkus:quarkus-arc:jar:@3.40.1.2",
-  "io.quarkus:quarkus-flyway-postgresql:jar:@3.40.1.2",
   "org.postgresql:postgresql:jar:@42.7.13",
 ]
 
@@ -3867,16 +3867,6 @@ deps = [
   "io.smallrye.common:smallrye-common-ref:jar:@2.19.0",
 ]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:quarkus"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:8af05412c7e35617cd17bdc4c5f4cd8ef32c768e21547fda2a9b7cd06dba56e6"
-
-[[plugin]]
-coordinate = "cc.jumpkick:jk-quarkus"
-version    = "0.53.0"
-
 [[tool]]
 coordinate = "aopalliance:aopalliance"
 version    = "1.0"
@@ -4356,14 +4346,14 @@ checksum   = "sha256:44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf0
 
 [[tool]]
 resolved-by = "quarkus/deployment"
-plugin      = "quarkus 1.0.0 jk 0.53.0 jar 7c50db907a364d11"
-inputs      = "sha256:bba4fdca84f1d25bf8bfdb565c5ca1bdebaf301f536ee20e923c15d5265a794e"
+plugin      = "quarkus 1.0.0 jk 0.70.0 jar c7f05d60d9815bbe"
+inputs      = "sha256:9e99c80d692a40e5f80e5233f9e18a85969f468e12944c191453e9addac7e9bb"
 files = [
   "com.aayushatharva.brotli4j:brotli4j-parent:1.24.0!pom sha256:7f4f1dfa0bd70d26a1ecee6338595708b0d6f1711c2bb81520d3d4c94634f76f",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0 sha256:cd0ac4425d2c8449723c93d66ec4379faf1093eb6609ede83e49947f90a772e8",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0!pom sha256:9ac294e9b245a630307bb4678d8cac54fd6348e6c52629eac8d8334e1c3550ea",
-  "com.aayushatharva.brotli4j:native-osx-aarch64:1.24.0 sha256:e005668daaf6dfaa1d23b6960ab0256ca989e536c1925c4e6478769841f89aad",
-  "com.aayushatharva.brotli4j:native-osx-aarch64:1.24.0!pom sha256:6bd67e867c0b92bb52bd022da7404a3b4ccccd0355e610e184dd5b8694b58848",
+  "com.aayushatharva.brotli4j:native-linux-x86_64:1.24.0 sha256:49e5c5bcefb2d4247d3a2859d15ae90086b4c4089e08f2a560b8ac011e61ab06",
+  "com.aayushatharva.brotli4j:native-linux-x86_64:1.24.0!pom sha256:54477ab590d14aa72cfc4def9d985966b3385d4ef09fbde1ae19ed60216c63d1",
   "com.aayushatharva.brotli4j:natives:1.24.0!pom sha256:fb9fb9fdb4206e80fec22c1b5a101f9f09a3b2fea27636f27f86caaa32effd3a",
   "com.aayushatharva.brotli4j:service:1.24.0 sha256:2fee8a977d617c4904f3260eca8a294927ec5364026478f82014484e96e8bfa5",
   "com.aayushatharva.brotli4j:service:1.24.0!pom sha256:1f4c593821803c7fcabb8c85213ac8b0ae12c29c8ef3fe34303302aa60d2c9cc",
@@ -5182,16 +5172,16 @@ files = [
 
 [[tool]]
 resolved-by = "quarkus/test-deployment"
-plugin      = "quarkus 1.0.0 jk 0.53.0 jar 7c50db907a364d11"
-inputs      = "sha256:2b836b644fbb79d0c8317b005c652af7b9f61be7f9630e52da2aba0d6f070ede"
+plugin      = "quarkus 1.0.0 jk 0.70.0 jar c7f05d60d9815bbe"
+inputs      = "sha256:7d57354d04ff4738d712bd4dd0da937ed1da950ac3b3a43ba73d28ba86e1decd"
 files = [
   "aopalliance:aopalliance:1.0 sha256:0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08",
   "aopalliance:aopalliance:1.0!pom sha256:26e82330157d6b844b67a8064945e206581e772977183e3e31fec6058aa9a59b",
   "com.aayushatharva.brotli4j:brotli4j-parent:1.24.0!pom sha256:7f4f1dfa0bd70d26a1ecee6338595708b0d6f1711c2bb81520d3d4c94634f76f",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0 sha256:cd0ac4425d2c8449723c93d66ec4379faf1093eb6609ede83e49947f90a772e8",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0!pom sha256:9ac294e9b245a630307bb4678d8cac54fd6348e6c52629eac8d8334e1c3550ea",
-  "com.aayushatharva.brotli4j:native-osx-aarch64:1.24.0 sha256:e005668daaf6dfaa1d23b6960ab0256ca989e536c1925c4e6478769841f89aad",
-  "com.aayushatharva.brotli4j:native-osx-aarch64:1.24.0!pom sha256:6bd67e867c0b92bb52bd022da7404a3b4ccccd0355e610e184dd5b8694b58848",
+  "com.aayushatharva.brotli4j:native-linux-x86_64:1.24.0 sha256:49e5c5bcefb2d4247d3a2859d15ae90086b4c4089e08f2a560b8ac011e61ab06",
+  "com.aayushatharva.brotli4j:native-linux-x86_64:1.24.0!pom sha256:54477ab590d14aa72cfc4def9d985966b3385d4ef09fbde1ae19ed60216c63d1",
   "com.aayushatharva.brotli4j:natives:1.24.0!pom sha256:fb9fb9fdb4206e80fec22c1b5a101f9f09a3b2fea27636f27f86caaa32effd3a",
   "com.aayushatharva.brotli4j:service:1.24.0 sha256:2fee8a977d617c4904f3260eca8a294927ec5364026478f82014484e96e8bfa5",
   "com.aayushatharva.brotli4j:service:1.24.0!pom sha256:1f4c593821803c7fcabb8c85213ac8b0ae12c29c8ef3fe34303302aa60d2c9cc",
@@ -6167,10 +6157,4 @@ files = [
   "org.yaml:snakeyaml:2.6!pom sha256:2773b0e948964d21e37b0e1dcf39025e627b873e0ce6aa2a47e23c374303e0c4",
   "tools.jackson:jackson-bom:3.0.2!pom sha256:8ff9e60dad555f731a751f2148f568dfa86116964f9e87d238e2ba9b57c8d1f4",
 ]
-
-[[module]]
-path    = "."
-group   = "dev.jkexamples"
-name    = "quarkus-rest"
-version = "0.1.0"
-java    = 25
+'''

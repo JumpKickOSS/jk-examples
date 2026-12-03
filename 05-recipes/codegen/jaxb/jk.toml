@@ -3,24 +3,26 @@
 # the preset fetches it at the [jaxb] version.
 
 name    = "jaxb-orders"
-group   = "com.acme"
 version = "1.0.0"
-java    = 25
 
-[application]
+[java]
+group   = "com.acme"
+version = 25
+
+[java.application]
 main = "com.acme.Main"
 
 # One package for every generated class (-p) in place of the schema's namespace-derived one.
 # `version` is the xjc release, written out so it moves with jaxb-runtime below.
-[jaxb]
+[java.jaxb]
 version = "4.0.9"
 package = "com.acme.order"
 
-[dependencies]
+[java.dependencies]
 jakarta-xml-bind-api = "4.0.5"    # the generated classes' annotations
 jaxb-runtime         = "4.0.9"    # the JAXB implementation at run time, on xjc's line
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter = "6.1.3"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -46,6 +48,6 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]
 # The generated classes (com.acme.order) are written by the codegen plugin and carry no nullness annotations.
 exclude = ["com.acme.order"]

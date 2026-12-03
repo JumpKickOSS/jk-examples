@@ -1,22 +1,24 @@
+name    = "hotel-reservations"
+version = "0.1.0"
+
+[java]
 # Kestrel & Vine Hotels — a hotel reservation system built the way a production service is built:
 # a Spring Boot 4 backend in four modules under backend/, an Angular front end under frontend/,
 # PostgreSQL 18 with Flyway migrations, jOOQ generated from those migrations, and an OCI image.
 
 group   = "dev.jkexamples.hotel"
-name    = "hotel-reservations"
-version = "0.1.0"
-java    = 25
+version = 25
 
 [workspace]
-modules = ["backend/contract", "backend/core", "backend/service", "backend/rest", "frontend"]
+members = ["backend/contract", "backend/core", "backend/service", "backend/rest", "frontend"]
 
 # Spring Boot's BOM governs every member: versionless starters and their libraries resolve to
 # the release below, and rest's [spring-boot] table pins the same release for the Boot jar.
-[platform-dependencies]
+[java.platform-dependencies]
 spring-boot-dependencies = "4.1.2"
 
 # One version of each shared library, for every member that says `<name>.workspace = true`.
-[workspace.dependencies]
+[workspace.java.dependencies]
 jspecify          = "1.0.1"
 mapstruct         = "org.mapstruct:mapstruct:1.6.3"
 mapstruct-processor = "org.mapstruct:mapstruct-processor:1.6.3"

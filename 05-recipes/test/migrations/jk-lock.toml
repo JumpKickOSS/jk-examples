@@ -1,15 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:c79a0b0df4f1463a70b64f5b941f0f5fd3535a1a0251de79d4834f88bfc353b8"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "1b5781aa29270c472c17596f8198b30db83fb54cf4de0cb19aa28a73077e2030"
-project-id = "16c8490ded88094175fac325cc2f89af"
-
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
 
 [[artifact]]
 name     = "com.fasterxml.jackson.core:jackson-annotations:jar:"
@@ -688,16 +696,4 @@ source   = "central+https://repo.maven.apache.org/maven2/"
 checksum = "sha256:c8f7a98e7394adda02f6317249710e4d1b4c7a25aa8c7eace0c2eea52eb8bf85"
 scopes   = ["main"]
 licenses = ["Apache-2.0"]
-
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
-
-[[module]]
-path    = "."
-group   = "com.acme"
-name    = "migrations"
-version = "1.0.0"
-java    = 25
+'''

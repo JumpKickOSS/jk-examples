@@ -1,6 +1,8 @@
+pack = "node"
 name = "storefront"
 
-node = 24
+[node]
+version = 24
 
 # next.config.ts bakes API_ORIGIN into the standalone server's /api rewrite at `next build`. A node
 # build sees only the variables its module declares, so it is declared here; unset, the build uses

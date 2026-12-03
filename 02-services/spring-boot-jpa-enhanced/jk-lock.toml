@@ -1,19 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:47da314d9109b4d42db04834ab289dd117d12b5c21086a9627039fe74ba30643"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:spring"
+root = "."
+sha256 = "966d45ff40aec3e1ada772b2ed59184e1483a68a5d3adb1b6278cf42e513c96b"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "5aef073cf2bab170368e1f6e564a65f12dd948ab573a1475cbf83805554193b9"
-project-id = "eea17dad9eb880d1d118822f8381b691"
-
-[jdk]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [[artifact]]
 name     = "ch.qos.logback:logback-classic:jar:"
@@ -1376,20 +1380,6 @@ deps = [
   "tools.jackson.core:jackson-core:jar:@3.1.7",
 ]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:spring"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:d44d48187a38fcca54f5a2877908702e4ff6307bd614fac4e7ab079efbc16274"
-
-[[plugin]]
-coordinate = "cc.jumpkick:jk-hibernate"
-version    = "0.53.0"
-
-[[plugin]]
-coordinate = "cc.jumpkick:jk-spring-boot"
-version    = "0.53.0"
-
 [[tool]]
 coordinate = "org.springframework.boot:spring-boot-jarmode-tools"
 version    = "4.1.2"
@@ -1399,10 +1389,4 @@ checksum   = "sha256:a0d9e74c09c81f2c8e096bc856f327605a34df2209e5cf6884351170c6a
 coordinate = "org.springframework.boot:spring-boot-loader"
 version    = "4.1.2"
 checksum   = "sha256:fa8195ba5c3e0f28e3db48492ad95881dd3204c5178098c9a006253c1b6766e9"
-
-[[module]]
-path    = "."
-group   = "dev.jkexamples"
-name    = "journal"
-version = "0.1.0"
-java    = 25
+'''

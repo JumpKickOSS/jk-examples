@@ -1,19 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:efb3003ffe7aae344729fda5db5400d45dac63fff2521ad5c63e62e1fd42dbb2"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "8f3fedb4f317261a0098eb1fefd755243c4227b6d798d5c0ac98c5190c5ffc7a"
-project-id = "de7c603bc95aa19e9bbd5acec439a53b"
-
-[jdk]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [[artifact]]
 name     = "com.github.ben-manes.caffeine:caffeine:jar:"
@@ -407,16 +411,15 @@ deps = [
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
+[[tool]]
+coordinate = "org.apache.groovy:groovy"
+version    = "6.0.0"
+checksum   = "sha256:6bcbec490ac1ade0dca6566dca9d02897cbb8fc31ee4008e950451aa83b1ac76"
 
-[[module]]
-path    = "."
-group   = "dev.jkexamples"
-name    = "groovy-cli"
-version = "0.1.0"
-java    = 25
-groovy  = "6.0.0"
+[[tool]]
+coordinate = "org.apache.groovy:groovy"
+version    = "6.0.0"
+closure = [
+  "org.apache.groovy:groovy:6.0.0",
+]
+'''

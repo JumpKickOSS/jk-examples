@@ -2,26 +2,28 @@
 # packaged as the zip an IDE installs from disk (target/sort-lines-1.0.0.zip).
 
 name    = "sort-lines"
-group   = "dev.jkexamples"
 version = "1.0.0"
-java    = 25
 
-[intellij]
+[java]
+group   = "dev.jkexamples"
+version = 25
+
+[java.intellij]
 version   = "262.11879.100"        # IntelliJ IDEA Community; its About dialog shows IC- and this build
 libraries = ["platform:ide-impl"]   # the platform modules the code compiles against
 
-[repositories.jetbrains]
+[java.repositories.jetbrains]
 url    = "https://www.jetbrains.com/intellij-repository/releases"
 groups = ["com.jetbrains.intellij.*"]
 
 # The one platform dependency in neither Central nor the repository above.
-[repositories.ij-deps]
+[java.repositories.ij-deps]
 url    = "https://packages.jetbrains.team/maven/p/ij/intellij-dependencies"
 groups = ["org.jetbrains.intellij.deps.fastutil"]
 
 # The platform's test bases (BasePlatformTestCase) are JUnit 3 TestCase classes. Declaring JUnit 4
 # makes jk add the JUnit Vintage engine, which runs them as they are written.
-[test-dependencies]
+[java.test-dependencies]
 junit = "junit:junit:4.13.2"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -47,4 +49,4 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

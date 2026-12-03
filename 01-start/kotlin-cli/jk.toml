@@ -3,19 +3,21 @@
 # reference to the generated serializer IS the validation.
 
 name    = "serialization-cli"
-group   = "dev.jkharness"
 version = "1.0.0"
-java    = 25
+
+[java]
+group   = "dev.jkharness"
+version = 25
 kotlin  = "2.4.21"
 
-[application]
+[java.application]
 main = "dev.jkharness.ser.MainKt"
 
 # No version: the plugin rides the resolved Kotlin compiler version.
-[[kotlin-plugins]]
+[[java.kotlin-plugins]]
 coordinate = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable"
 
-[dependencies]
+[java.dependencies]
 kotlinx-serialization-json = "1.12.0"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in

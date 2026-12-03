@@ -1,22 +1,24 @@
-group    = "dev.jkexamples"
 name     = "ledger"
 version  = "0.1.0"
 description = "Sums a CSV ledger by account."
-java     = 25
 
-[application]
+[java]
+group    = "dev.jkexamples"
+version  = 25
+
+[java.application]
 main       = "dev.jkexamples.ledger.Ledger"
 
-[platform-dependencies]
+[java.platform-dependencies]
 junit-bom = "org.junit:junit-bom:6.1.3"
 
-[dependencies]
+[java.dependencies]
 commons-csv = "1.14.1"
 slf4j-api = "2.0.20"
 
-[runtime-dependencies]
+[java.runtime-dependencies]
 slf4j-simple = "2.0.20"
 
-[test-dependencies]
+[java.test-dependencies]
 assertj-core = "3.27.7"
 junit-jupiter = "managed"

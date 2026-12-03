@@ -1,15 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:93700947aaace9090de69a85ec76ad2f567513da2f1c763b316f1c1b1b9b3de6"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "a0db93383755c4439f507ce00bafd28ce9dd85c3d451a8bfc1908ff9df0ae6e7"
-project-id = "bcaabb66b208fbc95c65c8f546429dee"
-
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
 
 [[artifact]]
 name     = "com.fasterxml.jackson.core:jackson-annotations:jar:"
@@ -500,16 +508,6 @@ checksum = "sha256:cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105
 scopes   = ["main"]
 licenses = ["MIT"]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
-
-[[plugin]]
-coordinate = "cc.jumpkick:jk-generator"
-version    = "0.53.0"
-
 [[tool]]
 coordinate = "com.fasterxml.jackson.core:jackson-annotations"
 version    = "2.18.3"
@@ -659,10 +657,4 @@ checksum   = "sha256:1dee0481072d19c929b623e155e14d2f6085dc011529a0a0dbefc84cf57
 coordinate = "org.slf4j:slf4j-api"
 version    = "1.7.30"
 checksum   = "sha256:cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57"
-
-[[module]]
-path    = "."
-group   = "com.acme"
-name    = "dgs-codegen"
-version = "1.0.0"
-java    = 25
+'''

@@ -1,16 +1,16 @@
-version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
-resolution-algorithm = "pubgrub-v1"
-kotlin = "2.4.21"
-jk-min = "0.52.0"
-manifests-sha256 = "51e4ab54aa2c1a0355c93520e932a8ab36570f2c073cbe645f65d7926f69a85c"
-project-id = "ffceeec595e8e3ef757bf9eb8316f4c9"
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
+[inputs]
+java = "sha256:d564c89c6b31efd7d6b903d3b004ff7d450a655977f95beec0186e6c426e0f97"
+
+[pack.java]
+
+[pack.java.members]
+"." = '''
+version = 1
+generated-by = "jk 0.70.0"
+resolution-algorithm = "pubgrub-v1"
+jk-min = "0.52.0"
 
 [[artifact]]
 name     = "org.apiguardian:apiguardian-api:jar:"
@@ -188,10 +188,87 @@ version    = "2.4.21"
 source     = "central+https://repo.maven.apache.org/maven2/"
 checksum   = "sha256:63b381018a7d45221795d18301150fb80a1d00f30aae7be0550ab86f9ddd0ce8"
 
-[[module]]
-path    = "."
-group   = "dev.jkharness"
-name    = "serialization-cli"
-version = "1.0.0"
-java    = 25
-kotlin  = "2.4.21"
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-build-tools-api"
+version    = "2.4.21"
+checksum   = "sha256:c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-build-tools-cri-impl"
+version    = "2.4.21"
+checksum   = "sha256:d1849f9b98033f5333905409074ca90e6a0e17258cd0eb8befa47d795e695841"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
+version    = "2.4.21"
+checksum   = "sha256:3152b3e1fbaa4d48f3681734a2c0efc438359a48c8a3c5cac00d874670de1377"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
+version    = "2.4.21"
+closure = [
+  "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21",
+  "org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21",
+  "org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21",
+  "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21",
+  "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.21",
+  "org.jetbrains.kotlin:kotlin-daemon-client:2.4.21",
+  "org.jetbrains.kotlin:kotlin-daemon-embeddable:2.4.21",
+  "org.jetbrains.kotlin:kotlin-reflect:1.6.10",
+  "org.jetbrains.kotlin:kotlin-script-runtime:2.4.21",
+  "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+  "org.jetbrains.kotlin:kotlin-tooling-core:2.4.21",
+  "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+  "org.jetbrains:annotations:13.0",
+]
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-compiler-embeddable"
+version    = "2.4.21"
+checksum   = "sha256:ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-compiler-runner"
+version    = "2.4.21"
+checksum   = "sha256:75cd5956405697559e6925ebc5808449a2e12002d4f017275281ad3d4c0c7985"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-daemon-client"
+version    = "2.4.21"
+checksum   = "sha256:095903c4c4713bf91a562d226d7ba0464cf5424e76342d487deec494451ab29b"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-daemon-embeddable"
+version    = "2.4.21"
+checksum   = "sha256:7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-reflect"
+version    = "1.6.10"
+checksum   = "sha256:3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-script-runtime"
+version    = "2.4.21"
+checksum   = "sha256:a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-stdlib"
+version    = "2.4.21"
+checksum   = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlin:kotlin-tooling-core"
+version    = "2.4.21"
+checksum   = "sha256:5fc5db083803232857408ed5c25bcc307c703b04bdef6cb2c34ebf4db611a622"
+
+[[tool]]
+coordinate = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"
+version    = "1.8.0"
+checksum   = "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+
+[[tool]]
+coordinate = "org.jetbrains:annotations"
+version    = "13.0"
+checksum   = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+'''

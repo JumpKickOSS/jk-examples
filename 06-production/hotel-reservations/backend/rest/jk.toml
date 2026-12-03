@@ -3,38 +3,38 @@
 # and service only, so a domain or jOOQ type cannot appear in a controller's signature.
 name = "rest"
 
-[application]
+[java.application]
 main = "dev.jkexamples.hotel.rest.HotelApplication"
 
 # Spring Boot packaging. aot = true runs Spring's AOT processor at build time: bean definitions
 # are generated as code instead of discovered by reflection at startup.
-[spring-boot]
+[java.spring-boot]
 version = "4.1.2"
 aot     = true
 
 # `git.properties` and `META-INF/build-info.properties` in the Boot jar, for /actuator/info.
-[build-info]
+[java.build-info]
 
 # The production image: the default base (a JRE of the project's `java`), a non-root user, and a
 # JEP 514 AOT cache trained by a run of the app inside the image's own JVM.
-[image]
+[java.image]
 name      = "kestrel-vine-hotels"
 user      = "65532:65532"
 ports     = [8080]
 aot-cache = true
 
-[image.env]
+[java.image.env]
 JAVA_OPTS = "-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError"
 LOGGING_STRUCTURED_FORMAT_CONSOLE = "ecs"   # JSON log lines in production; plain text in dev
 
 # The AOT training run alone: no database exists at build time, so skip the migrations (a runtime
 # switch; Spring AOT fixed spring.flyway.enabled at build time) and exit once every bean is up. The
 # cache records the whole context start, and the image never sees these.
-[image.training-env]
+[java.image.training-env]
 HOTEL_MIGRATE_ON_START = "false"
 SPRING_CONTEXT_EXIT    = "onRefresh"
 
-[dependencies]
+[java.dependencies]
 contract.workspace = true
 service.workspace  = true
 frontend.workspace = true    # the Angular bundle, a resource jar with static/ at its root
@@ -44,10 +44,10 @@ starter-security   = "org.springframework.boot:spring-boot-starter-security"
 starter-actuator   = "org.springframework.boot:spring-boot-starter-actuator"
 micrometer-prometheus = "io.micrometer:micrometer-registry-prometheus"
 
-[dev-dependencies]
+[java.dev-dependencies]
 devtools = "org.springframework.boot:spring-boot-devtools"
 
-[test-dependencies]
+[java.test-dependencies]
 starter-test          = "org.springframework.boot:spring-boot-starter-test"
 starter-webmvc-test   = "org.springframework.boot:spring-boot-starter-webmvc-test"
 starter-security-test = "org.springframework.boot:spring-boot-starter-security-test"
@@ -58,6 +58,6 @@ playwright.workspace  = true
 
 # NullAway over JSpecify, checking only code under @NullMarked (every hand-written package says so
 # in its package-info), never generated code.
-[nullness]
+[java.nullness]
 include = []
 options = ["-XepOpt:NullAway:TreatGeneratedAsUnannotated=true"]

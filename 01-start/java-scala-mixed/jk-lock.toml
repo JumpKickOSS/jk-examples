@@ -1,16 +1,23 @@
-version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
-resolution-algorithm = "pubgrub-v1"
-scala = "3.10.0"
-jk-min = "0.52.0"
-manifests-sha256 = "18c1cab87b553e289210a28b9f629d8c7861f12f789472e51d3724068334174e"
-project-id = "879901c11c760e4e02a2b544d9b88866"
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
+[inputs]
+java = "sha256:567cccad7816f2a681060f0db5cec3723f8be461f76ca0fed7b86a8e5ee7f9c8"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
+version = 1
+generated-by = "jk 0.70.0"
+resolution-algorithm = "pubgrub-v1"
+jk-min = "0.52.0"
 
 [[artifact]]
 name     = "org.apiguardian:apiguardian-api:jar:"
@@ -148,16 +155,136 @@ deps = [
   "org.scala-lang:scala-library:jar:@3.10.0",
 ]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
+[[tool]]
+coordinate = "io.get-coursier:interface"
+version    = "1.0.29-M4"
+checksum   = "sha256:a9173f8348005f7a64ae4748854c473e8acdc3433afad0cd37d82167aec272fc"
 
-[[module]]
-path    = "."
-group   = "com.example"
-name    = "scala-mixed"
-version = "0.1.0"
-java    = 25
-scala   = "3.10.0"
+[[tool]]
+coordinate = "org.jline:jline-native"
+version    = "4.3.1"
+checksum   = "sha256:ff94ab4bccc3c1549444082ce07a2760cbf1ad4dae04e43508597bd802bcb231"
+
+[[tool]]
+coordinate = "org.jline:jline-reader"
+version    = "4.3.1"
+checksum   = "sha256:02aa899906086ce9d9c992bb05aed776045e5915a180e717dcb661fb87ab84d3"
+
+[[tool]]
+coordinate = "org.jline:jline-terminal"
+version    = "4.3.1"
+checksum   = "sha256:272927363471fdbf2f38710befbfe866acc1ed3472062a8ced02b16686f27bcc"
+
+[[tool]]
+coordinate = "org.jline:jline-terminal-jni"
+version    = "4.3.1"
+checksum   = "sha256:1c4873798f36412827087013e424199bced29da7c8421f3850cfe7f31f274c1c"
+
+[[tool]]
+coordinate = "org.ow2.asm:asm"
+version    = "9.10.1"
+checksum   = "sha256:ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+
+[[tool]]
+coordinate = "org.ow2.asm:asm-analysis"
+version    = "9.10.1"
+checksum   = "sha256:dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc"
+
+[[tool]]
+coordinate = "org.ow2.asm:asm-commons"
+version    = "9.10.1"
+checksum   = "sha256:6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895"
+
+[[tool]]
+coordinate = "org.ow2.asm:asm-tree"
+version    = "9.10.1"
+checksum   = "sha256:3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
+
+[[tool]]
+coordinate = "org.ow2.asm:asm-util"
+version    = "9.10.1"
+checksum   = "sha256:1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c"
+
+[[tool]]
+coordinate = "org.scala-lang:scala-library"
+version    = "3.10.0"
+checksum   = "sha256:b47befb29e02bbc08a10bbd387b35cf80ff9bf04fda8fdf3dda6c8ad6895f325"
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-compiler_3"
+version    = "3.10.0"
+checksum   = "sha256:51e241938950723faebe420eb4d3bd4da3a1b686f6be574ad0ff4040a6b4bc1f"
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-compiler_3"
+version    = "3.10.0"
+with       = ["org.scala-lang:scala3-sbt-bridge:3.10.0"]
+closure = [
+  "io.get-coursier:interface:1.0.29-M4",
+  "org.jline:jline-native:4.3.1",
+  "org.jline:jline-reader:4.3.1",
+  "org.jline:jline-terminal-jni:4.3.1",
+  "org.jline:jline-terminal:4.3.1",
+  "org.ow2.asm:asm-analysis:9.10.1",
+  "org.ow2.asm:asm-commons:9.10.1",
+  "org.ow2.asm:asm-tree:9.10.1",
+  "org.ow2.asm:asm-util:9.10.1",
+  "org.ow2.asm:asm:9.10.1",
+  "org.scala-lang:scala-library:3.10.0",
+  "org.scala-lang:scala3-compiler_3:3.10.0",
+  "org.scala-lang:scala3-directives-parser_3:3.10.0",
+  "org.scala-lang:scala3-interfaces:3.10.0",
+  "org.scala-lang:scala3-library_3:3.10.0",
+  "org.scala-lang:scala3-repl_3:3.10.0",
+  "org.scala-lang:scala3-sbt-bridge:3.10.0",
+  "org.scala-lang:tasty-core_3:3.10.0",
+  "org.scala-sbt:compiler-interface:1.12.0",
+  "org.scala-sbt:util-interface:1.11.5",
+  "org.slf4j:slf4j-api:1.7.36",
+]
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-directives-parser_3"
+version    = "3.10.0"
+checksum   = "sha256:2d28f3366f452296134228b0a165ca33cf9a962ae97566085ba59c8031cc2b2b"
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-interfaces"
+version    = "3.10.0"
+checksum   = "sha256:2293237c57462efcc200e1cf9ec7b5764c17458b3886689cc16c5ec9a5552ddf"
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-library_3"
+version    = "3.10.0"
+checksum   = "sha256:4daaede24ddfeea082bbed096ba0c492d99e8428632e9fd3c38f82cf7aad4b63"
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-repl_3"
+version    = "3.10.0"
+checksum   = "sha256:648c00039a5b4234ba5e618fe9df615c14cd87a679d3943d915f3ccd2a451f0f"
+
+[[tool]]
+coordinate = "org.scala-lang:scala3-sbt-bridge"
+version    = "3.10.0"
+checksum   = "sha256:c74f713b223693b361a5204c2d319b926565cf394370462fe7777e20c9022439"
+
+[[tool]]
+coordinate = "org.scala-lang:tasty-core_3"
+version    = "3.10.0"
+checksum   = "sha256:cd8088db4457e84610cfdf0381e8c2f92f409fb565ad5d792a3bdc7d37526058"
+
+[[tool]]
+coordinate = "org.scala-sbt:compiler-interface"
+version    = "1.12.0"
+checksum   = "sha256:92f487a505eafdd0a033e4ff4f38a81509a655c76257c64e6808dd873cc145c3"
+
+[[tool]]
+coordinate = "org.scala-sbt:util-interface"
+version    = "1.11.5"
+checksum   = "sha256:1fc950a9e1a35385e79316e23c120d4fd184f6a7af0274e00a703b0dc76376af"
+
+[[tool]]
+coordinate = "org.slf4j:slf4j-api"
+version    = "1.7.36"
+checksum   = "sha256:d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+'''

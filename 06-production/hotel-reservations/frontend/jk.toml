@@ -1,3 +1,5 @@
+pack = "node"
 name = "frontend"
 
-node = 24
+[node]
+version = 24

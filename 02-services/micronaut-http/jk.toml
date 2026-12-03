@@ -1,15 +1,17 @@
-group   = "com.example"
 name    = "hello-http"
 version = "0.1.0"
-java    = 25
 
-[application]
+[java]
+group   = "com.example"
+version = 25
+
+[java.application]
 main = "com.example.hello.Application"
 # Micronaut apps ship as a single runnable fat jar (Maven shade parity).
 assembly = true
 
 # The Micronaut platform BOM at an exact release; starters below are versionless under it.
-[micronaut]
+[java.micronaut]
 version = "5.2.5"
 # Optional deploy optimization:
 # aot = true
@@ -17,22 +19,22 @@ version = "5.2.5"
 
 # A GraalVM native executable on `jk native` (not on `jk build`); the plugin supplies Micronaut's
 # native-image arguments.
-[native]
+[java.native]
 
 # `jk image`: the default base, a JRE of this project's `java`, and a JEP 514 AOT cache trained
 # with the image's own JVM.
-[image]
+[java.image]
 aot-cache = true
 
-[dependencies]
+[java.dependencies]
 micronaut-http-server-netty = "io.micronaut:micronaut-http-server-netty"
 micronaut-jackson-databind  = "io.micronaut:micronaut-jackson-databind"
 logback                     = "ch.qos.logback:logback-classic"
 
-[processor-dependencies]
+[java.processor-dependencies]
 micronaut-inject-java = "io.micronaut:micronaut-inject-java"
 
-[test-dependencies]
+[java.test-dependencies]
 micronaut-test-junit5 = "io.micronaut.test:micronaut-test-junit5"
 micronaut-http-client = "io.micronaut:micronaut-http-client"
 junit-jupiter         = "managed"

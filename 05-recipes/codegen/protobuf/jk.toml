@@ -2,23 +2,25 @@
 # generated sources joining both compilers and the packaged jar.
 
 name    = "messages"
-group   = "dev.jkharness"
 version = "1.0.0"
-java    = 25
+
+[java]
+group   = "dev.jkharness"
+version = 25
 kotlin  = "2.4.21"
 
-[application]
+[java.application]
 main = "dev.jkharness.pb.MainKt"
 # protobuf-javalite reads memory through sun.misc.Unsafe; JDK 24+ warns about that unless allowed.
 jvm-args = ["--sun-misc-unsafe-memory-access=allow"]
 
 # protoc and the runtime library are one protobuf release.
-[protobuf]
+[java.protobuf]
 version = "4.36.2"
 lite    = true
 kotlin  = true
 
-[dependencies]
+[java.dependencies]
 protobuf-kotlin-lite = "4.36.2"
 # The library pack's null-marked-packages rule reads the Java classes protoc writes, and resolves
 # @NullMarked to judge them even where jk-guards.toml exempts their package; a Kotlin project carries

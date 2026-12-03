@@ -5,14 +5,16 @@
 # Jupiter's.
 
 name    = "testng-adder"
-group   = "com.example"
 version = "1.0.0"
-java    = 25
 
-[application]
+[java]
+group   = "com.example"
+version = 25
+
+[java.application]
 main = "com.example.Adder"
 
-[test-dependencies]
+[java.test-dependencies]
 testng = "7.12.0"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -38,4 +40,4 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

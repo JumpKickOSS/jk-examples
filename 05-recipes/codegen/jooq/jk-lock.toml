@@ -1,15 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:c166affc4d2c5d64692a4d98db78ef1d05caa77b26338e532ac1332b2e495340"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "f749c50ac262491be401dfb932b214dd19565ee2a53f4744a6f63f5b85851eba"
-project-id = "e41d51219d00d96ef5211653b20e8a53"
-
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
 
 [[artifact]]
 name     = "com.github.ben-manes.caffeine:caffeine:jar:"
@@ -418,16 +426,6 @@ checksum = "sha256:388c5a91ad8648f96d55a6b0e7068d40b38c4fb9e19139026fc2c0168f54d
 scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
-
-[[plugin]]
-coordinate = "cc.jumpkick:jk-jooq"
-version    = "0.53.0"
-
 [[tool]]
 coordinate = "com.h2database:h2"
 version    = "2.5.250"
@@ -488,10 +486,4 @@ checksum   = "sha256:19608a883d6084bbc77635b1dc1ef8007591db1d088c1d76b3162b6714a
 coordinate = "org.reactivestreams:reactive-streams"
 version    = "1.0.3"
 checksum   = "sha256:1dee0481072d19c929b623e155e14d2f6085dc011529a0a0dbefc84cf571d865"
-
-[[module]]
-path    = "."
-group   = "com.acme"
-name    = "jooq-shop"
-version = "1.0.0"
-java    = 25
+'''

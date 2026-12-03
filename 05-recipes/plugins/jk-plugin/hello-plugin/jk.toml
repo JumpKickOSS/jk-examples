@@ -1,12 +1,14 @@
-# A jk build plugin authored outside the jk tree: it compiles against the published SDK
-# coordinate, not a workspace edge. The SDK's version is the jk release it shipped with.
-group = "com.example"
 name = "hello-plugin"
 version = "0.1.0"
 description = "A jk plugin that owns the [hello] table"
-java = 25
 
-[dependencies]
+[java]
+# A jk build plugin authored outside the jk tree: it compiles against the published SDK
+# coordinate, not a workspace edge. The SDK's version is the jk release it shipped with.
+group = "com.example"
+version = 25
+
+[java.dependencies]
 jk-plugin-sdk = "cc.jumpkick:jk-plugin-sdk:0.70.0"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -32,4 +34,4 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

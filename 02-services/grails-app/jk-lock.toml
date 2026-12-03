@@ -1,19 +1,16 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:b0d90673c2a87677a7e059bd9d2f7fbfc39ed1d3747cfbf9880dfebce8c3705f"
+
+[pack.java]
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "ccf3854bcf13824651c362c4b3aed7a5fdcaaedb1073332ce42db8fc5cb7d883"
-project-id = "a1eb11a2abc96c90fc9834e7a8715316"
-
-[jdk]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [[artifact]]
 name     = "ch.qos.logback:logback-classic:jar:"
@@ -2485,19 +2482,20 @@ pinned-by = "org.apache.grails:grails-bom:8.0.0"
 scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
 
-[[plugin]]
-coordinate = "cc.jumpkick:jk-grails"
-version    = "0.53.0"
+[[tool]]
+coordinate = "org.apache.groovy:groovy"
+version    = "5.1.3"
+checksum   = "sha256:705346207f0736f3419826bbe6c7cf77baaad13d9c14b29c916e75bc43dd9210"
+
+[[tool]]
+coordinate = "org.apache.groovy:groovy"
+version    = "5.1.3"
+closure = [
+  "org.apache.groovy:groovy:5.1.3",
+]
 
 [[tool]]
 coordinate = "org.springframework.boot:spring-boot-loader"
 version    = "4.1.2"
 checksum   = "sha256:fa8195ba5c3e0f28e3db48492ad95881dd3204c5178098c9a006253c1b6766e9"
-
-[[module]]
-path    = "."
-group   = "dev.jkexamples"
-name    = "guestbook"
-version = "0.1.0"
-java    = 25
-groovy  = "5.1.3"
+'''

@@ -1,15 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:cbf94c9206c68a15274103126d6a3a3986da9b8a4b0ddbcb0ccfba6cd253ef3d"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "c897d50ae8c96f21c0f7d0d97ae4b0279e1c4bb5dda8ab9d352545ef2e6e0d9d"
-project-id = "aff21305bf56aa6b892161a6526b2d68"
-
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
 
 [[artifact]]
 name     = "com.github.ben-manes.caffeine:caffeine:jar:"
@@ -460,16 +468,6 @@ checksum = "sha256:388c5a91ad8648f96d55a6b0e7068d40b38c4fb9e19139026fc2c0168f54d
 scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
 
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
-
-[[plugin]]
-coordinate = "cc.jumpkick:jk-jaxb"
-version    = "0.53.0"
-
 [[tool]]
 coordinate = "com.sun.istack:istack-commons-runtime"
 version    = "4.1.2"
@@ -560,10 +558,4 @@ checksum   = "sha256:d6343e5945d87266ca4e8974a0a2a876e1bd147a00fb65ed3f2e1a3a00f
 coordinate = "org.glassfish.jaxb:xsom"
 version    = "4.0.9"
 checksum   = "sha256:be584192033acb7424e0edb283e18f83ae681a46c9e3218fb4377f4df870ed07"
-
-[[module]]
-path    = "."
-group   = "com.acme"
-name    = "jaxb-orders"
-version = "1.0.0"
-java    = 25
+'''

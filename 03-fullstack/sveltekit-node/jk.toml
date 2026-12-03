@@ -1,6 +1,10 @@
+pack = "node"
 name = "sveltekit-node"
-group = "com.example"
 version = "0.1.0"
 
+[java]
+group = "com.example"
+
+[node]
 # adapter-node writes a Node.js server to build/, which `jk run` starts and `jk image` ships.
-node = 24
+version = 24

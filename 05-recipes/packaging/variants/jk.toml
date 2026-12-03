@@ -8,26 +8,28 @@
 #   jk build                                # the dimension's default, demo
 
 name    = "variants-cli"
-group   = "dev.jkexamples"
 version = "1.0.0"
-java    = 25
 
-[application]
+[java]
+group   = "dev.jkexamples"
+version = 25
+
+[java.application]
 main     = "dev.jkexamples.vcli.Main"
 assembly = true   # java -jar runnable for either variant
 
 # A build that selects no value builds this one; without a default every verb that builds
 # needs --variant.
-[variants.contentType]
+[java.variants.contentType]
 default = "demo"
 
-[variants.contentType.demo]
+[java.variants.contentType.demo]
 extra-src = ["src-demo"]
 
-[variants.contentType.prod]
+[java.variants.contentType.prod]
 extra-src = ["src-prod"]
 
-[variants.contentType.prod.dependencies]
+[java.variants.contentType.prod.dependencies]
 commons-lang3 = "3.21.0"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -53,4 +55,4 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

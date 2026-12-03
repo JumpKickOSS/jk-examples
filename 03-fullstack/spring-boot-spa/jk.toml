@@ -2,12 +2,14 @@
 # resource-only module that packages the Vite bundle as a jar with static/ at its root.
 
 name    = "webapp"
-group   = "com.example"
 version = "0.1.0"
-java    = 25
+
+[java]
+group   = "com.example"
+version = 25
 
 [workspace]
-modules = ["app", "web"]
+members = ["app", "web"]
 
 # Test tiers, declared once at the root, run in every member: `jk test` runs what no suite claims;
 # `@Tag("integration")` tests are the built-in integration suite's (`jk test -s integration`, or

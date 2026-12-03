@@ -2,17 +2,19 @@
 # [hello] table is the plugin's, validated against the schema its jk-plugin.toml declares.
 
 name    = "greeter"
-group   = "dev.jkexamples"
 version = "0.1.0"
-java    = 25
 
-[application]
+[java]
+group   = "dev.jkexamples"
+version = 25
+
+[java.application]
 main = "dev.jkexamples.greeter.Greeter"
 
-[plugins]
+[java.plugins]
 hello = { path = "../hello-plugin/target/hello-plugin-0.1.0-SNAPSHOT.jar", sha256 = "d4868d0c70790d6a7634f06c74e8aefa08d8b7c40c508586b5fca2611518c8c4" }
 
-[hello]
+[java.hello]
 greeting = "Hello from a jk plugin"
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in
@@ -38,4 +40,4 @@ enforce = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

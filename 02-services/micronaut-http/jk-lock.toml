@@ -1,19 +1,16 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:14b7fc7d865203b592efd1a36d932208b69b661c91b208c34dbfbf8daa13df4a"
+
+[pack.java]
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "d019b60c1ea70088bff9237c808c722af745bbb9ce31069fd5eb3e6292d3bb9d"
-project-id = "122e33b50cbd20fd612c847929e000e6"
-
-[jdk]
-suggested-vendor = "temurin"
-suggested-version = "25.0.2"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [native]
 metadata-repository = "1.1.18"
@@ -1003,10 +1000,6 @@ deps = [
   "tools.jackson.core:jackson-core:jar:@3.2.3",
 ]
 
-[[plugin]]
-coordinate = "cc.jumpkick:jk-micronaut"
-version    = "0.53.0"
-
 [[tool]]
 coordinate = "com.squareup:javapoet"
 version    = "1.13.0"
@@ -1049,10 +1042,4 @@ checksum   = "sha256:e000cdfda82659f6c1dbab447645757b8417434b7a2b24b97654ba35888
 coordinate = "io.micronaut.aot:micronaut-aot-std-optimizers"
 version    = "3.1.0"
 checksum   = "sha256:f87dd07b327b95518b2a20c03ee28c52eab73adfaef72df1f6a2eeeb5464408f"
-
-[[module]]
-path    = "."
-group   = "com.example"
-name    = "hello-http"
-version = "0.1.0"
-java    = 25
+'''

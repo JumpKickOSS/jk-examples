@@ -3,17 +3,19 @@
 # fast-jar and `jk native` runs Quarkus's own native build on the GraalVM jk provisions.
 
 name    = "quarkus-rest"
-group   = "dev.jkexamples"
 version = "0.1.0"
-java    = 25
 
-[application]
+[java]
+group   = "dev.jkexamples"
+version = 25
+
+[java.application]
 main = "dev.jkexamples.talks.Application"
 
-[quarkus]
+[java.quarkus]
 version = "3.40.1.2"
 
-[dependencies]
+[java.dependencies]
 quarkus-rest-jackson          = { group = "io.quarkus", name = "quarkus-rest-jackson" }
 quarkus-hibernate-orm-panache = { group = "io.quarkus", name = "quarkus-hibernate-orm-panache" }
 quarkus-hibernate-validator   = { group = "io.quarkus", name = "quarkus-hibernate-validator" }
@@ -24,17 +26,17 @@ quarkus-smallrye-health       = { group = "io.quarkus", name = "quarkus-smallrye
 
 # src/test: plain JUnit, no container. src/integration (`jk test -g`): @QuarkusTest on a PostgreSQL
 # that Quarkus Dev Services starts in Docker or Podman.
-[test-dependencies]
+[java.test-dependencies]
 quarkus-junit5 = { group = "io.quarkus", name = "quarkus-junit5" }
 rest-assured   = { group = "io.rest-assured", name = "rest-assured" }
 assertj-core   = "3.27.7"
 
-[native]
+[java.native]
 enabled = true
 
 # `jk image`: the default base, a JRE of this project's `java`. Quarkus's fast-jar starts quickly
 # on its own; `jk native` is its startup path.
-[image]
+[java.image]
 aot-cache = false
 
 # Test tiers: `jk test` runs what no suite claims; `@Tag("integration")` tests are the built-in

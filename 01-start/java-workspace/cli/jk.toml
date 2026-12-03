@@ -1,16 +1,16 @@
 # The application: `links add <url>` / `links open <code>` / `links list`, over the file store.
 name = "cli"
 
-[application]
+[java.application]
 main = "dev.jkexamples.links.cli.Main"
 
-[dependencies]
+[java.dependencies]
 api.workspace   = true
 store.workspace = true
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter.workspace = true
 
 # Null checking: every package is @NullMarked (package-info.java), and NullAway checks it at
 # compile time. The table brings JSpecify, Error Prone and NullAway at versions jk tests together.
-[nullness]
+[java.nullness]

@@ -3,30 +3,32 @@
 # Hibernate ignores FetchType.LAZY on a basic attribute and diffs every loaded entity at flush.
 
 name    = "journal"
-group   = "dev.jkexamples"
 version = "0.1.0"
-java    = 25
 
-[application]
+[java]
+group   = "dev.jkexamples"
+version = 25
+
+[java.application]
 main = "dev.jkexamples.journal.JournalApplication"
 
-[spring-boot]
+[java.spring-boot]
 version = "4.1.2"
 
-[hibernate]
+[java.hibernate]
 enhance                = true
 lazy-initialization    = true
 dirty-tracking         = true
 association-management = true
 
-[dependencies]
+[java.dependencies]
 starter-webmvc   = "org.springframework.boot:spring-boot-starter-webmvc"
 starter-data-jpa = "org.springframework.boot:spring-boot-starter-data-jpa"
 
-[runtime-dependencies]
+[java.runtime-dependencies]
 h2 = "com.h2database:h2"
 
-[test-dependencies]
+[java.test-dependencies]
 starter-data-jpa-test = "org.springframework.boot:spring-boot-starter-data-jpa-test"
 starter-webmvc-test   = "org.springframework.boot:spring-boot-starter-webmvc-test"
 

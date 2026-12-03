@@ -1,15 +1,17 @@
+name    = "links"
+version = "0.1.0"
+
+[java]
 # A framework-free workspace: three modules, one lockfile, identity and test tiers declared once.
 
 group   = "dev.jkexamples"
-name    = "links"
-version = "0.1.0"
-java    = 25
+version = 25
 
 [workspace]
-modules = ["api", "store", "cli"]
+members = ["api", "store", "cli"]
 
 # One version of each shared library for every module; members opt in with `<name>.workspace = true`.
-[workspace.dependencies]
+[workspace.java.dependencies]
 jspecify      = "1.0.1"
 junit-jupiter = "6.1.3"
 

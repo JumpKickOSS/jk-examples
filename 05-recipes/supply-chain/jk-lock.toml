@@ -1,19 +1,23 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:3320a27dcc3b9ff79be8b09da3bcde29fc9cbb2549c140b21dc6f398ca8cc3d4"
+
+[pack.java]
+
+[[pack.java.guards]]
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+version = "0.70.0"
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "579fe9cb268b1e96b6ec309dd18357209fbf88de19d8ff4452b9fdd8e7e4f5eb"
-project-id = "33a90a3f443ef3ba6c2b4e41b2da9888"
-
-[jdk]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [[artifact]]
 name     = "com.fasterxml.jackson.core:jackson-annotations:jar:"
@@ -427,16 +431,4 @@ deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.22",
   "tools.jackson.core:jackson-core:jar:@3.2.4",
 ]
-
-[[plugin]]
-coordinate = "cc.jumpkick.guards:library"
-version    = "0.53.0"
-source     = "jumpkick+https://jumpkick.build/repo/"
-checksum   = "sha256:c1347a67185d82deac30857550f42ef93c4722aba8ac3f9e1f86c888e0773ebe"
-
-[[module]]
-path    = "."
-group   = "dev.jkexamples"
-name    = "csvjson"
-version = "0.1.0"
-java    = 25
+'''

@@ -1,5 +1,9 @@
+pack = "node"
 name = "next-standalone"
-group = "com.example"
 version = "0.1.0"
 
-node = 24
+[java]
+group = "com.example"
+
+[node]
+version = 24

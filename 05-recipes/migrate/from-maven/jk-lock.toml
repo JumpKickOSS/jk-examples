@@ -1,19 +1,16 @@
+# jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+
+[inputs]
+java = "sha256:643c3cfcd6cc6d7f3fcd66e2d9f77f6326ef92b097d167043105a39bea042ee8"
+
+[pack.java]
+
+[pack.java.members]
+"." = '''
 version = 1
-generated-by = "jk 0.53.0"
-generated-by-build = "2a5d4b5deea5"
-generated-by-build-time = "2026-11-18T14:12:56Z"
+generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
-manifests-sha256 = "cc01239a8931adbaab1d9eb0e4fa380320977d21d9600c01fbd74c291c63bddb"
-project-id = "916002a4f41950088cb27e9a3b7079f9"
-
-[jdk]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
-
-[graal]
-suggested-vendor = "graalvm"
-suggested-version = "25.0.4.1.1"
 
 [[artifact]]
 name     = "commons-codec:commons-codec:jar:"
@@ -204,11 +201,4 @@ licenses = ["MIT"]
 deps = [
   "org.slf4j:slf4j-api:jar:@2.0.20",
 ]
-
-[[module]]
-path    = "."
-group   = "dev.jkexamples"
-name    = "ledger"
-version = "0.1.0"
-java    = 25
-description = "Sums a CSV ledger by account."
+'''

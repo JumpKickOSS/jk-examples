@@ -2,15 +2,15 @@
 # no Spring, no SQL, no HTTP — so every rule is a fast unit test.
 name = "core"
 
-[export-dependencies]
+[java.export-dependencies]
 jspecify.workspace = true
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter = "org.junit.jupiter:junit-jupiter"
 assertj       = "org.assertj:assertj-core"
 
 # NullAway over JSpecify, checking only code under @NullMarked (every hand-written package says so
 # in its package-info), never generated code.
-[nullness]
+[java.nullness]
 include = []
 options = ["-XepOpt:NullAway:TreatGeneratedAsUnannotated=true"]

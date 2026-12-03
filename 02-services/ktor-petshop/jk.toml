@@ -1,11 +1,13 @@
 name    = "ktor-petshop"
-group   = "com.example"
 version = "0.1.0"
+
+[java]
+group   = "com.example"
 kotlin  = "2.4.21"
-java    = 25
+version = 25
 
 [workspace]
-modules = ["domain", "app"]
+members = ["domain", "app"]
 
 # Test tiers, declared once at the root, run in every member: `jk test` runs what no suite claims;
 # `@Tag("integration")` tests are the built-in integration suite's (`jk test -s integration`, or
