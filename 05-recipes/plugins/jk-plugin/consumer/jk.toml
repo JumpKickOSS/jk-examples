@@ -12,7 +12,7 @@ version = 25
 main = "dev.jkexamples.greeter.Greeter"
 
 [java.plugins]
-hello = { path = "../hello-plugin/target/hello-plugin-0.1.0-SNAPSHOT.jar", sha256 = "d4868d0c70790d6a7634f06c74e8aefa08d8b7c40c508586b5fca2611518c8c4" }
+hello = { path = "../hello-plugin/target/hello-plugin-0.1.0-SNAPSHOT.jar", sha256 = "d392608e21218570fa576bd09afa4ca7e78934cf47884542aea7032358c819f9" }
 
 [java.hello]
 greeting = "Hello from a jk plugin"

@@ -1,5 +1,5 @@
 cadence = "nightly"
 check   = [
   "cd hello-plugin && jk build",
-  "cd consumer && jk trust plugin sha256:d4868d0c70790d6a7634f06c74e8aefa08d8b7c40c508586b5fca2611518c8c4 && jk build && jk run | grep -q 'Hello from a jk plugin'",
+  "cd consumer && jk trust plugin sha256:d392608e21218570fa576bd09afa4ca7e78934cf47884542aea7032358c819f9 && jk build && jk run | grep -q 'Hello from a jk plugin'",
 ]

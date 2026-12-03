@@ -1,7 +1,7 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
 [inputs]
-java = "sha256:be0e57118322662742820f3c459a9accb04347f912c835e43ddfed5580101129"
+java = "sha256:e7d57d4fb71af953adaf84cf8cc2ed1393dc46ba03e4176881bcd3169f28d312"
 
 [pack.java]
 
@@ -18,6 +18,22 @@ version = 1
 generated-by = "jk 0.70.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
+
+[[artifact]]
+name     = "cc.jumpkick:jk-host:jar:"
+version  = "0.70.0"
+source   = "jumpkick+https://jumpkick.build/repo/"
+checksum = "sha256:ddfc544eea06276be65fac40c228c75fc5d0a7ceb29612fb79d5cb1b520ed6d0"
+pinned-by = "plugin:path:hello"
+scopes   = ["plugin"]
+
+[[artifact]]
+name     = "cc.jumpkick:jk-plugin-sdk:jar:"
+version  = "0.70.0"
+source   = "jumpkick+https://jumpkick.build/repo/"
+checksum = "sha256:b09c2d49d4aa60fb758d4d282b3a7243a33e74f4593deb1204e15285a56b6e2b"
+pinned-by = "plugin:path:hello"
+scopes   = ["plugin"]
 
 [[artifact]]
 name     = "com.github.ben-manes.caffeine:caffeine:jar:"
@@ -395,4 +411,9 @@ source   = "central+https://repo.maven.apache.org/maven2/"
 checksum = "sha256:388c5a91ad8648f96d55a6b0e7068d40b38c4fb9e19139026fc2c0168f54dd95"
 scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
+
+[[plugin]]
+coordinate = "path:hello"
+version    = "local"
+checksum   = "sha256:d392608e21218570fa576bd09afa4ca7e78934cf47884542aea7032358c819f9"
 '''
