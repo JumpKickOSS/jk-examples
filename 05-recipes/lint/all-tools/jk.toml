@@ -1,7 +1,8 @@
-# Four lint tools as cached steps after compile: Checkstyle and PMD over the Java sources,
+# Four lint tools as cached steps after compile, run by `jk guard` and `jk test -g` (not
+# `jk build`): Checkstyle and PMD over the Java sources,
 # SpotBugs over the compiled classes, detekt over the Kotlin sources. Each is one step
 # (`lint-checkstyle`, `lint-pmd`, `lint-spotbugs`, `lint-detekt`), its report read back into
-# diagnostics with the rule id, and a finding at `fail-on` severity fails the build. None of the
+# diagnostics with the rule id, and a finding at `fail-on` severity fails the guard. None of the
 # tools is in [dependencies]; each is fetched at its pinned release.
 
 name    = "lint-all-tools"

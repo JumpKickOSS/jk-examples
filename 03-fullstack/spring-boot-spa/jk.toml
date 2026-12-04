@@ -1,5 +1,5 @@
 # A JVM backend serving a single-page front end: `app` is the Spring Boot service, `web` is a
-# resource-only module that packages the Vite bundle as a jar with static/ at its root.
+# node module whose Vite bundle jk puts on app's classpath under static/.
 
 name    = "webapp"
 version = "0.1.0"

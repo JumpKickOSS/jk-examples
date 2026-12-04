@@ -59,7 +59,8 @@ enforce = true
 [dev.sidecars]
 db = { command = "docker compose up --force-recreate db", env = { PYTHONUNBUFFERED = "1" }, ready-pattern = "listening on IPv4 address", ready-timeout = "3m", run-before = true }
 
-# The code graph agents query (`jk graph query …`): the words people use for the code's names.
+# The code graph agents query (`jk code query …`): the words people use for the code's names.
+# JumpKick 0.70 does not read [graph.aliases] yet.
 [graph]
 [graph.aliases]
 Reservation = ["booking", "stay", "confirmation"]

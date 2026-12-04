@@ -1,6 +1,6 @@
-# Checkstyle as a cached step after compile: the rule set is the file beside this manifest, a
-# finding is a diagnostic in jk-results.md with its rule id, and an error-severity finding fails
-# the build (`fail-on`). Checkstyle itself is not in [dependencies]; the step fetches it at the
+# Checkstyle as a cached step after compile, run by `jk guard` and `jk test -g` (not `jk build`):
+# the rule set is the file beside this manifest, a finding is a diagnostic in jk-results.md with
+# its rule id, and an error-severity finding fails the guard (`fail-on`). Checkstyle itself is not in [dependencies]; the step fetches it at the
 # pinned release. `jk explain` shows the step as `lint-checkstyle`.
 
 name    = "lint-checkstyle"

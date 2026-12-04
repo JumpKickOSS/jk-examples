@@ -53,7 +53,7 @@ Kestrel & Vine Hotels: a Spring Boot 4 + Angular 22 workspace. Read `README.md` 
 
 ### Fast answers
 
-- `jk graph query "where is the weekend uplift applied"` before grep; `jk graph read Type.method`
-  before opening a file; `jk graph rules <file>` before editing one.
+- `jk code query "where is the weekend uplift applied"` before grep; `jk code read Type.method`
+  before opening a file; `jk guard explain` for the rules `jk-guards.toml` enforces.
 - `jk test --class <fqcn>` for one class; `jk test -f` for the tests an edit touches.
 - Demo staff: `desk` / `kestrel-desk`.
