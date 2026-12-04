@@ -8,7 +8,7 @@ the plugin's build step wrote.
 ```sh
 (cd hello-plugin && jk build)                 # target/hello-plugin-0.1.0-SNAPSHOT.jar is the plugin
 cd consumer
-jk trust plugin sha256:d392608e21218570fa576bd09afa4ca7e78934cf47884542aea7032358c819f9
+jk trust plugin sha256:66de6c5159b9ca84fafb772e86ee4e312a163c3e6bc4dc961f77b8e252601a56
 jk build && jk run                            # Hello from a jk plugin
 ```
 
@@ -16,7 +16,7 @@ jk build && jk run                            # Hello from a jk plugin
 
 | File | What |
 |---|---|
-| `jk.toml` | An ordinary library depending on `cc.jumpkick:jk-plugin-sdk`, which resolves from the JumpKick repository only. |
+| `jk.toml` | An ordinary library depending on `cc.jumpkick:jk-plugin-sdk`, which resolves from the JumpKick repository only. The pin is the jk release it targets; from 0.70.2 the SDK's POM brings `cc.jumpkick:jk-host` (the classes a plugin's code runs on), which the 0.70.0 and 0.70.1 POMs lost. |
 | `src/main/resources/jk-plugin.toml` | The declarative layer: the `[java.hello]` table it owns, its schema (`greeting`), a javac argument it contributes, and the SDK release it was built against. |
 | `src/main/java/…/HelloPlugin.java` | The code layer: registers the `hello-greeting` step, which writes `greeting.txt` into a directory jk adds to the consumer's resources. |
 | `META-INF/services/cc.jumpkick.plugin.Plugin` | How the worker finds the plugin class. |
