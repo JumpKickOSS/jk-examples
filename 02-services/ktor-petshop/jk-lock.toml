@@ -10,13 +10,14 @@ pack = "cc.jumpkick.guards:monorepo"
 root = "."
 sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"
 source = "pack:java"
-version = "0.70.0"
+version = "0.70.2"
 
 [pack.java.members]
 app = '''
 version = 1
-generated-by = "jk 0.70.0"
+generated-by = "jk 0.70.2"
 resolution-algorithm = "pubgrub-v1"
+kotlin = "2.4.21"
 jk-min = "0.52.0"
 
 [[artifact]]
@@ -1830,8 +1831,9 @@ checksum   = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd1
 '''
 domain = '''
 version = 1
-generated-by = "jk 0.70.0"
+generated-by = "jk 0.70.2"
 resolution-algorithm = "pubgrub-v1"
+kotlin = "2.4.21"
 jk-min = "0.52.0"
 
 [[artifact]]

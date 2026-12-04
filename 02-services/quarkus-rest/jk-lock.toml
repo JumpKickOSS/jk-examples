@@ -1,7 +1,7 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
 [inputs]
-java = "sha256:c0c12aaf35baf6c035cffa22798f56e7e911fdd25a0ad51a7164be879613d50b"
+java = "sha256:25845a16e98d380a297a6c21ad9eeb90f969491d3ca45388a74d8719a263c987"
 
 [pack.java]
 
@@ -10,12 +10,12 @@ pack = "cc.jumpkick.guards:quarkus"
 root = "."
 sha256 = "0872f75648e4464cc170cabd6846ae55fc50aae6cc3c3800776d65b87d2e6347"
 source = "pack:java"
-version = "0.70.0"
+version = "0.70.2"
 
 [pack.java.members]
 "." = '''
 version = 1
-generated-by = "jk 0.70.0"
+generated-by = "jk 0.70.2"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
 
@@ -1009,6 +1009,9 @@ deps = [
   "io.quarkus:quarkus-core:jar:@3.40.1.2",
   "org.flywaydb:flyway-database-postgresql:jar:@12.0.0",
 ]
+added-by = [
+  "io.quarkus:quarkus-jdbc-postgresql when io.quarkus:quarkus-flyway",
+]
 
 [[artifact]]
 name     = "io.quarkus:quarkus-flyway:jar:"
@@ -1152,6 +1155,7 @@ licenses = ["Apache-2.0"]
 deps = [
   "io.quarkus:quarkus-agroal:jar:@3.40.1.2",
   "io.quarkus:quarkus-arc:jar:@3.40.1.2",
+  "io.quarkus:quarkus-flyway-postgresql:jar:@3.40.1.2",
   "org.postgresql:postgresql:jar:@42.7.13",
 ]
 
@@ -4346,8 +4350,8 @@ checksum   = "sha256:44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf0
 
 [[tool]]
 resolved-by = "quarkus/deployment"
-plugin      = "quarkus 1.0.0 jk 0.70.0 jar c7f05d60d9815bbe"
-inputs      = "sha256:9e99c80d692a40e5f80e5233f9e18a85969f468e12944c191453e9addac7e9bb"
+plugin      = "quarkus 1.0.0 jk 0.70.2-SNAPSHOT jar c7f05d60d9815bbe"
+inputs      = "sha256:5a553d5f6d3c0cb1b20c3f0db856b3cac3c5cb80c8ba87fca6eb8711588434fa"
 files = [
   "com.aayushatharva.brotli4j:brotli4j-parent:1.24.0!pom sha256:7f4f1dfa0bd70d26a1ecee6338595708b0d6f1711c2bb81520d3d4c94634f76f",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0 sha256:cd0ac4425d2c8449723c93d66ec4379faf1093eb6609ede83e49947f90a772e8",
@@ -5172,8 +5176,8 @@ files = [
 
 [[tool]]
 resolved-by = "quarkus/test-deployment"
-plugin      = "quarkus 1.0.0 jk 0.70.0 jar c7f05d60d9815bbe"
-inputs      = "sha256:7d57354d04ff4738d712bd4dd0da937ed1da950ac3b3a43ba73d28ba86e1decd"
+plugin      = "quarkus 1.0.0 jk 0.70.2-SNAPSHOT jar c7f05d60d9815bbe"
+inputs      = "sha256:deb862e3c2805eff16cfc8a4e7006b128291570828ddf263b2f1827d030373d5"
 files = [
   "aopalliance:aopalliance:1.0 sha256:0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08",
   "aopalliance:aopalliance:1.0!pom sha256:26e82330157d6b844b67a8064945e206581e772977183e3e31fec6058aa9a59b",
