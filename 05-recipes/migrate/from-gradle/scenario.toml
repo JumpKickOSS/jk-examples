@@ -1,6 +1,2 @@
 cadence = "nightly"
-# Known failure on JumpKick 0.70.0: `jk import settings.gradle.kts` stops with "no pack imports
-# settings.gradle.kts (it imports pom.xml, build.gradle*)"; jk 0.60 imports a multi-project build
-# from its settings file. `jk import build.gradle.kts` writes the same manifests. Kept as the
-# check so the fix shows; not a problem of this scenario.
 check   = ["jk build", "jk gradle -q build", "../../../scripts/reimport-check.sh settings.gradle.kts"]
