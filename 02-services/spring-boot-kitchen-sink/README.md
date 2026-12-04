@@ -1,26 +1,28 @@
 # 02-services/spring-boot-kitchen-sink — the spring-boot plugin's whole surface
 
-One module, every knob the `[spring-boot]` plugin has, plus the core `[build-info]` table:
+One module, every knob the `[java.spring-boot]` plugin has, plus the core `[java.build-info]` table:
 
 - `version` — the Boot release, an exact pin; the BOM auto-imports and every
   starter is a versionless coordinate it manages.
-- `aot = true` — the Spring AOT step runs in the build.
+- `aot = true` — asks for the Spring AOT step in the build. JumpKick 0.70 does not run it yet:
+  `jk build` warns `built without [spring-boot] step spring-aot` and packages the jar without the
+  generated classes.
 - `aot-jvm-args`, `aot-args`, `include-tools`, `platform` — written out at their defaults so
   every key is in view: flags for the AOT processor's JVM, arguments the app sees under AOT
   processing, the nested `jarmode` tools (`java -Djarmode=tools -jar …`), and whether Boot's
   BOM is imported as the platform.
-- `[build-info]` — `git.properties` and `META-INF/build-info.properties` in the jar, so the
+- `[java.build-info]` — `git.properties` and `META-INF/build-info.properties` in the jar, so the
   actuator's `/info` reports the commit and version the build came from.
-- `[dev-dependencies] devtools` — on the classpath for `jk dev`, never in the jar.
-- `[runtime-dependencies] h2` — runtime only.
+- `[java.dev-dependencies] devtools` — on the classpath for `jk dev`, never in the jar.
+- `[java.runtime-dependencies] h2` — runtime only.
 - The CycloneDX SBOM jk writes into every jar (`META-INF/sbom/application.cdx.json`) is what the
   actuator's `sbom` endpoint serves: `curl -s localhost:8080/actuator/sbom/application`.
-- `[image]` on the default base (a JRE of the project's `java`) with `aot-cache = true`; Boot jars are unpacked into the CDS/AOT
+- `[java.image]` on the default base (a JRE of the project's `java`) with `aot-cache = true`; Boot jars are unpacked into the CDS/AOT
   layout before training.
 - The `cc.jumpkick.guards:spring` pack in `jk-guards.toml`.
 
 ```sh
-jk build           # layered boot jar at target/kitchen-sink-1.0.0.jar
+jk build           # layered boot jar at target/kitchen-sink-1.0.0-SNAPSHOT.jar
 jk run             # then: curl -s localhost:8080/actuator/info
 jk dev             # reload loop with devtools
 jk guard

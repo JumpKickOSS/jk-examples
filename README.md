@@ -37,9 +37,9 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 |---|---|---|
 | `01-start/java-cli/` | Java | A plain CLI with no framework or plugin, plus core JVM AOT (`jk build --aot-cache`). |
 | `01-start/java-library/` | Java | A library packaged for release: sources and javadoc jars, a Central-ready POM from `[publish]`, `git.properties`, CycloneDX and SPDX SBOMs, JSpecify. |
-| `01-start/java-workspace/` | Java | A framework-free three-module workspace: identity and versions declared once, `[export-dependencies]` vs `[dependencies]`, a contract test shared with `kind = "tests"`, `-m`, `--affected`. |
-| `01-start/kotlin-cli/` | Kotlin | Project-declared Kotlin compiler plugins (`[[kotlin-plugins]]`) via kotlinx-serialization. |
-| `01-start/kotlin-library/` | Kotlin | The `library` template as `jk new` writes it: sources and **Dokka** javadoc jars beside the jar, `git.properties` from `[build-info]`, the `library` guard pack, exact pins. |
+| `01-start/java-workspace/` | Java | A framework-free three-module workspace: identity and versions declared once, `[java.export-dependencies]` vs `[java.dependencies]`, a contract test shared with `kind = "tests"`, `-m`, `--affected`. |
+| `01-start/kotlin-cli/` | Kotlin | Project-declared Kotlin compiler plugins (`[[java.kotlin-plugins]]`) via kotlinx-serialization. |
+| `01-start/kotlin-library/` | Kotlin | The `library` template as `jk new` writes it: a sources jar beside the jar (`[java.dokka]` asks for a Dokka javadoc jar, not built by JumpKick 0.70), `git.properties` from `[java.build-info]`, the `library` guard pack, exact pins. |
 | `01-start/groovy-cli/` | Groovy + Java | Groovy and Java compiled jointly in one module (each calls the other), `CliBuilder`, Spock specs with a data table. |
 | `01-start/java-scala-mixed/` | Java + Scala | **A mixed Java/Scala module through jk's BSP**: one Zinc session for both halves referencing each other, one `scala` build target Metals imports (compiler version and jars, `scalacOptions` / `javacOptions`), `buildTarget/compile` with a Scala diagnostic — the wire recorded by `bsp-session.py`. |
 
@@ -47,24 +47,24 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 
 | Dir | Language | Shows |
 |---|---|---|
-| `02-services/spring-boot-kitchen-sink/` | Java | Spring Boot at an exact pin — web + data-jpa + validation + actuator, BOM auto-import, boot-jar layout, Spring AOT step, `[build-info]`, the actuator `sbom` endpoint over jk's SBOM, dev-scope devtools, `[image]`. |
+| `02-services/spring-boot-kitchen-sink/` | Java | Spring Boot at an exact pin — web + data-jpa + validation + actuator, BOM auto-import, boot-jar layout, `aot = true` (the Spring AOT step, not run by JumpKick 0.70), `[java.build-info]`, the actuator `sbom` endpoint over jk's SBOM, dev-scope devtools, `[java.image]`. |
 | `02-services/spring-boot-petshop/` | Java | Multi-module Spring Boot pet shop (domain / service / web) — Boot's BOM as the workspace platform, workspace DI + MockMvc tests, the spring and monorepo guard packs. |
-| `02-services/micronaut-http/` | Java | Micronaut HTTP service — the `[micronaut]` plugin at an exact platform pin, assembly fat jar, `@MicronautTest` client smoke, `[native]` through `jk native`, `[image]`. |
-| `02-services/quarkus-rest/` | Java | Quarkus REST + Hibernate ORM Panache + Flyway on PostgreSQL 18 — `[quarkus] version` and versionless extensions, the augment and `@QuarkusTest` models from the lock, plain JUnit in `src/test` and Dev Services Postgres in `src/integration`, the fast-jar `[image]`, `jk native`. |
-| `02-services/spring-boot-jpa-enhanced/` | Java | `[hibernate] enhance`: build-time bytecode enhancement from the project's own Hibernate — a lazily loaded `@Lob`, self-tracking dirtiness, association management — each proved by a `@DataJpaTest`. |
-| `02-services/grails-app/` | Groovy | A Grails 8 guestbook (Spring Boot 4): GORM domain and validation, a controller and a GSP page, Spock `DomainUnitTest` / `ControllerUnitTest`, all from one `jk.toml` with `[grails] version`. |
-| `02-services/ktor-petshop/` | Kotlin | Multi-module Ktor + **Koin** + **Exposed** + H2 pet shop — Kotlin workspace dogfood; the `domain` library's Dokka javadoc jar and `[build-info]`. |
-| `02-services/netty-echo/` | Java | Small Netty echo server on the published `netty-all` (4.2 `MultiThreadIoEventLoopGroup`), an `EmbeddedChannel` handler test and `[image]` — lightweight harness seed. |
+| `02-services/micronaut-http/` | Java | Micronaut HTTP service — the `[java.micronaut]` plugin at an exact platform pin, assembly fat jar, `@MicronautTest` client smoke, `[java.native]` through `jk native`, `[java.image]`. |
+| `02-services/quarkus-rest/` | Java | Quarkus REST + Hibernate ORM Panache + Flyway on PostgreSQL 18 — `[java.quarkus] version` and versionless extensions, the augment and `@QuarkusTest` models from the lock, plain JUnit in `src/test` and Dev Services Postgres in `src/integration`, the fast-jar `[java.image]`, `jk native`. |
+| `02-services/spring-boot-jpa-enhanced/` | Java | `[java.hibernate] enhance`: build-time bytecode enhancement from the project's own Hibernate — a lazily loaded `@Lob`, self-tracking dirtiness, association management — each proved by a `@DataJpaTest`. |
+| `02-services/grails-app/` | Groovy | A Grails 8 guestbook (Spring Boot 4): GORM domain and validation, a controller and a GSP page, Spock `DomainUnitTest` / `ControllerUnitTest`, all from one `jk.toml` with `[java.grails] version`. |
+| `02-services/ktor-petshop/` | Kotlin | Multi-module Ktor + **Koin** + **Exposed** + H2 pet shop — Kotlin workspace dogfood; the `domain` library's sources jar (its Dokka javadoc jar is not built by JumpKick 0.70) and `[java.build-info]`. |
+| `02-services/netty-echo/` | Java | Small Netty echo server on the published `netty-all` (4.2 `MultiThreadIoEventLoopGroup`), an `EmbeddedChannel` handler test and `[java.image]` — lightweight harness seed. |
 
 ### 03-fullstack — a JVM backend and a front end
 
 | Dir | Shows |
 |---|---|
-| `03-fullstack/spring-boot-spa/` | **A JVM backend serving a single-page front end**: a `web` node module jk builds on the locked Node.js and packages as a resource jar, the app serving `classpath:/static/` with an SPA fallback, and root `jk dev` running the Vite dev server beside the app, inferred from the dependency. |
-| `03-fullstack/vite-react/` | A Boot app serving a Vite + React SPA from its image: `jk new -t …/webapp --frontend vite-react`, the SPA a node module packaged as a resource jar. |
-| `03-fullstack/two-frontends/` | One Boot API, a Vite admin SPA and a Next storefront that both call it (Vite's proxy, a Next `rewrites()`); root `jk dev` runs all three with no `[dev.sidecars]`. |
-| `03-fullstack/vite-sidecar/` | `[node] dir = "web"`: a Vite front end as a node build of the JVM module, and `jk dev` running Vite beside the app with its proxy to the API. |
-| `03-fullstack/angular/` | An Angular SPA as a node module: `ng build` and `ng test` (Vitest) as jk steps, inferred from `angular.json`; `[image] kind = "static"` ships it on nginx. |
+| `03-fullstack/spring-boot-spa/` | **A JVM backend serving a single-page front end**: a `web` node module jk builds on the locked Node.js and puts on the app's classpath under `static/`, the app serving `classpath:/static/` with an SPA fallback; `jk dev` serves the bundle from the app's build (JumpKick 0.70 does not infer the Vite dev server yet). |
+| `03-fullstack/vite-react/` | A Boot app serving a Vite + React SPA from its image: `jk new -t …/webapp --frontend vite-react`, the SPA a node module whose bundle the Boot jar carries under `static/`. |
+| `03-fullstack/two-frontends/` | One Boot API, a Vite admin SPA and a Next storefront that both call it (Vite's proxy, a Next `rewrites()`); `jk dev -m app` runs the API serving the admin bundle (JumpKick 0.70 runs one program per session and infers no front-end dev server). |
+| `03-fullstack/vite-sidecar/` | `[java.node] dir = "web"`: a Vite front end as a node build of the JVM module, its bundle in the jar under `static/`, and `[dev] ready` gating `jk dev`'s front door. |
+| `03-fullstack/angular/` | An Angular SPA as a node module: `ng build` and `ng test` (Vitest) as jk steps, inferred from `angular.json`; `[java.image] kind = "static"` ships it on nginx. |
 | `03-fullstack/next-standalone/` | A Next.js standalone server as a node module: `jk build`, `jk run`, a distroless Node.js image. |
 | `03-fullstack/sveltekit-node/` | SvelteKit on adapter-node: a Node.js server `jk run` starts and `jk image` ships. |
 
@@ -73,41 +73,41 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 | Dir | Shows |
 |---|---|
 | `04-clients/hello-compose/` | **The small-app path**: the `android/compose` template grown to one screen with a `ViewModel`, JUnit 5 on the logic, a Robolectric Compose UI test on the JVM, and a debug APK in about a minute. |
-| `04-clients/javafx-desktop/` | A JavaFX loan calculator: FXML, a controller, the arithmetic tested without a display, and `[javafx]` putting OpenJFX on the module path for `jk run`. |
+| `04-clients/javafx-desktop/` | A JavaFX loan calculator: FXML, a controller, the arithmetic tested without a display, and `[java.javafx]` putting OpenJFX on the module path for `jk run`. |
 | `04-clients/nowinandroid/` | **The Android north star**: Google's reference app, all 27 modules — Compose, Hilt (unmodified sources), Room auto-migrations, protobuf/datastore, kotlinx-serialization, navigation3, a contentType variant dimension, non-transitive R, demo-debug APK + signed R8 release AAB. No Gradle, no AGP. A pinned checkout plus `overlay/`. |
 
 ### 05-recipes — one feature each
 
 | Dir | Shows |
 |---|---|
-| `05-recipes/codegen/antlr/` | The `[antlr]` preset: an expression language from one grammar — lexer, parser and visitor generated in the package the grammar's directory names, the runtime pinned to the tool's version. |
-| `05-recipes/codegen/openapi/` | The `[openapi]` preset beside `[spring-boot]`: a Spring interface generated from `api/openapi.yaml`, implemented by a Boot controller; a spec edit regenerates. |
-| `05-recipes/codegen/avro/` | The `[avro]` preset: Avro schemas compiled in the generate stage, the classes joining the compile, `string-type`, `[avro] version` written beside the runtime pin so `jk update` moves both. |
-| `05-recipes/codegen/jaxb/` | The `[jaxb]` preset: xjc over `src/main/xsd` into one package, the `jakarta.xml.bind` API and the JAXB runtime as the only dependencies, `[jaxb] version` on the runtime's line. |
-| `05-recipes/codegen/jooq/` | The `[jooq]` preset over DDL scripts: the Flyway migrations applied in memory through `DDLDatabase`, typed tables and references generated, no database for the build. |
+| `05-recipes/codegen/antlr/` | The `[java.antlr]` preset: an expression language from one grammar — lexer, parser and visitor generated in the package the grammar's directory names, the runtime pinned to the tool's version. |
+| `05-recipes/codegen/openapi/` | The `[java.openapi]` preset beside `[java.spring-boot]`: a Spring interface generated from `api/openapi.yaml`, implemented by a Boot controller; a spec edit regenerates. |
+| `05-recipes/codegen/avro/` | The `[java.avro]` preset: Avro schemas compiled in the generate stage, the classes joining the compile, `string-type`, `[java.avro] version` written beside the runtime pin so `jk update` moves both. |
+| `05-recipes/codegen/jaxb/` | The `[java.jaxb]` preset: xjc over `src/main/xsd` into one package, the `jakarta.xml.bind` API and the JAXB runtime as the only dependencies, `[java.jaxb] version` on the runtime's line. |
+| `05-recipes/codegen/jooq/` | The `[java.jooq]` preset over DDL scripts: the Flyway migrations applied in memory through `DDLDatabase`, typed tables and references generated, no database for the build. |
 | `05-recipes/codegen/protobuf/` | The protobuf plugin: provisioned per-OS protoc, Java + Kotlin DSL (lite) codegen. |
-| `05-recipes/codegen/graphql/` | GraphQL codegen as a `[generate]` recipe: DGS codegen's command line over the schema, typed types + client joining the compile, the tool closure fetched and cached. |
-| `05-recipes/lint/checkstyle/` | `[lint] checkstyle` as a cached step after compile: findings as diagnostics with the rule id, `fail-on`, a rule set that repeats nothing `jk format` owns. |
-| `05-recipes/lint/all-tools/` | The four-tool `[lint]` table — Checkstyle, a project PMD ruleset, SpotBugs over the classes, detekt over Kotlin — each its own cached step; runs the real tools so their report parsers see real output. |
+| `05-recipes/codegen/graphql/` | GraphQL codegen as a `[java.generate]` recipe: DGS codegen's command line over the schema, typed types + client joining the compile, the tool closure fetched and cached. |
+| `05-recipes/lint/checkstyle/` | `[java.lint] checkstyle` as a cached step after compile: findings as diagnostics with the rule id, `fail-on`, a rule set that repeats nothing `jk format` owns. |
+| `05-recipes/lint/all-tools/` | The four-tool `[java.lint]` table — Checkstyle, a project PMD ruleset, SpotBugs over the classes, detekt over Kotlin — each its own cached step; runs the real tools so their report parsers see real output. |
 | `05-recipes/build-logic/line-count/` | Project build logic in `.jk/scripts/`: a Groovy stem script at the `after-resources` anchor counts the source lines and hands the result to the app as a resource. |
 | `05-recipes/test/testng/` | TestNG through the JUnit team's engine: `org.testng:testng` declared, the engine injected by `jk lock`, a `@DataProvider` fanned out, a TestNG group as a Platform tag in the tier table. |
 | `05-recipes/test/migrations/` | Flyway and Liquibase over one module's scripts: the unit tier on H2, the integration tier on a PostgreSQL Testcontainer, `jk run` migrating an H2 file, and both tools as pinned `jk tool install` / `jk tool run` commands. |
-| `05-recipes/plugins/intellij-plugin/` | `[intellij]`: an IntelliJ IDEA action compiled against the platform modules `libraries` names, `BasePlatformTestCase` tests in a headless IDE, and the zip an IDE installs from disk. |
-| `05-recipes/plugins/jk-plugin/` | Writing a jk plugin against the published SDK (a manifest plus a code layer with one step) and a consumer that pins the jar by SHA-256, trusts it and builds with its `[hello]` table. |
-| `05-recipes/supply-chain/` | Supply-chain controls as build steps: exact pins and a checksummed lock, `[deny.sources]`, `jk audit` against OSV with a reviewed `[audit] ignore` that expires, a guard keeping the excepted library test-only, SBOMs in the jar and from `jk publish -S`. |
+| `05-recipes/plugins/intellij-plugin/` | `[java.intellij]`: an IntelliJ IDEA action compiled against the platform modules `libraries` names, `BasePlatformTestCase` tests in a headless IDE, and the zip an IDE installs from disk. |
+| `05-recipes/plugins/jk-plugin/` | Writing a jk plugin against the published SDK (a manifest plus a code layer with one step) and a consumer that pins the jar by SHA-256, trusts it and builds with its `[java.hello]` table. |
+| `05-recipes/supply-chain/` | Supply-chain controls as build steps: exact pins and a checksummed lock, `[java.deny.sources]`, `jk audit` against OSV with a reviewed `[audit] ignore` that expires, a guard keeping the excepted library test-only, SBOMs in the jar and from `jk publish -S`. |
 | `05-recipes/migrate/from-maven/` | `jk import pom.xml`: a typical POM (properties, an imported BOM, scopes, a jar manifest) beside the `jk.toml` it becomes, committed unedited; `jk mvn verify` and `jk build` on one tree; a re-import check that the import is reproducible. |
 | `05-recipes/migrate/from-gradle/` | `jk import settings.gradle.kts`: a two-project Kotlin DSL build with a version catalog, a platform, `api`/`implementation`, `application` and a toolchain, evaluated by Gradle in a fork; `jk gradle build` and `jk build` on one tree; the same re-import check. |
-| `05-recipes/packaging/assembly/` | `[application] assembly = true`: a runnable fat jar beside the thin one, merged service files, `java -jar`. |
-| `05-recipes/packaging/native-cli/` | `jk native`: a picocli checksum tool as one GraalVM executable, its reflection config generated by picocli's annotation processor; `[native] enabled = true` leaves `jk build` a JVM build. |
+| `05-recipes/packaging/assembly/` | `[java.application] assembly = true`: a runnable fat jar beside the thin one, merged service files, `java -jar`. |
+| `05-recipes/packaging/native-cli/` | `jk native`: a picocli checksum tool as one GraalVM executable, its reflection config generated by picocli's annotation processor; `[java.native] enabled = true` leaves `jk build` a JVM build. |
 | `05-recipes/packaging/shrink/` | The minified jar: R8 `--classfile` full mode collapsing a fat jar. |
-| `05-recipes/packaging/variants/` | Core `[variants]`: a custom dimension on a plain JVM app — per-value `extra-src` + deps, union lockfile, a default value and an explicit selection. |
+| `05-recipes/packaging/variants/` | `[java.variants]`: a custom dimension on a plain JVM app — per-value `extra-src` + deps, union lockfile, a default value and an explicit selection. |
 | `05-recipes/packaging/profiles-vs-variants/` | The decision matrix as running code: a profile (how), a feature (what capability), and the build-type variant (which product) side by side. |
 
 ### 06-production — everything together
 
 | Dir | Shows |
 |---|---|
-| `06-production/hotel-reservations/` | **Kestrel & Vine Hotels**: Spring Boot 4 in four modules (contract, core, service, rest) + Angular 22 with Material 3; PostgreSQL 18 with an exclusion constraint, Flyway migrations and seed, jOOQ generated from the migrations, MapStruct, JSpecify + NullAway, ArchUnit and project guard rules, unit / Testcontainers / Playwright tiers, `jk dev` with a database sidecar, an OCI image with a trained AOT cache, `AGENTS.md` and `jk graph` aliases. |
+| `06-production/hotel-reservations/` | **Kestrel & Vine Hotels**: Spring Boot 4 in four modules (contract, core, service, rest) + Angular 22 with Material 3; PostgreSQL 18 with an exclusion constraint, Flyway migrations and seed, jOOQ generated from the migrations, MapStruct, JSpecify + NullAway, ArchUnit and project guard rules, unit / Testcontainers / Playwright tiers, `jk dev` with a database sidecar, an OCI image with a trained AOT cache, `AGENTS.md` and `jk code` queries. |
 
 ### ports and bench
 
@@ -157,7 +157,7 @@ benchmarks are not members.
   Grails, a front end). `jk guard` is clean everywhere; where a scenario has tests, the built-in
   `integration` suite and one `[test.suites.<tag>]` per other cost tag give every tagged test
   exactly one tier (`jk test -s <tag>`).
-- **`[image]`** on the default base (a JRE of the project's `java`) with `aot-cache = true` on every runnable service.
+- **`[java.image]`** on the default base (a JRE of the project's `java`) with `aot-cache = true` on every runnable service.
 - **Agent files at every scenario root**, written by `jk agents`: `AGENTS.md` with jk's section
   between `<!-- BEGIN:jumpkick -->` and `<!-- END:jumpkick -->`, `CLAUDE.md` importing it, and
   `.mcp.json` plus `.claude/settings.json` registering `jk mcp` and jk's hook. jk owns the section

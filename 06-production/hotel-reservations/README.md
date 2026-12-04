@@ -13,8 +13,8 @@ on, in one application small enough to read in an afternoon.
 | **Database** | PostgreSQL 18 (`uuidv7()` keys, a no-double-booking exclusion constraint), Flyway migrations and seed |
 | **Data access** | jOOQ, generated from the migration scripts at build time — no database needed to compile |
 | **Mapping** | MapStruct, generated at compile time; only DTOs cross HTTP |
-| **Nullness** | JSpecify `@NullMarked` everywhere, NullAway as a compile error, from one `[nullness]` table per module |
-| **Architecture** | jk guards in the build (module layers, DTO-only controllers, jOOQ confined) + ArchUnit tests |
+| **Nullness** | JSpecify `@NullMarked` everywhere, NullAway as a compile error, from one `[java.nullness]` table per module |
+| **Architecture** | jk guards under `jk guard` and `jk test -g` (module layers, DTO-only controllers, jOOQ confined) + ArchUnit tests |
 | **Frontend** | Angular 22 (signals, zoneless, standalone) with a customised Material 3 theme, under `frontend/` |
 | **Tests** | unit (seconds) · integration (Testcontainers PostgreSQL) · end-to-end (Playwright for Java) |
 | **Shipping** | an OCI image with a trained JEP 514 AOT cache, non-root, read-only filesystem ready |
@@ -60,9 +60,9 @@ hundred guests and six months of reservations around today. The front desk is at
 ## Build, test, ship
 
 ```sh
-jk build                 # compile, generate (jOOQ, MapStruct, Spring AOT), unit tests, guards, Angular build + Vitest
+jk build                 # compile, generate (jOOQ, MapStruct), unit tests, Angular build + Vitest
 jk test                  # the unit tier: domain rules, mappers, web slices, ArchUnit — seconds, no Docker
-jk test -g               # + the integration tier: the real schema on PostgreSQL 18 via Testcontainers
+jk test -g               # + the integration tier (the real schema on PostgreSQL 18 via Testcontainers), then the guards
 jk test -s e2e           # the end-to-end tier: Playwright drives Chromium through booking and the front desk
 jk guard                 # the architecture rules alone
 jk image                 # the OCI image, AOT cache trained, loaded into docker or podman
@@ -74,7 +74,7 @@ docker compose --profile app up   # the image against PostgreSQL 18 (podman comp
 ```text
 hotel-reservations/
   jk.toml                   # workspace: modules, Boot's BOM, shared versions, dev database, graph aliases
-  jk-guards.toml            # the architecture, as rules the build enforces
+  jk-guards.toml            # the architecture, as rules `jk guard` enforces
   AGENTS.md                 # how a coding agent works here (jk's section + this project's rules)
   compose.yaml              # PostgreSQL 18 for dev; the image + database for "production"
   backend/
@@ -109,7 +109,7 @@ there are rooms and checks that exactly the right number win.
 
 ### jOOQ without a database
 
-`[jooq]` in `backend/service/jk.toml` generates the table classes from `db/migration/*.sql` through
+`[java.jooq]` in `backend/service/jk.toml` generates the table classes from `db/migration/*.sql` through
 jOOQ's DDL interpreter: a fresh clone compiles with no PostgreSQL running, and a migration edit
 regenerates. The interpreter runs on H2, so PostgreSQL-only DDL (the extension, `uuidv7()`
 defaults, the exclusion constraint) sits between `[jooq ignore]` markers, and indexed strings are
@@ -148,9 +148,10 @@ uses a Spring annotation (a stub `Component` stands in for Spring) and must be f
 
 ### Production notes
 
-- **Startup.** Spring AOT (`[spring-boot] aot = true`) generates bean definitions at build time,
-  and the image carries a JEP 514 AOT cache trained by starting the app inside the image's JVM.
-  The training run has no database, so `[image.training-env]` turns migrations off and exits once
+- **Startup.** Spring AOT (`[java.spring-boot] aot = true`) generates bean definitions at build time
+  (JumpKick 0.70 does not run the AOT step yet: `jk build` warns `built without [spring-boot] step
+  spring-aot`, and the app starts without it), and the image carries a JEP 514 AOT cache trained by starting the app inside the image's JVM.
+  The training run has no database, so `[java.image.training-env]` turns migrations off and exits once
   the context has refreshed; the image itself never sees those settings. Migrations are switched by
   `hotel.migrate-on-start` (read at run time) rather than `spring.flyway.enabled`, because Spring AOT
   fixes property conditions when it generates the context.
@@ -161,16 +162,17 @@ uses a Spring annotation (a stub `Component` stands in for Spring) and must be f
   and lookups by POST so a last name never lands in a URL or an access log.
 - **Errors** are RFC 9457 problem details with stable `type` URIs the frontend switches on.
 - **Operations.** Actuator liveness and readiness probes, Prometheus metrics, `/actuator/info` with
-  the git commit (`[build-info]`), the SBOM endpoint, ECS JSON logs, graceful shutdown.
+  the git commit (`[java.build-info]`), the SBOM endpoint, ECS JSON logs, graceful shutdown.
 - **What a real deployment adds:** TLS at the edge, secrets from a manager instead of environment
   defaults, database backups, and a shared rate limiter in front of several instances.
 
 ## Working with a coding agent
 
 `AGENTS.md` starts with JumpKick's own section (jk keeps it current) and then this project's rules.
-The workspace has a code graph: `jk graph query "how is a stay priced"` answers with `file:line`
-references within a token budget, `jk graph read PricingPolicy.quote` prints one method, and
-`[graph.aliases]` in `jk.toml` teaches it the hotel's vocabulary ("booking" is a `Reservation`).
+The workspace has a code graph: `jk code query "how is a stay priced"` answers with `file:line`
+references within a token budget, and `jk code read PricingPolicy.quote` prints one method.
+`[graph.aliases]` in `jk.toml` records the hotel's vocabulary ("booking" is a `Reservation`) for the
+graph; JumpKick 0.70 does not read that table yet, so a question has to use the code's own names.
 
 ## Credits
 
