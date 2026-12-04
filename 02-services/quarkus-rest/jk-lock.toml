@@ -4350,8 +4350,8 @@ checksum   = "sha256:44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf0
 
 [[tool]]
 resolved-by = "quarkus/deployment"
-plugin      = "quarkus 1.0.0 jk 0.70.2-SNAPSHOT jar c7f05d60d9815bbe"
-inputs      = "sha256:5a553d5f6d3c0cb1b20c3f0db856b3cac3c5cb80c8ba87fca6eb8711588434fa"
+plugin      = "quarkus 1.0.0 jk 0.70.2 jar f155f910fb1cbfdd"
+inputs      = "sha256:6b7cabd93943b12afb23bbd3a82072c54e2b2a0f3f1a1915aab1eba6b74cbdba"
 files = [
   "com.aayushatharva.brotli4j:brotli4j-parent:1.24.0!pom sha256:7f4f1dfa0bd70d26a1ecee6338595708b0d6f1711c2bb81520d3d4c94634f76f",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0 sha256:cd0ac4425d2c8449723c93d66ec4379faf1093eb6609ede83e49947f90a772e8",
@@ -5176,8 +5176,8 @@ files = [
 
 [[tool]]
 resolved-by = "quarkus/test-deployment"
-plugin      = "quarkus 1.0.0 jk 0.70.2-SNAPSHOT jar c7f05d60d9815bbe"
-inputs      = "sha256:deb862e3c2805eff16cfc8a4e7006b128291570828ddf263b2f1827d030373d5"
+plugin      = "quarkus 1.0.0 jk 0.70.2 jar f155f910fb1cbfdd"
+inputs      = "sha256:d5950c662d8ace61647e1f22b4f79b172cfc2b77a5d53291568544801e0cb889"
 files = [
   "aopalliance:aopalliance:1.0 sha256:0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08",
   "aopalliance:aopalliance:1.0!pom sha256:26e82330157d6b844b67a8064945e206581e772977183e3e31fec6058aa9a59b",
