@@ -3,28 +3,24 @@
 <!-- BEGIN:jumpkick -->
 ## JumpKick
 
-This project builds with **JumpKick** (`jk`), not Maven or Gradle: `jk` MCP tools first, the CLI as
-fallback. jk rewrites this section; put project rules outside the markers.
+**JumpKick** (`jk`) builds, tests and indexes this project: `jk` MCP tools first, the CLI as fallback.
+JumpKick rewrites this section; put project rules outside the markers.
 
 | To | MCP | CLI |
 |---|---|---|
-| test, fix what the verdict names, rerun | `run()` | `jk -a test` |
-| one class / one suite | `run(classes=[C])` / `run(suites=[s])` | `-S C` / `-s s` |
-| build | `run(kind=build)` | `jk -a build` |
+| test, fix what the verdict names, rerun | `build()` | `jk test -a` |
+| some tests / one suite | `build(tests=[T])` / `build(suites=[s])` | `-S T` / `-s s` |
+| build | `build(kind=build)` | `jk -a build` |
 | every error of the last run | `diagnostics()` | `jk results -A` |
-| add / remove / pin a dependency | `deps` | `jk add` / `jk remove` |
-| who uses `T.m`, `T.f`, `T`, `column:t.c` / rename or move it | `callers` / `rename` | `jk graph callers\|rename` |
-| what a build would run | | `jk explain` |
-| finish: tests + guards | `run(kind=gate)` | `jk -a test -g` |
+| who uses `T.m`, `T.f`, `T`, `env:NAME` / rename it | `usages` / `rename` | `jk code usages` |
 | anything else | `skill(topic=…)` | `jk skill <topic>` |
 
-- Done when the gate is OK, or when `rename` says the task is done (it ran the tests and guards).
-  `· up to date`: nothing was left to run. A `W` saying an input moved: rerun. A guard rule id:
-  `jk guard explain <id>`.
-- `callers` and `rename` answers are compiled facts and final: do not grep, re-read or re-test to check;
-  apply the uses `rename` lists with its `also`.
-- Never add `pom.xml` or Gradle files, run `mvn` or `./gradlew`, or edit `jk-guards-baseline.toml`.
-- `node = N` in `jk.toml` pins Node.js: `jk node exec -- <cmd>`, never a host `node` or `npm`.
+- Done when `build()` is OK, or when `rename` says the task is done (it ran the tests).
+  `· up to date`: nothing was left to run. A `W` saying an input moved: rerun.
+- A complete `usages` answer is final: do not grep, re-read or re-test to check it.
+- Java: settings under `[java]` in `jk.toml` (`[java] version = 25` is the language level), dependencies in `[java.dependencies]` and `[java.test-dependencies]`, named `group:artifact`. Never add `pom.xml` or Gradle files, or run `mvn` or `./gradlew`.
+- House rules: when the root has `jk-guards.toml`, `jk guard` (`build(kind=guard)`) before handing work back; `skill(topic=guards)`.
+- Dependencies: MCP `call(tool="deps", args={action, packages})` (add, remove, pin), else `jk add` / `jk remove`. Install, publish, bundles: `skill(topic=packaging)`.
 <!-- END:jumpkick -->
 
 <!-- BEGIN:nextjs-agent-rules -->
