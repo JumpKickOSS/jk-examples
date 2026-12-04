@@ -37,18 +37,19 @@ jk test
 
 ```text
 $ jk build
-jk: + Build > Build successful. Built target/line-count-0.0.1-SNAPSHOT.jar - took 1.9s
+info: Java:test Jdk: tests run on temurin-25.0.4.1: line-count
+jk: + Build > Build successful. Built project - took 1.3s
 
 $ jk run
-jk: > Run > Executing `java -jar target/line-count-0.0.1-SNAPSHOT.jar`
-
-Line Count: 74
+jk: > Run > Build successful. Built project - took 39ms
+Line Count: 79
 
 $ jk test
-+ Test Successful: Passed 1 test - took 10ms
+info: Java:test Jdk: tests run on temurin-25.0.4.1: line-count
+jk: + Test > Tests passed. Build up to date (served from cache) - took 22ms
 ```
 
-`74` is this sample's own Java, `src/main` and `src/test` together, so the number moves when
+`79` is this sample's own Java, `src/main` and `src/test` together, so the number moves when
 you edit either. Nothing asserts a literal count — see below.
 
 ## What the test proves
@@ -66,7 +67,7 @@ unchanged tree replays the previous output instead of re-running the script:
 
 ```text
 $ jk build
-jk: + Build > Build successful, project up to date - took 15ms
+jk: + Build > Build successful. Build up to date - took 19ms
 ```
 
 Test sources are part of that key, which is why editing `AppTest` re-runs the count rather

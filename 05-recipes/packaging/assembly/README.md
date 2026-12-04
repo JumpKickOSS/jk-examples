@@ -57,22 +57,23 @@ writes `assembly-0.0.1.jar` and `assembly-0.0.1-all.jar`.
 Output below is real, captured with `--no-ansi` so it pastes cleanly.
 
 ```console
-$ jk build -u
-jk: + Build > Build successful. Built target/assembly-0.0.1-SNAPSHOT-all.jar - took 143ms
+$ jk build -u              # target/assembly-0.0.1-SNAPSHOT.jar and target/assembly-0.0.1-SNAPSHOT-all.jar
+info: Java:test Jdk: tests run on temurin-25.0.4.1: assembly
+jk: + Build > Build successful. Build up to date - took 577ms
 
 $ jk test -u
-+ Test Successful: Passed 2 tests - took 47ms
+info: Java:test Jdk: tests run on temurin-25.0.4.1: assembly
+jk: + Test > Tests passed. Build up to date (served from cache) - took 38ms
 
 $ jk assemble -u          # same work, named for the packaging step
-jk: + Build > Build successful. Built target/assembly-0.0.1-SNAPSHOT-all.jar - took 64ms
+jk: + Assemble > Build successful. Build up to date - took 16ms
 
 $ jk run -u
-jk: > Run > Executing `java -jar target/assembly-0.0.1-SNAPSHOT-all.jar`
-
+jk: > Run > Build successful. Built project - took 18ms
 sha256(assembly-app) = 7b3f920f1dd85d7741b976d4c7e8a075fc6447c3fee820cec387b93ea7499e03
 ```
 
-`jk run` launches the fat jar itself. Standalone, with arguments, no classpath:
+The fat jar runs standalone, with arguments, no classpath:
 
 ```console
 $ java -jar target/assembly-0.0.1-SNAPSHOT-all.jar
@@ -156,7 +157,8 @@ Archive:  target/assembly-0.0.1-SNAPSHOT.jar
 
 ```console
 $ jk lock -u
-jk: + Lock > Lock successful. Resolved 11 dependencies - took 127ms
+jk-lock.toml is up to date
+jk: + Lock > Build successful. Build up to date - took 245ms
 ```
 
 ## Related
