@@ -167,8 +167,10 @@ benchmarks are not members.
 
 ## Running
 
-Prerequisite: **JumpKick 0.70.0** or later. Every manifest and lock here is in its format (`jk
-migrate` wrote them from the Java-only jk's): jk 0.60 and earlier cannot build them.
+Prerequisite: **JumpKick 0.70.2** or later. Every manifest and lock here is in JumpKick 0.70's
+format (`jk migrate` wrote them from the Java-only jk's): jk 0.60 and earlier cannot build them.
+The locks are written by 0.70.2, the starter guard packs are pinned at 0.70.2, and jk-plugin
+compiles against the plugin SDK 0.70.2, the first whose published POM carries `jk-host`.
 
 ```sh
 # release install (`jk self update` moves an installed jk to the newest release)
@@ -205,7 +207,7 @@ refused = "…"                        # what a jk that refuses the scenario on 
                                      # that stops with it is refused as documented, not failed
 ```
 
-The two Android scenarios declare `refused`: JumpKick 0.70.0 does not build Android (planned after
+The two Android scenarios declare `refused`: JumpKick 0.70 does not build Android (planned after
 its first release) and says so before any work; jk 0.60.0 and older build them.
 
 ```sh
