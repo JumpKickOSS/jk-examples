@@ -12,25 +12,25 @@ and the tests prove them on two databases, one per tier:
 | `jk test -s integration` | `MigrationsPostgresTest` | a `postgres:18-alpine` Testcontainer |
 
 ```toml
-[dependencies]
+[java.dependencies]
 flyway-core       = "…"
 flyway-postgresql = "…"    # Flyway's PostgreSQL support is its own module
 liquibase-core    = "…"
 postgresql        = "…"
 h2                = "…"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter             = "…"
 testcontainers-postgresql = "org.testcontainers:testcontainers-postgresql:…"
 slf4j-simple              = "…"
 ```
 
 Nothing about migrations is in `jk.toml` beyond those libraries. The same scripts feed
-[`05-recipes/codegen/jooq`](../../codegen/jooq/), where the `[jooq]` preset generates from them
+[`05-recipes/codegen/jooq`](../../codegen/jooq/), where the `[java.jooq]` preset generates from them
 without any database at all.
 
 ```sh
-jk build                        # compiles, runs the unit tier on H2, packages target/migrations-1.0.0.jar
+jk build                        # compiles, runs the unit tier on H2, packages target/migrations-1.0.0-SNAPSHOT.jar
 jk test                         # Passed 2 tests
 jk test -s integration          # Passed 1 test — starts the Postgres container, migrates it twice
 jk run                          # flyway: 2 applied [1, 2] · liquibase: 1 change set(s) · tables: audit_log, customers, databasechangelog, databasechangeloglock, flyway_schema_history, orders
@@ -65,7 +65,7 @@ unaffected.
 ## The tools as commands
 
 Outside the application — a shared development database, an `info`, a `repair`, a `validate` in
-CI — each tool is a command against a database, run as a pinned [tool](https://github.com/JumpKickOSS/jk/blob/main/docs/user/tools.md)
+CI — each tool is a command against a database, run as a pinned [tool](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/README.md)
 with the JDBC driver beside it and the URL through the tool's own variables (`FLYWAY_URL`,
 `LIQUIBASE_COMMAND_URL`) or on the command line. Installed once, pinned, with the driver beside
 it, each launcher is a command on `PATH`; against a Postgres on `localhost:5432` with `app`/`app`:

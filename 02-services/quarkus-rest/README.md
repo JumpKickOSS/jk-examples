@@ -5,7 +5,7 @@ Bean Validation, Flyway migrations and health checks on PostgreSQL. It starts fr
 `jk new -t quarkus/hello` and keeps that shape: one `jk.toml`, no `pom.xml`, no Maven wrapper.
 
 ```toml
-[quarkus]
+[java.quarkus]
 version = "…"           # the platform BOM, an exact pin; every io.quarkus extension below is versionless
 ```
 
@@ -46,13 +46,13 @@ docker run --rm -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://db:5432/talks qua
 
 ## Teaches
 
-- A Quarkus app in `jk.toml`: `[quarkus] version`, versionless extensions, test libraries on
-  `[test-dependencies]` only.
+- A Quarkus app in `jk.toml`: `[java.quarkus] version`, versionless extensions, test libraries on
+  `[java.test-dependencies]` only.
 - Tiers by directory: logic in `src/test`, anything that needs a container in `src/integration`.
-- `[native] enabled = true` makes `jk native` available without changing what `jk build` ships.
+- `[java.native] enabled = true` makes `jk native` available without changing what `jk build` ships.
 
 ## Validates
 
 - `quarkus-augment` with a datasource, Flyway and Hibernate (the extension closure from the lock).
 - `quarkus-test-model` for `@QuarkusTest` with Dev Services through Testcontainers.
-- The fast-jar tree as the artifact and the image layer, with `[native]` declared.
+- The fast-jar tree as the artifact and the image layer, with `[java.native]` declared.

@@ -1,6 +1,6 @@
 # 05-recipes/lint/all-tools — Checkstyle, PMD, SpotBugs and detekt in one module
 
-The four-tool variant of [`../checkstyle`](../checkstyle/): one `[lint]` table enables each tool
+The four-tool variant of [`../checkstyle`](../checkstyle/): one `[java.lint]` table enables each tool
 with its configuration, and each is a cached step after compile — `lint-checkstyle` and `lint-pmd`
 over `src/main/java`, `lint-spotbugs` over the compiled classes against the compile classpath,
 `lint-detekt` over `src/main/kotlin`. Every tool's report is read back (Checkstyle's and detekt's
@@ -12,14 +12,14 @@ priorities 1–2 and SpotBugs priority 1 are errors, the rest and detekt's findi
 threshold beside it.
 
 ```toml
-[lint]
+[java.lint]
 checkstyle = "checkstyle.xml"
 pmd        = ["pmd.xml"]
 spotbugs   = true
 detekt     = true
 ```
 
-None of the tools is in `[dependencies]`: each is fetched at its pinned release
+None of the tools is in `[java.dependencies]`: each is fetched at its pinned release
 (`checkstyle-version`, `pmd-version`, `spotbugs-version`, `detekt-version`, or the release jk
 pins for each when the key is absent) into the store and forked on the build JDK. `pmd.xml` is a project
 ruleset over PMD's `category/java/bestpractices.xml` minus `SystemPrintln`, since a command-line
@@ -28,7 +28,7 @@ constants (`MagicNumber`) and matches its file name (`MatchingDeclarationName`).
 Kotlin sides are independent: `Sample` is the program, `Band` is what detekt audits.
 
 ```sh
-jk build     # compiles Java and Kotlin, runs the four tools, tests, packages target/lint-all-tools-0.0.1.jar
+jk build     # compiles Java and Kotlin, runs the four tools, tests, packages target/lint-all-tools-0.0.1-SNAPSHOT.jar
 jk build     # up to date: four cached lint steps
 jk explain   # lists lint-checkstyle, lint-pmd, lint-spotbugs, lint-detekt
 jk run       # 200 -> OK / 400 -> FAIL / 429 -> RETRY / 500 -> RETRY

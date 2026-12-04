@@ -6,9 +6,9 @@ It starts from `jk new -t library` and adds what a release needs:
 
 | What | Where |
 |------|-------|
-| Jar, **sources jar** and **javadoc jar** — written by `jk build` because there is no `[application]` | `target/` |
+| Jar, **sources jar** and **javadoc jar** — written by `jk build` because there is no `[java.application]` | `target/` |
 | A **POM Maven Central would accept**: name, description, URL, license, developers, SCM | `[publish]` + `description` in `jk.toml` |
-| `git.properties` in the jar: commit, branch, dirty flag | `[build-info]` |
+| `git.properties` in the jar: commit, branch, dirty flag | `[java.build-info]` |
 | A **CycloneDX** and an **SPDX** SBOM of the runtime closure | `jk publish -S` → `target/sbom/` |
 | **JSpecify** `@NullMarked` packages; the `library` guard pack checks every package is marked | `package-info.java`, `jk-guards.toml` |
 | JUnit 6 with a parameterized property test (allocation sums to the original) | `src/test/java` |
@@ -30,7 +30,7 @@ central` there, signed with `[publish] key-file`; see jk's
 
 ## Teaches
 
-- A library is a project with no `[application]`; jk then writes the three jars a release carries.
+- A library is a project with no `[java.application]`; jk then writes the three jars a release carries.
 - `[publish]` holds the POM metadata, so `jk.toml` stays the one place the coordinate is described.
 - The SBOM comes from the lockfile's runtime rows: what you locked is what you declare you ship.
 

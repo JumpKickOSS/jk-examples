@@ -6,7 +6,7 @@ engine, on a release line of its own — beside the launcher, so the lock is the
 engine appears:
 
 ```toml
-[test-dependencies]
+[java.test-dependencies]
 testng = "…"
 ```
 
@@ -19,7 +19,7 @@ method from the engine's ids — and a failing method is named in `target/jk-res
 TestNG's own assertion message (`expected [5] but found [4]`).
 
 ```sh
-jk build                        # compiles, runs the unit tier (5 TestNG tests), packages target/testng-adder-1.0.0.jar
+jk build                        # compiles, runs the unit tier (5 TestNG tests), packages target/testng-adder-1.0.0-SNAPSHOT.jar
 jk test                         # Passed 5 tests: AdderTest's two methods and the three data-provider rows
 jk test -s integration          # Passed 1 test: AdderIntegrationTest
 jk run                          # 2 + 2 = 4

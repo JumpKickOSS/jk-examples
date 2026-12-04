@@ -2,7 +2,7 @@
 
 A server-rendered Grails app: a GORM domain class, a controller, a GSP page, and Spock unit tests,
 on Grails 8 (Apache, Spring Boot 4) and Groovy 5. It starts from `jk new -t grails/hello`. There
-is no Gradle and no Grails CLI: `[grails] version` pins the BOM, and every `org.apache.grails`
+is no Gradle and no Grails CLI: `[java.grails] version` pins the BOM, and every `org.apache.grails`
 dependency is versionless under it.
 
 ```sh
@@ -31,7 +31,7 @@ same app would have to declare it.
 
 ## Teaches
 
-- A Grails app in one `jk.toml`: `[grails] version`, versionless `org.apache.grails` dependencies, the
+- A Grails app in one `jk.toml`: `[java.grails] version`, versionless `org.apache.grails` dependencies, the
   `grails-app/` layout jk compiles as-is.
 - GORM validation, GSP forms and Grails' Spock testing traits.
 

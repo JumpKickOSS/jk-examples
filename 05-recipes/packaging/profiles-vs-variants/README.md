@@ -5,7 +5,7 @@ Three knobs that are easy to confuse, side by side in one small app:
 | Knob | Question | Here | Command |
 |------|----------|------|---------|
 | **Profile** | *how* to build | `[profiles.strict]` turns javac lint into errors; same artifact either way | `jk build --profile strict` |
-| **Feature** | *what* optional capability | `[features.json]` gates the `gson` dependency (`optional = true`) | `jk build` (default on); `jk tree --no-default-features` shows the graph without it |
+| **Feature** | *what* optional capability | `[java.features.json]` gates the `gson` dependency (`optional = true`) | `jk build` (default on); `jk tree --no-default-features` shows the graph without it |
 | **Variant** | *which* product | the built-in build-type dimension; `release` compiles the extra `ReleaseStamp` class from `src-release/` via `extra-src` | `jk build --release` |
 
 Environments (dev / test / prod configuration) are **none** of these — that is runtime
@@ -27,4 +27,4 @@ class does not survive a variant switch, so no `jk clean` is needed between sele
 `gson` is an exact pin that `jk update` moves. The fat jar (`assembly = true`) is what
 makes `java -jar` work with the feature dependency on the classpath.
 
-`[features]` `default = ["json"]` switches the `json` feature on in a plain `jk build`; `jk new` writes no `[features]` table.
+`[java.features]` `default = ["json"]` switches the `json` feature on in a plain `jk build`; `jk new` writes no `[java.features]` table.

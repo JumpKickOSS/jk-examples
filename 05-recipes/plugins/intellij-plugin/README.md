@@ -12,22 +12,22 @@ ls target/sort-lines-1.0.0-SNAPSHOT.zip
 
 Install it with **Settings → Plugins → ⚙ → Install Plugin from Disk…** and pick the zip.
 
-## The `[intellij]` table
+## The `[java.intellij]` table
 
 ```toml
-[intellij]
+[java.intellij]
 version   = "…"                     # the platform build number, as the IDE's About dialog shows it (IC-<build>)
 libraries = ["platform:ide-impl"]   # the platform modules the code compiles against
 
-[repositories.jetbrains]
+[java.repositories.jetbrains]
 url    = "https://www.jetbrains.com/intellij-repository/releases"
 groups = ["com.jetbrains.intellij.*"]
 
-[repositories.ij-deps]
+[java.repositories.ij-deps]
 url    = "https://packages.jetbrains.team/maven/p/ij/intellij-dependencies"
 groups = ["org.jetbrains.intellij.deps.fastutil"]
 
-[test-dependencies]
+[java.test-dependencies]
 junit = "junit:junit:…"
 ```
 

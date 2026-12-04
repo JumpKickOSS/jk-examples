@@ -1,6 +1,6 @@
 # 05-recipes/packaging/shrink — the minified jar
 
-`[application] minified = true` runs R8 `--classfile` full mode over the app and its runtime
+`[java.application] minified = true` runs R8 `--classfile` full mode over the app and its runtime
 closure and writes one slim executable jar beside the fat jar. Validation is behavioral (the
 `-min.jar` runs) and structural (unreferenced library code is gone).
 
@@ -21,4 +21,4 @@ R8 is a tool jk provisions itself, so the manifest declares no extra repository 
 effective keep rules jk derived are written next to the artifact as
 `target/shrink-cli-1.0.0-min-keep.pro`.
 
-The `[minified]` table holds the R8 options (`keep`, `obfuscate`) for the `minified = true` jar; `jk new` does not write one.
+The `[java.minified]` table holds the R8 options (`keep`, `obfuscate`) for the `minified = true` jar; `jk new` does not write one.

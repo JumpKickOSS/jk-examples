@@ -18,9 +18,9 @@ jk run -- ledger.csv
 | `<groupId>`, `<artifactId>`, `<version>`, `<description>` | the same fields |
 | `maven.compiler.release` = 25 | `java = 25` (a language level, not a JDK pin) |
 | `${commons-csv.version}`, `${slf4j.version}` properties | resolved into exact pins |
-| `junit-bom` imported in `<dependencyManagement>` | `[platform-dependencies]`; `junit-jupiter = "managed"` |
-| compile / runtime / test scopes | `[dependencies]` / `[runtime-dependencies]` / `[test-dependencies]` |
-| `maven-jar-plugin` manifest `mainClass` | `[application] main` |
+| `junit-bom` imported in `<dependencyManagement>` | `[java.platform-dependencies]`; `junit-jupiter = "managed"` |
+| compile / runtime / test scopes | `[java.dependencies]` / `[java.runtime-dependencies]` / `[java.test-dependencies]` |
+| `maven-jar-plugin` manifest `mainClass` | `[java.application] main` |
 | compiler, surefire and jar plugin versions | nothing: jk's own steps do that work |
 
 `jk import` also writes a report (Tier 1 lossless, Tier 2 review, Tier 3 not imported) and jk's

@@ -1,6 +1,6 @@
 # Assembly (fat) jar
 
-`[application] assembly = true` makes `jk build` write a runnable **fat jar** beside the
+`[java.application] assembly = true` makes `jk build` write a runnable **fat jar** beside the
 thin one. This sample exists to prove the bundling actually happens, so it has a real
 runtime dependency — Apache Commons Codec — and `main` cannot print its line without it.
 
@@ -15,29 +15,31 @@ assembly/
 The whole manifest, versions elided (`jk.toml` has the exact pins):
 
 ```toml
-group = "com.example"
 name = "assembly"
 version = "0.0.1"
-java = 25
 
-[application]
+[java]
+group = "com.example"
+version = 25
+
+[java.application]
 main     = "demo.App"
 assembly = true # also writes target/assembly-0.0.1-SNAPSHOT-all.jar
 
 # Bundled into the fat jar — main hashes with it, so the jar cannot run without it.
-[dependencies]
+[java.dependencies]
 commons-codec = "…"
 
 # Compile-time only (@NullMarked): present on javac's path, absent from every jar.
-[provided-dependencies]
+[java.provided-dependencies]
 jspecify = "…"
 
-[test-dependencies]
+[java.test-dependencies]
 junit-jupiter = "…"
 ```
 
 A bare version is an **exact** pin: `jk build` and `jk lock` never move it, while `"latest"`
-would move under you — see [version strings](https://github.com/JumpKickOSS/jk/blob/main/docs/user/projects.md#version-strings).
+would move under you — see [version strings](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/manifest.md).
 
 Artifacts are **additive** — the thin jar is always written too:
 
@@ -108,10 +110,10 @@ $ unzip -l target/assembly-0.0.1-SNAPSHOT-all.jar | grep -c 'META-INF/versions'
 0
 ```
 
-`jspecify` is a `[provided-dependencies]` entry — it supplies `@NullMarked` at compile time
+`jspecify` is a `[java.provided-dependencies]` entry — it supplies `@NullMarked` at compile time
 and is packaged nowhere. And commons-codec's `META-INF/versions/9/module-info.class` is dropped,
 because a JPMS descriptor inside a single classpath jar breaks it. Both are the documented
-behaviour in [Packaging](https://github.com/JumpKickOSS/jk/blob/main/docs/user/packaging.md).
+behaviour in [Packaging](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/packaging.md).
 
 ## The failure mode: the thin jar alone
 
@@ -159,7 +161,7 @@ jk: + Lock > Lock successful. Resolved 11 dependencies - took 127ms
 
 ## Related
 
-[Packaging](https://github.com/JumpKickOSS/jk/blob/main/docs/user/packaging.md) · [Projects](https://github.com/JumpKickOSS/jk/blob/main/docs/user/projects.md) ·
-[Lockfile](https://github.com/JumpKickOSS/jk/blob/main/docs/user/lockfile.md) · [shrink](../shrink/) adds R8 on top of this.
+[Packaging](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/packaging.md) · [Projects](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/manifest.md) ·
+[Lockfile](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/manifest.md#the-lock) · [shrink](../shrink/) adds R8 on top of this.
 
-The `[nullness]` table adds `include = ["demo"]`: the sources live in `demo`, outside the group, which is the default package set NullAway checks.
+The `[java.nullness]` table adds `include = ["demo"]`: the sources live in `demo`, outside the group, which is the default package set NullAway checks.

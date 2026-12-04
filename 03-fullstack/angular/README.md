@@ -11,4 +11,4 @@ jk image --tarball target/angular.tar   # nginx serving dist/, from `[image] kin
 ```
 
 A static front end packages nothing until a JVM module depends on it (then `dist/` rides in a
-resource jar under `static/`) or, as here, `[image] kind = "static"` asks for an nginx image.
+resource jar under `static/`) or, as here, `[java.image] kind = "static"` asks for an nginx image.

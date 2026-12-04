@@ -15,8 +15,8 @@ java-workspace/
 | Idea | Where |
 |------|-------|
 | **Identity once**: `group`, `version`, `java` live in the root; a module's `jk.toml` needs only `name` | `*/jk.toml` |
-| **One version per library**: `[workspace.dependencies]` pins JSpecify and JUnit; modules say `jspecify.workspace = true` | root `jk.toml` |
-| **API vs implementation**: `api` *exports* JSpecify (`[export-dependencies]`), so every module that depends on `api` compiles against it; a plain `[dependencies]` entry would reach consumers only at runtime | `api/jk.toml` |
+| **One version per library**: `[workspace.java.dependencies]` pins JSpecify and JUnit; modules say `jspecify.workspace = true` | root `jk.toml` |
+| **API vs implementation**: `api` *exports* JSpecify (`[java.export-dependencies]`), so every module that depends on `api` compiles against it; a plain `[java.dependencies]` entry would reach consumers only at runtime | `api/jk.toml` |
 | **Sibling edges**: `api.workspace = true` — built in dependency order, from source, no install step | `store/`, `cli/` |
 | **Shared test code**: `api`'s abstract `LinkStoreContract` runs against both stores through `api = { workspace = true, kind = "tests" }` | `store/jk.toml` |
 | **Tiers with no table**: `@Tag("integration")` puts a test in the built-in `integration` suite of whichever module holds it; a suite declared at the root would run in every member | `store/` |
@@ -36,7 +36,7 @@ jk guard
 ## Teaches
 
 - A workspace is a root `jk.toml` with `[workspace] modules` and one lockfile; members are small.
-- The difference between `[dependencies]` and `[export-dependencies]` for a module others build on.
+- The difference between `[java.dependencies]` and `[java.export-dependencies]` for a module others build on.
 - Sharing tests between modules with `kind = "tests"` instead of a separate test-utils module.
 
 ## Validates

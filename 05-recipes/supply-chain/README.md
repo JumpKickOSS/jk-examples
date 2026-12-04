@@ -8,8 +8,8 @@ jk itself, with no plugins and no extra CI tools:
 |---|---|---|
 | Lockfile | `jk-lock.toml` | Every artifact, its exact version, its SHA-256 and the licences its POM declares. `jk build` never re-resolves; a changed byte fails the fetch. |
 | Exact pins | `[guards.no-floating-versions]` | No ranges, no `latest`, no snapshots in `jk.toml`. |
-| Repository deny list | `[deny.sources]` | `jk deny` refuses any locked artifact served from a named host. |
-| Licence allow list | `[deny.licenses]` | `jk deny` refuses an artifact none of whose licences is allowed. |
+| Repository deny list | `[java.deny.sources]` | `jk deny` refuses any locked artifact served from a named host. |
+| Licence allow list | `[java.deny.licenses]` | `jk deny` refuses an artifact none of whose licences is allowed. |
 | No copyleft shipped | `[guards.no-copyleft-in-what-ships]` | The build fails if a main or runtime dependency is only GPL/AGPL/LGPL. Test libraries are not judged. |
 | Advisory audit | `jk audit` | Every locked artifact checked against OSV; non-zero exit on a finding, so CI fails on it. |
 | Reviewed exception | `[audit] ignore` | One advisory accepted with a reason and an expiry. On `until` it counts again. |
@@ -38,7 +38,7 @@ ignore = [
 ]
 ```
 
-The guard makes the reason enforceable: if someone moves `commons-io` to `[dependencies]`,
+The guard makes the reason enforceable: if someone moves `commons-io` to `[java.dependencies]`,
 `jk build` fails with `instead = "java.nio.file.Files"`. Once `until` passes, `jk audit` counts
 the advisory again and CI fails until someone looks at it. The real fix is `jk update`.
 
@@ -51,7 +51,7 @@ the advisory again and CI fails until someone looks at it. The real fix is `jk u
 ## Validates
 
 - `jk audit` against OSV with an `[audit] ignore` entry that has an expiry, and its exit code.
-- `[deny.sources]` and `[deny.licenses]` through `jk deny`, over the licences the lock records.
+- `[java.deny.sources]` and `[java.deny.licenses]` through `jk deny`, over the licences the lock records.
 - `depend` guards: `licenses = { forbid = [...] }` over main and runtime rows.
 - `depend` guards: `no-dynamic`/`no-snapshot`, and `only-in` with `instead`.
 - SBOM: embedded in the jar, and written by `jk publish -S -U`.

@@ -35,7 +35,7 @@ there is no `[test]` table.
 
 ## Teaches
 
-- An Android app in one `jk.toml`: `[android]` with `compose = true`, the Compose BOM as a platform.
+- An Android app in one `jk.toml`: `[java.android]` with `compose = true`, the Compose BOM as a platform.
 - Where state lives (a `ViewModel`) and how each layer is tested without an emulator.
 
 ## Validates

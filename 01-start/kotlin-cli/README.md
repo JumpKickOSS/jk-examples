@@ -4,9 +4,10 @@ kotlinx-serialization's generated serializers only exist when its compiler plugi
 loaded into `kotlinc`, so compiling a reference to `Message.serializer()` **is** the validation.
 
 ```toml
+[java]
 kotlin = "…"          # the exact Kotlin release; jk.toml has it
 
-[[kotlin-plugins]]
+[[java.kotlin-plugins]]
 coordinate = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable"
 ```
 

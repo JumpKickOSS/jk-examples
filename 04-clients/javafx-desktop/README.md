@@ -8,18 +8,18 @@ jk build                     # compile, unit tests (no display needed)
 jk run                       # opens the window: JavaFX on the module path
 ```
 
-## The `[javafx]` table
+## The `[java.javafx]` table
 
 ```toml
-[javafx]
+[java.javafx]
 modules = ["javafx.controls", "javafx.fxml"]
 
-[dependencies]
+[java.dependencies]
 javafx-controls = { group = "org.openjfx", version = "…" }
 javafx-fxml     = { group = "org.openjfx", version = "…" }
 ```
 
-JavaFX runs as named modules. `[javafx]` puts every OpenJFX jar on the module path with
+JavaFX runs as named modules. `[java.javafx]` puts every OpenJFX jar on the module path with
 `--add-modules` for `jk run` and the test JVM, the job `javafx-maven-plugin` or the
 `org.openjfx.javafxplugin` Gradle plugin does. OpenJFX ships a native jar per platform, so the
 lock pins this machine's `javafx-graphics` classifier.
@@ -34,18 +34,18 @@ lock pins this machine's `javafx-graphics` classifier.
 
 ## One jar to hand someone
 
-Add `assembly = true` under `[application]` and `jk build` also writes `target/loans-0.1.0-all.jar`,
+Add `assembly = true` under `[java.application]` and `jk build` also writes `target/loans-0.1.0-all.jar`,
 which runs with `java -jar`. JavaFX then loads from the classpath, so the main class has to be one
 that does not extend `Application`; that's what `Launcher` is for. With a fat jar present,
 `jk run` starts that instead.
 
 ## Teaches
 
-- A JavaFX app in one `jk.toml`: the OpenJFX dependencies and the `[javafx]` module list.
+- A JavaFX app in one `jk.toml`: the OpenJFX dependencies and the `[java.javafx]` module list.
 - Keeping logic out of the UI so tests run without a display.
 
 ## Validates
 
 - The javafx plugin: the module path and `--add-modules` for `jk run` and tests, the host classifier.
 
-The `[nullness]` table adds an `ExcludedFieldAnnotations` option: `@FXML` fields are injected by the FXML loader after construction, which NullAway cannot see.
+The `[java.nullness]` table adds an `ExcludedFieldAnnotations` option: `@FXML` fields are injected by the FXML loader after construction, which NullAway cannot see.

@@ -2,7 +2,7 @@
 
 Two projects. `hello-plugin/` is a jk build plugin written outside jk's own tree, compiled against
 the published SDK (`cc.jumpkick:jk-plugin-sdk`). `consumer/` is an ordinary project that uses
-it: it pins the plugin jar by SHA-256, configures it with a `[hello]` table, and its app prints what
+it: it pins the plugin jar by SHA-256, configures it with a `[java.hello]` table, and its app prints what
 the plugin's build step wrote.
 
 ```sh
@@ -17,24 +17,24 @@ jk build && jk run                            # Hello from a jk plugin
 | File | What |
 |---|---|
 | `jk.toml` | An ordinary library depending on `cc.jumpkick:jk-plugin-sdk`, which resolves from the JumpKick repository only. |
-| `src/main/resources/jk-plugin.toml` | The declarative layer: the `[hello]` table it owns, its schema (`greeting`), a javac argument it contributes, and the SDK release it was built against. |
+| `src/main/resources/jk-plugin.toml` | The declarative layer: the `[java.hello]` table it owns, its schema (`greeting`), a javac argument it contributes, and the SDK release it was built against. |
 | `src/main/java/…/HelloPlugin.java` | The code layer: registers the `hello-greeting` step, which writes `greeting.txt` into a directory jk adds to the consumer's resources. |
 | `META-INF/services/cc.jumpkick.plugin.Plugin` | How the worker finds the plugin class. |
 
 jk reads the manifest in-process (schema, contributions) and forks the jar as a worker only for
-its code. The step is cached like any of jk's own: same `[hello]` config, same output.
+its code. The step is cached like any of jk's own: same `[java.hello]` config, same output.
 
 ## The consumer
 
 ```toml
-[plugins]
+[java.plugins]
 hello = { path = "../hello-plugin/target/hello-plugin-0.1.0-SNAPSHOT.jar", sha256 = "…" }
 
-[hello]
+[java.hello]
 greeting = "Hello from a jk plugin"
 ```
 
-The pin is by content: a different jar at that path is refused. `jk lock` validates `[hello]`
+The pin is by content: a different jar at that path is refused. `jk lock` validates `[java.hello]`
 against the plugin's schema and locks the plugin's SDK floor as `plugin`-scoped rows. jk will not
 run third-party build code until you trust it; the refusal names the exact `jk trust plugin`
 command. The jar builds reproducibly, so the committed hash matches a fresh build of the same

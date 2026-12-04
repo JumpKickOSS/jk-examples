@@ -1,12 +1,12 @@
-# 05-recipes/codegen/graphql — GraphQL code generation as a `[generate]` recipe
+# 05-recipes/codegen/graphql — GraphQL code generation as a `[java.generate]` recipe
 
 [DGS codegen](https://netflix.github.io/dgs/generating-code-from-schema/) ships a command line
-in its core jar, so it needs no preset: one `[generate.dgs]` entry runs `CodeGenCli` over the
+in its core jar, so it needs no preset: one `[java.generate.dgs]` entry runs `CodeGenCli` over the
 schema under `src/main/resources/schema`, the types land under `com.acme.graphql.types` and the
 typed query builder under `com.acme.graphql.client`, and both join the compile.
 
 ```toml
-[generate.dgs]
+[java.generate.dgs]
 tool    = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core:…"
 main    = "com.netflix.graphql.dgs.codegen.CodeGenCli"
 inputs  = ["src/main/resources/schema/**/*.graphqls"]

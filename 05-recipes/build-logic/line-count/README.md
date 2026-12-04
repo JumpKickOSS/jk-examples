@@ -2,7 +2,7 @@
 
 Project build logic: the `.jk/scripts/` convention directory next to `jk.toml`, holding **stem
 scripts** that run at named anchors of the build. Reference doc:
-[build-logic.md](https://github.com/JumpKickOSS/jk/blob/main/docs/user/build-logic.md).
+[jk.toml for JumpKick Java](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/manifest.md).
 
 `.jk/scripts/after-resources.groovy` runs after resources are copied. It counts lines of Java under
 `src/`, writes the total to `line-count.txt` in its `outDir`, and jk merges that directory
@@ -37,10 +37,10 @@ jk test
 
 ```text
 $ jk build
-jk: + Build > Build successful. Built target/line-count-0.0.1.jar - took 1.9s
+jk: + Build > Build successful. Built target/line-count-0.0.1-SNAPSHOT.jar - took 1.9s
 
 $ jk run
-jk: > Run > Executing `java -jar target/line-count-0.0.1.jar`
+jk: > Run > Executing `java -jar target/line-count-0.0.1-SNAPSHOT.jar`
 
 Line Count: 74
 
@@ -74,7 +74,7 @@ than leaving a stale number behind. `jk build -F` forces a re-run.
 
 ## Failure modes
 
-**Build logic disabled.** Add `logic = "off"` under a `[build]` table in `jk.toml` and the
+**Build logic disabled.** Add `logic = "off"` under a `[java.build]` table in `jk.toml` and the
 script stops running — the resource is gone, and the sample says so instead of printing a
 wrong number:
 
@@ -92,8 +92,8 @@ directly in `.jk/` does not run, and the build says so once instead of skipping 
 
 ## Variations
 
-- `[build] logic = "tools/codegen"` points the convention elsewhere; `logic = "off"` disables
+- `[java.build] logic = "tools/codegen"` points the convention elsewhere; `logic = "off"` disables
   it. Omit the table to use `.jk/scripts/`, as this sample does.
 - Other anchors (`before-compile`, `after-compile`, `before-package`), `.kts` scripts, and
   the workspace-root stems (`after-build`, `guard`) work the same way; this sample stays at
-  one anchor on purpose. See [build-logic.md](https://github.com/JumpKickOSS/jk/blob/main/docs/user/build-logic.md).
+  one anchor on purpose. See [jk.toml for JumpKick Java](https://github.com/JumpKickOSS/jk/blob/main/docs/user/java/manifest.md).

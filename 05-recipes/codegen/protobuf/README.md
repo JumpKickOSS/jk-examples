@@ -1,11 +1,11 @@
 # 05-recipes/codegen/protobuf — the protobuf plugin
 
-`[protobuf]` provisions a per-OS `protoc`, generates Java and the Kotlin DSL (`lite = true`,
+`[java.protobuf]` provisions a per-OS `protoc`, generates Java and the Kotlin DSL (`lite = true`,
 `kotlin = true`) from `proto/` (the table's default `src`), and joins the generated sources to both compilers and
 the packaged jar.
 
 ```toml
-[protobuf]
+[java.protobuf]
 version = "…"
 lite    = true
 kotlin  = true

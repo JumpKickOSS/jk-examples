@@ -1,10 +1,10 @@
 # 02-services/spring-boot-jpa-enhanced — JPA entities enhanced at build time
 
 `journal` is a Spring Boot 4 API over two JPA entities, `Article` and `Comment`. Hibernate's
-build-time bytecode enhancement changes how they behave, and `[hibernate]` turns it on:
+build-time bytecode enhancement changes how they behave, and `[java.hibernate]` turns it on:
 
 ```toml
-[hibernate]
+[java.hibernate]
 enhance                = true
 lazy-initialization    = true    # @Basic(fetch = LAZY) is honoured: the article body loads when read
 dirty-tracking         = true    # the entity records its own changes; flush skips the diff

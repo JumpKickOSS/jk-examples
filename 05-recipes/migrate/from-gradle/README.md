@@ -22,10 +22,10 @@ text: the `subprojects { }` block, catalog accessors and plugin defaults are alr
 |---|---|
 | `include("core", "app")` | a root `[workspace]` with both modules |
 | `libs.guava`, `libs.picocli`, … (version catalog) | exact pins |
-| `platform(libs.junit.bom)` | `[platform-dependencies]`; JUnit artifacts `"managed"` |
-| `api` / `implementation` / `test*` | `[dependencies]` / `[test-dependencies]` |
+| `platform(libs.junit.bom)` | `[java.platform-dependencies]`; JUnit artifacts `"managed"` |
+| `api` / `implementation` / `test*` | `[java.dependencies]` / `[java.test-dependencies]` |
 | `implementation(project(":core"))` | `core.workspace = true` |
-| `application { mainClass }` | `[application] main` |
+| `application { mainClass }` | `[java.application] main` |
 | `toolchain.languageVersion = 25` | `java = 25` at the root, which both modules inherit |
 
 A toolchain with no vendor at the major the host JDK already compiles to needs no JDK pin, so the

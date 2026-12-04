@@ -15,7 +15,7 @@ It demonstrates:
 - the test tiers (the built-in `integration` suite plus one `[test.suites.<tag>]` per other cost tag) and the `library` guard pack `jk new` writes (its `@NullMarked` rule reads the Java half)
 
 ```sh
-jk build                 # compiles both halves, runs the unit tier, packages target/scala-mixed-0.1.0.jar
+jk build                 # compiles both halves, runs the unit tier, packages target/scala-mixed-0.1.0-SNAPSHOT.jar
 jk test                  # Tests: 4 passed (4 total) — GreetingTest (Java) and GreeterTest (Scala)
 jk run . Ada Grace       # Hello, Ada! / Hello, Grace!
 jk guard
@@ -52,7 +52,7 @@ Metals reads `.bsp/jk.json` when the folder opens and offers **Import build**; c
 ```
 
 `workspace/buildTargets` — one target for the module, a Scala target to Metals, tagged `application`
-because `[application] main` names a main class (Metals offers a run lens on it):
+because `[java.application] main` names a main class (Metals offers a run lens on it):
 
 ```json
 {"id": {"uri": "file:///…/01-start/java-scala-mixed/#scala-mixed"},
