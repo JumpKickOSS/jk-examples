@@ -1,7 +1,7 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
 [inputs]
-java = "sha256:225e0e6f5d2db211d34ebf2fb2e52196724dd137579b8a6ecb2ce8cb10787882"
+java = "sha256:3a07a6192d071ff448bd0f469788d2e8ba6e2d0364ad99b32717793545d35eb8"
 
 [pack.java]
 
@@ -10,18 +10,18 @@ pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
 source = "pack:java"
-version = "0.70.2"
+version = "0.71.0"
 
 [pack.java.members]
 "." = '''
 version = 1
-generated-by = "jk 0.70.2"
+generated-by = "jk 0.71.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
 
 [[artifact]]
 name     = "cc.jumpkick:jk-host:jar:"
-version  = "0.70.2"
+version  = "0.71.0"
 source   = "jumpkick+https://jumpkick.build/repo/"
 checksum = "sha256:ddfc544eea06276be65fac40c228c75fc5d0a7ceb29612fb79d5cb1b520ed6d0"
 pinned-by = "plugin:path:hello"
@@ -29,7 +29,7 @@ scopes   = ["plugin"]
 
 [[artifact]]
 name     = "cc.jumpkick:jk-plugin-sdk:jar:"
-version  = "0.70.2"
+version  = "0.71.0"
 source   = "jumpkick+https://jumpkick.build/repo/"
 checksum = "sha256:b09c2d49d4aa60fb758d4d282b3a7243a33e74f4593deb1204e15285a56b6e2b"
 pinned-by = "plugin:path:hello"
@@ -415,5 +415,5 @@ licenses = ["BSD-3-Clause"]
 [[plugin]]
 coordinate = "path:hello"
 version    = "local"
-checksum   = "sha256:66de6c5159b9ca84fafb772e86ee4e312a163c3e6bc4dc961f77b8e252601a56"
+checksum   = "sha256:548b54e36bae358c22c75106cb00345f4e0196a68c3a5b829e2f66f0eb5830cf"
 '''
