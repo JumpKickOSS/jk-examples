@@ -4,7 +4,7 @@ A JVM API and a single-page frontend have two live loops in development: the JVM
 source change, and Vite serving the page with hot module reload and `/api` proxied to the JVM. This
 sample builds both with no wrapper script and no `npm` step of your own: the front end is a node
 build beside the JVM sources, so jk provisions Node.js, installs it and builds it. The Java-only jk
-also ran its dev server under `jk dev`; JumpKick 0.70 does not yet (below).
+also ran its dev server under `jk dev`; JumpKick 0.71 does not yet (below).
 
 ```text
 vite-sidecar/
@@ -57,7 +57,7 @@ the JVM: the sidecar a hand-written `[dev.sidecars]` entry would have spelled ou
 and the JVM restarted while Vite kept its module graph; edit `web/main.js` and Vite hot-reloaded the
 page.
 
-JumpKick 0.70 does not infer a front end's dev server yet. `jk dev` builds the module (Node.js 24
+JumpKick 0.71 does not infer a front end's dev server yet. `jk dev` builds the module (Node.js 24
 downloaded if no install on the machine matches the lock, `web/` installed and bundled), starts the
 JVM, says that it serves `web/` from the build, and makes 8080 the front door once `[dev] ready`
 answers:

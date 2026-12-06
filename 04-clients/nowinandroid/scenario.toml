@@ -1,6 +1,6 @@
 cadence = "weekly"
 needs   = ["android-sdk"]
 check   = ["./setup.sh", "./run.sh"]
-# JumpKick 0.70 refuses Android on purpose (planned after its first release): a run that stops
+# JumpKick 0.71 refuses Android on purpose (planned after its first release): a run that stops
 # with this text counts as refused as documented, not failed. jk 0.60.0 and older build it.
 refused = "Android is not built by this release of JumpKick"

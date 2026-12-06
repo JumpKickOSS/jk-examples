@@ -10,7 +10,7 @@ plus a front end from Vite's own generator (`npm create vite@latest -- --templat
 
 ```sh
 jk build                          # Node.js, the bundle and its Vitest test, the Boot jar, app's tests
-jk dev                            # the app, serving the bundle from its build (JumpKick 0.70 does not run Vite's dev server beside it yet)
+jk dev                            # the app, serving the bundle from its build (JumpKick 0.71 does not run Vite's dev server beside it yet)
 jk image -m app --tarball target/vite-react-image.tar
 ```
 

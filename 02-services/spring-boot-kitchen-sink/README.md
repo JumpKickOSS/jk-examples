@@ -4,7 +4,7 @@ One module, every knob the `[java.spring-boot]` plugin has, plus the core `[java
 
 - `version` — the Boot release, an exact pin; the BOM auto-imports and every
   starter is a versionless coordinate it manages.
-- `aot = true` — asks for the Spring AOT step in the build. JumpKick 0.70 does not run it yet:
+- `aot = true` — asks for the Spring AOT step in the build. JumpKick 0.71 does not run it yet:
   `jk build` warns `built without [spring-boot] step spring-aot` and packages the jar without the
   generated classes.
 - `aot-jvm-args`, `aot-args`, `include-tools`, `platform` — written out at their defaults so

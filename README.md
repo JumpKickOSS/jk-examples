@@ -39,7 +39,7 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 | `01-start/java-library/` | Java | A library packaged for release: sources and javadoc jars, a Central-ready POM from `[publish]`, `git.properties`, CycloneDX and SPDX SBOMs, JSpecify. |
 | `01-start/java-workspace/` | Java | A framework-free three-module workspace: identity and versions declared once, `[java.export-dependencies]` vs `[java.dependencies]`, a contract test shared with `kind = "tests"`, `-m`, `--affected`. |
 | `01-start/kotlin-cli/` | Kotlin | Project-declared Kotlin compiler plugins (`[[java.kotlin-plugins]]`) via kotlinx-serialization. |
-| `01-start/kotlin-library/` | Kotlin | The `library` template as `jk new` writes it: a sources jar beside the jar (`[java.dokka]` asks for a Dokka javadoc jar, not built by JumpKick 0.70), `git.properties` from `[java.build-info]`, the `library` guard pack, exact pins. |
+| `01-start/kotlin-library/` | Kotlin | The `library` template as `jk new` writes it: a sources jar beside the jar (`[java.dokka]` asks for a Dokka javadoc jar, not built by JumpKick 0.71), `git.properties` from `[java.build-info]`, the `library` guard pack, exact pins. |
 | `01-start/groovy-cli/` | Groovy + Java | Groovy and Java compiled jointly in one module (each calls the other), `CliBuilder`, Spock specs with a data table. |
 | `01-start/java-scala-mixed/` | Java + Scala | **A mixed Java/Scala module through jk's BSP**: one Zinc session for both halves referencing each other, one `scala` build target Metals imports (compiler version and jars, `scalacOptions` / `javacOptions`), `buildTarget/compile` with a Scala diagnostic — the wire recorded by `bsp-session.py`. |
 
@@ -47,22 +47,22 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 
 | Dir | Language | Shows |
 |---|---|---|
-| `02-services/spring-boot-kitchen-sink/` | Java | Spring Boot at an exact pin — web + data-jpa + validation + actuator, BOM auto-import, boot-jar layout, `aot = true` (the Spring AOT step, not run by JumpKick 0.70), `[java.build-info]`, the actuator `sbom` endpoint over jk's SBOM, dev-scope devtools, `[java.image]`. |
+| `02-services/spring-boot-kitchen-sink/` | Java | Spring Boot at an exact pin — web + data-jpa + validation + actuator, BOM auto-import, boot-jar layout, `aot = true` (the Spring AOT step, not run by JumpKick 0.71), `[java.build-info]`, the actuator `sbom` endpoint over jk's SBOM, dev-scope devtools, `[java.image]`. |
 | `02-services/spring-boot-petshop/` | Java | Multi-module Spring Boot pet shop (domain / service / web) — Boot's BOM as the workspace platform, workspace DI + MockMvc tests, the spring and monorepo guard packs. |
 | `02-services/micronaut-http/` | Java | Micronaut HTTP service — the `[java.micronaut]` plugin at an exact platform pin, assembly fat jar, `@MicronautTest` client smoke, `[java.native]` through `jk native`, `[java.image]`. |
 | `02-services/quarkus-rest/` | Java | Quarkus REST + Hibernate ORM Panache + Flyway on PostgreSQL 18 — `[java.quarkus] version` and versionless extensions, the augment and `@QuarkusTest` models from the lock, plain JUnit in `src/test` and Dev Services Postgres in `src/integration`, the fast-jar `[java.image]`, `jk native`. |
 | `02-services/spring-boot-jpa-enhanced/` | Java | `[java.hibernate] enhance`: build-time bytecode enhancement from the project's own Hibernate — a lazily loaded `@Lob`, self-tracking dirtiness, association management — each proved by a `@DataJpaTest`. |
 | `02-services/grails-app/` | Groovy | A Grails 8 guestbook (Spring Boot 4): GORM domain and validation, a controller and a GSP page, Spock `DomainUnitTest` / `ControllerUnitTest`, all from one `jk.toml` with `[java.grails] version`. |
-| `02-services/ktor-petshop/` | Kotlin | Multi-module Ktor + **Koin** + **Exposed** + H2 pet shop — Kotlin workspace dogfood; the `domain` library's sources jar (its Dokka javadoc jar is not built by JumpKick 0.70) and `[java.build-info]`. |
+| `02-services/ktor-petshop/` | Kotlin | Multi-module Ktor + **Koin** + **Exposed** + H2 pet shop — Kotlin workspace dogfood; the `domain` library's sources jar (its Dokka javadoc jar is not built by JumpKick 0.71) and `[java.build-info]`. |
 | `02-services/netty-echo/` | Java | Small Netty echo server on the published `netty-all` (4.2 `MultiThreadIoEventLoopGroup`), an `EmbeddedChannel` handler test and `[java.image]` — lightweight harness seed. |
 
 ### 03-fullstack — a JVM backend and a front end
 
 | Dir | Shows |
 |---|---|
-| `03-fullstack/spring-boot-spa/` | **A JVM backend serving a single-page front end**: a `web` node module jk builds on the locked Node.js and puts on the app's classpath under `static/`, the app serving `classpath:/static/` with an SPA fallback; `jk dev` serves the bundle from the app's build (JumpKick 0.70 does not infer the Vite dev server yet). |
+| `03-fullstack/spring-boot-spa/` | **A JVM backend serving a single-page front end**: a `web` node module jk builds on the locked Node.js and puts on the app's classpath under `static/`, the app serving `classpath:/static/` with an SPA fallback; `jk dev` serves the bundle from the app's build (JumpKick 0.71 does not infer the Vite dev server yet). |
 | `03-fullstack/vite-react/` | A Boot app serving a Vite + React SPA from its image: `jk new -t …/webapp --frontend vite-react`, the SPA a node module whose bundle the Boot jar carries under `static/`. |
-| `03-fullstack/two-frontends/` | One Boot API, a Vite admin SPA and a Next storefront that both call it (Vite's proxy, a Next `rewrites()`); `jk dev -m app` runs the API serving the admin bundle (JumpKick 0.70 runs one program per session and infers no front-end dev server). |
+| `03-fullstack/two-frontends/` | One Boot API, a Vite admin SPA and a Next storefront that both call it (Vite's proxy, a Next `rewrites()`); `jk dev -m app` runs the API serving the admin bundle (JumpKick 0.71 runs one program per session and infers no front-end dev server). |
 | `03-fullstack/vite-sidecar/` | `[java.node] dir = "web"`: a Vite front end as a node build of the JVM module, its bundle in the jar under `static/`, and `[dev] ready` gating `jk dev`'s front door. |
 | `03-fullstack/angular/` | An Angular SPA as a node module: `ng build` and `ng test` (Vitest) as jk steps, inferred from `angular.json`; `[java.image] kind = "static"` ships it on nginx. |
 | `03-fullstack/next-standalone/` | A Next.js standalone server as a node module: `jk build`, `jk run`, a distroless Node.js image. |
@@ -167,10 +167,11 @@ benchmarks are not members.
 
 ## Running
 
-Prerequisite: **JumpKick 0.70.2** or later. Every manifest and lock here is in JumpKick 0.70's
+Prerequisite: **JumpKick 0.71.0** or later. Every manifest and lock here is in JumpKick 0.70's
 format (`jk migrate` wrote them from the Java-only jk's): jk 0.60 and earlier cannot build them.
-The locks are written by 0.70.2, the starter guard packs are pinned at 0.70.2, and jk-plugin
-compiles against the plugin SDK 0.70.2, the first whose published POM carries `jk-host`.
+The starter guard packs are pinned at 0.71.0 and every lock was relocked by 0.71.0, and jk-plugin
+compiles against the plugin SDK 0.71.0. A project of your own pinned at an earlier release's
+starter packs need not move: 0.71.0 answers those pins as they are.
 
 ```sh
 # release install (`jk self update` moves an installed jk to the newest release)
@@ -207,7 +208,7 @@ refused = "…"                        # what a jk that refuses the scenario on 
                                      # that stops with it is refused as documented, not failed
 ```
 
-The two Android scenarios declare `refused`: JumpKick 0.70 does not build Android (planned after
+The two Android scenarios declare `refused`: JumpKick 0.71 does not build Android (planned after
 its first release) and says so before any work; jk 0.60.0 and older build them.
 
 ```sh
