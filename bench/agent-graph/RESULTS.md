@@ -1,21 +1,21 @@
 # agent-graph — tokens to the answer
 
-Run 2026-10-22 (jk constants + tighter banner), jk 0.20.0. The project's searchable text is ~77,053 tokens. Each cell is **find / hold**: tokens read until an answer file is named, and until its code has been read. Lower is better; ✓ means the method's own output named the answer file, ✗ that the agent had to open it anyway (counted).
+Run 2026-12-07 (jk ws-root 2 of 2), jk 0.0.0-dev (jk branch `ws-root`: ranked `jk code query`, JK-82FY2). The project's searchable text is ~98,133 tokens. Each cell is **find / hold**: tokens read until an answer file is named, and until its code has been read. Lower is better; ✓ means the method's own output named the answer file, ✗ that the agent had to open it anyway (counted).
 
-| Task | grep | graphify | jk |
-|---|---|---|---|
-| weekend-uplift | 835 / 835 ✓ | 1,620 / 2,013 ✓ | 1,560 / 1,645 ✓ |
-| double-booking | 62,532 / 62,532 ✓ | 1,607 / 2,192 ✓ | 1,543 / 1,650 ✓ |
-| cancel-rules | 13,490 / 13,490 ✓ | 1,621 / 1,869 ✓ | 1,530 / 1,597 ✓ |
-| confirmation-fields | 4,074 / 4,074 ✓ | 1,793 / 1,793 ✗ | 1,545 / 1,600 ✓ |
-| staff-sign-in | 3,523 / 3,523 ✓ | 1,655 / 2,629 ✓ | 1,552 / 1,652 ✓ |
-| occupancy | 2,531 / 2,531 ✓ | 1,621 / 2,731 ✓ | 1,567 / 1,817 ✓ |
-| availability-endpoint | 7,943 / 7,943 ✓ | 1,048 / 1,048 ✗ | 1,566 / 1,694 ✓ |
-| confirmation-codes | 6,029 / 6,029 ✓ | 1,631 / 1,921 ✓ | 1,535 / 1,637 ✓ |
-| problem-details | 1,003 / 1,003 ✓ | 1,642 / 2,166 ✓ | 1,561 / 1,719 ✓ |
-| long-stay-discount | 1,019 / 1,019 ✓ | 1,666 / 2,059 ✓ | 1,567 / 1,652 ✓ |
-| **total** | **102,979 / 102,979** (10/10) | **15,904 / 20,421** (8/10) | **15,526 / 16,663** (10/10) |
+| Task | grep | jk |
+|---|---|---|
+| weekend-uplift | 855 / 855 ✓ | 1,498 / 1,614 ✓ |
+| double-booking | 62,486 / 62,486 ✓ | 1,546 / 1,704 ✓ |
+| cancel-rules | 12,057 / 12,057 ✓ | 1,551 / 1,913 ✓ |
+| confirmation-fields | 4,199 / 4,199 ✓ | 1,543 / 1,759 ✓ |
+| staff-sign-in | 3,537 / 3,537 ✓ | 1,542 / 1,661 ✓ |
+| occupancy | 2,552 / 2,552 ✓ | 1,556 / 1,853 ✓ |
+| availability-endpoint | 5,460 / 5,460 ✓ | 1,569 / 1,796 ✓ |
+| confirmation-codes | 3,529 / 3,529 ✓ | 1,564 / 1,709 ✓ |
+| problem-details | 1,012 / 1,012 ✓ | 1,550 / 1,708 ✓ |
+| long-stay-discount | 1,051 / 1,051 ✓ | 1,556 / 1,672 ✓ |
+| **total** | **96,738 / 96,738** (10/10) | **15,475 / 17,389** (10/10) |
 
 ## Ratchet
 
-A later run must not raise jk's totals above **15,526** (find) or **16,663** (hold) tokens, or find fewer than **10** of 10 answers in jk's own output.
+A later run must not raise jk's totals above **15,475** (find) or **17,389** (hold) tokens, or find fewer than **10** of 10 answers in jk's own output.

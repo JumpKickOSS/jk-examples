@@ -30,3 +30,21 @@ an agent end to end; an agent's reasoning and edits cost the same whichever tool
 The grep column is the habit the guide replaces, not a strawman: it opens files the way an agent
 without a graph does. Questions are phrased the way a person asks, not with the code's names —
 which is what `[graph.aliases]` in the project's `jk.toml` is for.
+
+## Ratchet history
+
+- **2026-10-22, jk 0.20.0** (`jk graph query`): find 15,526, hold 16,663, 10 of 10.
+- **2026-12-07, jk branch `ws-root`** (`jk code query`, JK-82FY2): find 15,475, hold 17,389, 10
+  of 10, the same in two runs. Before it, `jk code query` on jk main named 5 of 10 (find 15,507,
+  hold 16,904): it seeded only on question words that were a symbol's whole name, walked one hop,
+  ignored `[graph.aliases]` and took test sources as seeds, so an answer whose words sit in a
+  constant's words (`WEEKEND_PERCENT`, `LONG_STAY_DISCOUNT_PERCENT`), a doc summary ("the front
+  desk signs in"), an annotation (`@ExceptionHandler`) or two hops from what the question names
+  (`AvailabilityQueries` through `BookingService.book`) was missed. The query ranks again as
+  0.20.0's did (words of names, docs, annotations and paths weighted by rarity, the project's
+  aliases) and walks three hops. Hold rose by 726: the second step, `jk code read <Type> --view
+  structure`, costs 1,914 tokens over the ten answers against 0.20.0's 1,137, because every read
+  now ends with the file's `sha <path>@<digest>` line (what an edit is checked against) and the
+  answer's tier, and `Reservation` names the front end's TypeScript interface as well as the
+  record. A read of a type no longer prints its constructor a second time (that was 183 more).
+  graphify was not run.
