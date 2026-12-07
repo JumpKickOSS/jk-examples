@@ -1,18 +1,7 @@
 
-$ (cd /home/bsant/src/scratch/maven-corpus/analysis-ik && jk --no-progress --no-ansi --no-notify lock)   # 01:53:28
+$ (cd /var/tmp/wsroot/corpus2/analysis-ik && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify lock)   # 11:36:17
+wrote jk-lock.toml
+oss.sonatype.org is rate-limiting this network (HTTP 429); jkd sends it nothing until 11:40:52 and a pack asks its mirror meanwhile, where it has one (6 refusals, 495 requests not sent while it cooled down)
 
-‼ Cannot resolve dependencies:
-  │ Org.elasticsearch:elasticsearch 9.4.0 depends on org.apache.lucene:lucene-core [10.4.0,+∞)
-  │ The project depends on org.apache.lucene:lucene-core ${lucene.version}
-  │ Therefore, org.elasticsearch:elasticsearch 9.4.0 and the project cannot be resolved
-  │ The project depends on org.elasticsearch:elasticsearch 9.4.0
-  │ Therefore, the project's requirements cannot be resolved
-
-Suggestions:
-  • Relax or remove the project constraint on org.apache.lucene:lucene-core
-  • Relax or remove the project constraint on org.elasticsearch:elasticsearch
-
-
-jk: ! Lock > Failed to lock dependencies
-
-# -> fail exit=6 wall=0.3s
+jk: + Lock > Build successful. Build up to date - took 9.2s
+# -> ok exit=0 wall=9.2s

@@ -1,0 +1,125 @@
+
+$ (cd /var/tmp/wsroot/corpus2/analysis-ik && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify test)   # 11:36:28
+info: Java:test Jdk: tests run on temurin-17.0.20.1: ik-core, opensearch-analysis-ik
+info: Java:test Jdk: tests run on temurin-21.0.12.1: elasticsearch-analysis-ik
++ [1 of 3] opensearch-analysis-ik - took 2ms
++ [2 of 3] elasticsearch-analysis-ik - took 2ms
+core/src/main/java/org/wltea/analyzer/dic/Dictionary.java:434:24: warning: java.security.AccessController in java.security has been deprecated and marked for removal
+core/src/main/java/org/wltea/analyzer/dic/Monitor.java:48:17: warning: java.security.AccessController in java.security has been deprecated and marked for removal
+core/src/main/java/org/wltea/analyzer/help/PrefixPluginLogger.java:14:64: warning: unchecked conversion
+  required: java.util.WeakHashMap<java.lang.String,org.apache.logging.log4j.Marker>
+  found:    java.util.WeakHashMap
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/var/tmp/wsroot/u
+16:36:28.724 INFO  TestEngine with ID 'junit-vintage' encountered a non-critical issue during test discovery:
+
+(1) [INFO] The JUnit Vintage engine is deprecated and should only be used temporarily while migrating tests to JUnit Jupiter or another testing framework with native JUnit Platform support.
+16:36:28.755 INFO  TestEngine with ID 'junit-vintage' encountered a non-critical issue during test discovery:
+
+(1) [INFO] The JUnit Vintage engine is deprecated and should only be used temporarily while migrating tests to JUnit Jupiter or another testing framework with native JUnit Platform support.
+16:36:28.762 INFO  TestEngine with ID 'junit-vintage' encountered a non-critical issue during test discovery:
+
+(1) [INFO] The JUnit Vintage engine is deprecated and should only be used temporarily while migrating tests to JUnit Jupiter or another testing framework with native JUnit Platform support.
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+16:36:28.911 INFO  TestEngine with ID 'junit-vintage' encountered a non-critical issue during test discovery:
+
+(1) [INFO] The JUnit Vintage engine is deprecated and should only be used temporarily while migrating tests to JUnit Jupiter or another testing framework with native JUnit Platform support.
+Test Failure in ik-core > 19 tests failed
+ |
+ | FAILED IKAnalyzerTests.tokenizeCase5_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1155_smart_complex_cross_path_offsets_do_not_go_backwards(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_exactly_10_digits(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_pure_long_digits(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_11_digits(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenizeCase2_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_ik_max_word(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_smart_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_max_word_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenizeCase4_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_smart_long_repeated_words_performance(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_CN_Quantifier_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenizeCase6_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1155_smart_complex_cross_path_performance(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_order_id(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenizeCase1_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_phone_number(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenize_issue1137_long_digits_with_prefix(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ |
+ | FAILED IKAnalyzerTests.tokenizeCase3_correctly(org.wltea.analyzer.lucene.IKAnalyzerTests)
+ |
+ | org/apache/lucene/analysis/Analyzer has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+ |     UnsupportedClassVersionError
+ +--
+! [3 of 3] ik-core -- failed
+jk: ! Test > Failed to test ik-core -- failed - took 899ms
+# -> fail exit=4 wall=0.9s

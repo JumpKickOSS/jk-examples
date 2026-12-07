@@ -1,0 +1,12 @@
+
+$ (cd /var/tmp/wsroot/corpus2/analysis-ik && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify build --skip-tests --redo)   # 11:36:26
+core/src/main/java/org/wltea/analyzer/dic/Dictionary.java:434:24: warning: java.security.AccessController in java.security has been deprecated and marked for removal
+core/src/main/java/org/wltea/analyzer/dic/Monitor.java:48:17: warning: java.security.AccessController in java.security has been deprecated and marked for removal
+core/src/main/java/org/wltea/analyzer/help/PrefixPluginLogger.java:14:64: warning: unchecked conversion
+  required: java.util.WeakHashMap<java.lang.String,org.apache.logging.log4j.Marker>
+  found:    java.util.WeakHashMap
++ [1 of 3] ik-core - took 462ms
++ [2 of 3] opensearch-analysis-ik - took 1.0s
++ [3 of 3] elasticsearch-analysis-ik - took 1.0s
+jk: + Build > Build successful. Built 3 members - took 1.1s
+# -> ok exit=0 wall=1.1s

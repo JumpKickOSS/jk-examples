@@ -1,10 +1,13 @@
-"""Pinned Maven and Gradle for the benchmarks, plus the host a row belongs to.
+"""Pinned Maven, the JDK a project names, the jk under test, and the host a row belongs to.
 
-tools.toml next to this file names the only versions a harness may run. At startup the
-latest GA is checked (Maven metadata, Gradle current); an older pin or a failed check
-refuses the run unless the matching flag is set. The binaries are provisioned through
-`jk mvn` / `jk gradle` in a throwaway directory whose wrapper properties name the pin,
-then invoked directly — never a repo wrapper, never `jk mvn` inside the repo.
+tools.toml next to this file names the Maven version the harness may run. At startup the latest
+GA is checked (Maven metadata); an older pin or a failed check refuses the run unless the matching
+flag is set. Maven is downloaded from Maven Central, checked against the `.sha512` Central
+publishes beside it and unpacked under `$JK_BENCH_HOME/tools/maven/<version>`; it is invoked
+directly, never a repo wrapper. JDKs come from `jk toolchain ensure jdk =temurin-<major>` (the `=`
+binds the line: a bare `21` is a floor that a JDK 25 serves).
+
+The jk under test is `$JK_BIN`, else the `jk` on PATH.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import tempfile
 import tomllib
 import urllib.error
 import urllib.request
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -27,28 +31,9 @@ PIN = Path(__file__).resolve().parent / "tools.toml"
 LEGACY_HOST = "bocabox"
 
 MAVEN_METADATA = "https://repo1.maven.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml"
-GRADLE_CURRENT = "https://services.gradle.org/versions/current"
 MAVEN_DIST = "https://repo1.maven.org/maven2/org/apache/maven/apache-maven/{v}/apache-maven-{v}-bin.zip"
-GRADLE_DIST = "https://services.gradle.org/distributions/gradle-{v}-bin.zip"
-
-# Vars jk strips before it execs a tool (`PassthroughEnv`), so a shell cannot retarget the JVM.
-STRIPPED = ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_HOME", "KOTLIN_HOME", "MAVEN_OPTS", "GRADLE_OPTS")
 
 _GA = re.compile(r"\d+(?:\.\d+)*")
-_VER_ENV = {"maven": "JK_BENCH_MAVEN_VERSION", "gradle": "JK_BENCH_GRADLE_VERSION"}
-_BIN_ENV = {"maven": "JK_BENCH_MAVEN_BIN", "gradle": "JK_BENCH_GRADLE_BIN"}
-_INCOMPAT = re.compile(
-    r"(?i)("
-    r"has been removed|removed in gradle|was removed in gradle|"
-    r"could not compile build file|could not compile settings file|script compilation error|"
-    r"minimum supported gradle version|"
-    r"this version of gradle is (?:not supported|unsupported|incompatible)|"
-    r"gradle version [\d.]+ is (?:not supported|unsupported|incompatible)|"
-    r"does not support (?:running on )?gradle|requires gradle (?:version )?[\d.]|"
-    r"the plugin is too old|"
-    r"NoSuchMethodError: .*org\.gradle|NoClassDefFoundError: org[./]gradle"
-    r")"
-)
 
 
 class JdkUnavailable(Exception):
@@ -60,36 +45,21 @@ class JdkUnavailable(Exception):
         super().__init__(f"jdk-unavailable: {spec}")
 
 
-class GradleRejected(Exception):
-    """The build script cannot run on the pinned Gradle. The wrapper is not a fallback."""
-
-    def __init__(self, line: str):
-        self.line = line
-        super().__init__(f"incompatible-with-latest-gradle: {line}")
-
-
 @dataclass(frozen=True)
 class Tools:
     maven_version: str
-    gradle_version: str
-    maven_bin: Path | None
-    gradle_bin: Path | None
+    maven_bin: Path
     stale_tools: bool
     offline_tools: bool
     pin_path: Path
 
     def as_row(self) -> dict:
-        row = {
+        return {
             "maven_version": self.maven_version,
-            "gradle_version": self.gradle_version,
+            "maven_binary": str(self.maven_bin),
             "stale_tools": self.stale_tools,
             "offline_tools": self.offline_tools,
         }
-        if self.maven_bin is not None:
-            row["maven_binary"] = str(self.maven_bin)
-        if self.gradle_bin is not None:
-            row["gradle_binary"] = str(self.gradle_bin)
-        return row
 
 
 def add_arguments(ap) -> None:
@@ -105,16 +75,12 @@ def add_arguments(ap) -> None:
     )
 
 
-def use_flags(ns) -> None:
-    """Publish the flags for child processes (the wrappers re-read them)."""
-    if getattr(ns, "allow_stale_tools", False):
-        os.environ["JK_BENCH_ALLOW_STALE_TOOLS"] = "1"
-    if getattr(ns, "offline_tools", False):
-        os.environ["JK_BENCH_OFFLINE_TOOLS"] = "1"
-
-
-def jk_home() -> Path:
-    return Path(os.environ.get("JK_HOME", Path.home() / ".jk")).expanduser()
+def jk_binary() -> str:
+    """The jk under test: `$JK_BIN`, else the `jk` on PATH. Refuses when there is none."""
+    raw = os.environ.get("JK_BIN") or shutil.which("jk")
+    if not raw or not Path(raw).is_file():
+        raise SystemExit("refusing to run: no jk (set JK_BIN or put jk on PATH)")
+    return str(Path(raw).resolve())
 
 
 def bench_home() -> Path:
@@ -139,27 +105,24 @@ def read_pin(path: Path | None = None) -> dict[str, str]:
         raise SystemExit(f"refusing to run: comparator pin {path} is missing")
     with path.open("rb") as fh:
         data = tomllib.load(fh)
-    out = {}
-    for key in ("maven", "gradle"):
-        value = data.get(key)
-        if not isinstance(value, str) or not _GA.fullmatch(value):
-            raise SystemExit(f"{path}: {key} must be a GA version (digits and dots), not {value!r}")
-        out[key] = value
-    return out
+    value = data.get("maven")
+    if not isinstance(value, str) or not _GA.fullmatch(value):
+        raise SystemExit(f"{path}: maven must be a GA version (digits and dots), not {value!r}")
+    return {"maven": value}
 
 
 def version_key(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in version.split("."))
 
 
-def _fetch(url: str) -> str:
+def _fetch(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "jk-bench"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.read().decode("utf-8", "replace")
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read()
 
 
 def latest_maven() -> str:
-    xml = _fetch(MAVEN_METADATA)
+    xml = _fetch(MAVEN_METADATA).decode("utf-8", "replace")
     block = re.search(r"<versions>(.*?)</versions>", xml, re.S)
     versions = re.findall(r"<version>([^<]+)</version>", block.group(1) if block else xml)
     ga = [v for v in versions if _GA.fullmatch(v)]
@@ -168,170 +131,91 @@ def latest_maven() -> str:
     return max(ga, key=version_key)
 
 
-def latest_gradle() -> str:
-    data = json.loads(_fetch(GRADLE_CURRENT))
-    version = str(data.get("version", ""))
-    if not _GA.fullmatch(version):
-        raise RuntimeError(f"{GRADLE_CURRENT} is not a GA version: {version!r}")
-    return version
-
-
-def _latest(tool: str) -> str:
-    return latest_maven() if tool == "maven" else latest_gradle()
-
-
 def _check_fresh(pin: dict[str, str], *, allow_stale: bool, offline: bool) -> tuple[bool, bool]:
     """Return `(stale_tools, offline_tools)`. Refuse when the pin is older or the check fails."""
-    latest: dict[str, str] = {}
     try:
-        for tool in ("maven", "gradle"):
-            latest[tool] = _latest(tool)
-    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, RuntimeError, KeyError) as e:
+        latest = latest_maven()
+    except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as e:
         if not offline:
             raise SystemExit(
-                f"refusing to run: could not check the latest GA comparator ({e}).\n"
+                f"refusing to run: could not check the latest GA Maven ({e}).\n"
                 "Pass --offline-tools to run the pin without that check; rows will record offline_tools."
             ) from e
         return False, True
-    stale = [(tool, pin[tool], latest[tool]) for tool in ("maven", "gradle") if version_key(pin[tool]) < version_key(latest[tool])]
-    newer = [(tool, pin[tool], latest[tool]) for tool in ("maven", "gradle") if version_key(pin[tool]) > version_key(latest[tool])]
-    for tool, pinned, live in newer:
-        print(f"{tool} pin {pinned} is newer than the latest GA {live}; running the pin", flush=True)
-    if not stale:
+    pinned = pin["maven"]
+    if version_key(pinned) > version_key(latest):
+        print(f"maven pin {pinned} is newer than the latest GA {latest}; running the pin", flush=True)
+    if version_key(pinned) >= version_key(latest):
         return False, False
     if not allow_stale:
-        lines = "\n".join(f"{tool} pin {pinned} is older than the latest GA {live}." for tool, pinned, live in stale)
         raise SystemExit(
-            f"refusing to run: comparator pin is stale.\n{lines}\n"
+            f"refusing to run: maven pin {pinned} is older than the latest GA {latest}.\n"
             f"Bump {PIN} to the latest GA.\n"
             "Pass --allow-stale-tools to run this pin anyway; rows will record stale_tools."
         )
     return True, False
 
 
-def _tool_bin(tool: str, version: str) -> Path:
-    slug = "maven" if tool == "maven" else "gradle"
-    name = "mvn" if tool == "maven" else "gradle"
-    return jk_home() / "store" / "tools" / slug / version / "bin" / name
+def _maven_bin(version: str) -> Path:
+    return bench_home() / "tools" / "maven" / version / "bin" / "mvn"
 
 
 def _version_line(binary: Path) -> str:
-    env = dict(os.environ)
-    cmd = [str(binary), "--version"]
-    if binary.name == "gradle":
-        cmd.append("--no-daemon")
-        probe = Path(tempfile.gettempdir()) / "jk-bench-gradle-probe"
-        probe.mkdir(parents=True, exist_ok=True)
-        env["GRADLE_USER_HOME"] = str(probe)
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180, env=env)
-    text = (proc.stdout or "") + (proc.stderr or "")
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    proc = subprocess.run([str(binary), "--version"], capture_output=True, text=True, timeout=180)
+    lines = [line.strip() for line in ((proc.stdout or "") + (proc.stderr or "")).splitlines() if line.strip()]
     if proc.returncode != 0 or not lines:
         raise SystemExit(f"refusing to run: {binary} --version failed (exit {proc.returncode})")
-    # Gradle prints a dash banner before `Gradle <version>`; Maven's first line is `Apache Maven <version>`.
-    for line in lines:
-        if re.match(r"(?i)(Apache Maven|Gradle) ", line):
-            return line
-    return lines[0]
+    return next((line for line in lines if line.startswith("Apache Maven ")), lines[0])
 
 
 def _names_version(binary: Path, version: str) -> bool:
     return re.search(rf"(?<![\d.]){re.escape(version)}(?![\d.])", _version_line(binary)) is not None
 
 
-def _provision(tool: str, version: str) -> Path:
-    binary = _tool_bin(tool, version)
+def _provision_maven(version: str) -> Path:
+    """Maven `version` under the bench home: downloaded once, its SHA-512 checked against Central's."""
+    binary = _maven_bin(version)
     if binary.is_file():
         if _names_version(binary, version):
             return binary.resolve()
-        raise SystemExit(
-            f"refusing to run: {binary} exists but its --version does not name {version}: {_version_line(binary)}"
-        )
-    url = (MAVEN_DIST if tool == "maven" else GRADLE_DIST).format(v=version)
-    with tempfile.TemporaryDirectory(prefix="jk-bench-tool-") as td:
-        root = Path(td)
-        if tool == "maven":
-            wrapper = root / ".mvn" / "wrapper"
-            wrapper.mkdir(parents=True)
-            (wrapper / "maven-wrapper.properties").write_text(f"distributionUrl={url}\n", encoding="utf-8")
-            cmd = ["jk", "mvn", "--version"]
-        else:
-            wrapper = root / "gradle" / "wrapper"
-            wrapper.mkdir(parents=True)
-            (wrapper / "gradle-wrapper.properties").write_text(f"distributionUrl={url}\n", encoding="utf-8")
-            cmd = ["jk", "gradle", "--version"]
-        proc = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=900)
-        if proc.returncode != 0:
-            tail = ((proc.stdout or "") + (proc.stderr or ""))[-2000:]
-            raise SystemExit(f"refusing to run: {' '.join(cmd)} failed to provision {tool} {version} (exit {proc.returncode}):\n{tail}")
-    if not binary.is_file() or not _names_version(binary, version):
-        seen = _version_line(binary) if binary.is_file() else "binary missing"
-        raise SystemExit(f"refusing to run: provisioning {tool} {version} did not yield {binary} ({seen})")
+        raise SystemExit(f"refusing to run: {binary} exists but does not report {version}: {_version_line(binary)}")
+    url = MAVEN_DIST.format(v=version)
+    dest = binary.parent.parent
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".maven-", dir=dest.parent) as td:
+        archive = Path(td) / "maven.zip"
+        try:
+            archive.write_bytes(_fetch(url))
+            want = _fetch(url + ".sha512").decode().split()[0].strip().lower()
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise SystemExit(f"refusing to run: cannot download {url}: {e}") from e
+        got = hashlib.sha512(archive.read_bytes()).hexdigest()
+        if got != want:
+            raise SystemExit(f"refusing to run: {url} has SHA-512 {got}, Central publishes {want}")
+        out = Path(td) / "unpacked"
+        with zipfile.ZipFile(archive) as z:
+            for info in z.infolist():
+                target = (out / info.filename).resolve()
+                if not target.is_relative_to(out.resolve()):
+                    raise SystemExit(f"refusing to run: {url} holds a path outside its root: {info.filename}")
+                z.extract(info, out)
+                mode = info.external_attr >> 16
+                if mode and not info.is_dir():
+                    target.chmod(mode & 0o777)
+        top = out / f"apache-maven-{version}"
+        if not (top / "bin" / "mvn").is_file():
+            raise SystemExit(f"refusing to run: {url} has no apache-maven-{version}/bin/mvn")
+        top.rename(dest)
+    if not _names_version(binary, version):
+        raise SystemExit(f"refusing to run: provisioning Maven {version} did not yield it: {_version_line(binary)}")
     return binary.resolve()
 
 
-def _from_env(pin: dict[str, str], need: tuple[str, ...]) -> Tools | None:
-    if "JK_BENCH_STALE_TOOLS" not in os.environ or "JK_BENCH_OFFLINE_RESULT" not in os.environ:
-        return None
-    bins: dict[str, Path | None] = {"maven": None, "gradle": None}
-    for tool in need:
-        version = os.environ.get(_VER_ENV[tool])
-        raw = os.environ.get(_BIN_ENV[tool])
-        if version != pin[tool] or not raw:
-            return None
-        path = Path(raw)
-        if not path.is_file() or not _names_version(path, version):
-            return None
-        bins[tool] = path.resolve()
-    return Tools(
-        maven_version=pin["maven"],
-        gradle_version=pin["gradle"],
-        maven_bin=bins["maven"],
-        gradle_bin=bins["gradle"],
-        stale_tools=os.environ["JK_BENCH_STALE_TOOLS"] == "1",
-        offline_tools=os.environ["JK_BENCH_OFFLINE_RESULT"] == "1",
-        pin_path=PIN,
-    )
-
-
-def _export(tools: Tools) -> None:
-    os.environ["JK_BENCH_MAVEN_VERSION"] = tools.maven_version
-    os.environ["JK_BENCH_GRADLE_VERSION"] = tools.gradle_version
-    os.environ["JK_BENCH_STALE_TOOLS"] = "1" if tools.stale_tools else "0"
-    os.environ["JK_BENCH_OFFLINE_RESULT"] = "1" if tools.offline_tools else "0"
-    if tools.maven_bin is not None:
-        os.environ["JK_BENCH_MAVEN_BIN"] = str(tools.maven_bin)
-    if tools.gradle_bin is not None:
-        os.environ["JK_BENCH_GRADLE_BIN"] = str(tools.gradle_bin)
-
-
-def resolve(*, allow_stale: bool = False, offline: bool = False, need: tuple[str, ...] = ("maven", "gradle")) -> Tools:
-    """The pinned tools. A child process reuses bins this process already verified."""
-    allow_stale = allow_stale or os.environ.get("JK_BENCH_ALLOW_STALE_TOOLS") == "1"
-    offline = offline or os.environ.get("JK_BENCH_OFFLINE_TOOLS") == "1"
+def resolve(*, allow_stale: bool = False, offline: bool = False) -> Tools:
+    """The pinned Maven, provisioned and checked."""
     pin = read_pin()
-    cached = _from_env(pin, need)
-    if cached is not None:
-        return cached
     stale, off = _check_fresh(pin, allow_stale=allow_stale, offline=offline)
-    bins: dict[str, Path | None] = {"maven": None, "gradle": None}
-    for tool in need:
-        bins[tool] = _provision(tool, pin[tool])
-    tools = Tools(pin["maven"], pin["gradle"], bins["maven"], bins["gradle"], stale, off, PIN)
-    _export(tools)
-    return tools
-
-
-def gradle_incompatibility(text: str) -> str | None:
-    """First line showing the build script cannot run on this Gradle, else None."""
-    if not text or not _INCOMPAT.search(text):
-        return None
-    for raw in text.splitlines():
-        line = raw.strip().lstrip(">").strip()
-        if line and _INCOMPAT.search(line):
-            return line[:500]
-    match = _INCOMPAT.search(text)
-    return " ".join(match.group(0).split())[:500] if match else None
+    return Tools(pin["maven"], _provision_maven(pin["maven"]), stale, off, PIN)
 
 
 def _major_from_version(version: str) -> str:
@@ -361,7 +245,7 @@ def java_version_line(home: Path) -> str:
     proc = subprocess.run([str(binary), "-version"], capture_output=True, text=True, timeout=60)
     text = (proc.stderr or "") + (proc.stdout or "")
     for line in text.splitlines():
-        if line.strip():
+        if line.strip() and not line.startswith("Picked up "):   # the JVM's banner for *_OPTIONS
             return line.strip()
     raise JdkUnavailable(str(home), "java -version produced no output")
 
@@ -377,76 +261,17 @@ def _accept_home(spec: str, home: Path) -> Path:
 
 
 def ensure_jdk(spec: str) -> Path:
-    """`jk jdk ensure <spec>`. A different major than `spec` is a failure, not a substitute."""
-    proc = subprocess.run(["jk", "--no-ansi", "jdk", "ensure", spec], capture_output=True, text=True, timeout=900)
-    text = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    if proc.returncode != 0:
+    """`jk toolchain ensure jdk =<spec>`: the last line it prints is the home. The `=` makes the
+    request exact (a bare line is a floor jk may serve with a newer JDK); a different major than
+    `spec` is a failure, not a substitute."""
+    proc = subprocess.run([jk_binary(), "--no-ansi", "toolchain", "ensure", "jdk", "=" + spec],
+                          capture_output=True, text=True, timeout=900)
+    lines = [line.strip() for line in (proc.stdout or "").splitlines() if line.strip()]
+    if proc.returncode != 0 or not lines:
+        text = (proc.stdout or "") + "\n" + (proc.stderr or "")
         tail = next((line.strip() for line in reversed(text.splitlines()) if line.strip()), f"exit {proc.returncode}")
         raise JdkUnavailable(spec, tail)
-    if re.search(r"latest LTS|instead", text, re.I):
-        raise JdkUnavailable(spec, "jk jdk ensure substituted a different JDK")
-    pointer = Path.home() / ".jdks" / spec
-    if (pointer / "bin" / "java").is_file():
-        return _accept_home(spec, pointer)
-    match = re.search(r"available at\s+(\S+)", text)
-    if not match:
-        raise JdkUnavailable(spec, "jk jdk ensure did not report a home")
-    return _accept_home(spec, Path(match.group(1)).expanduser())
-
-
-def _gradle_java_home(project: Path) -> str | None:
-    props = project / "gradle.properties"
-    if not props.is_file():
-        return None
-    for line in props.read_text(encoding="utf-8", errors="replace").splitlines():
-        body = line.split("#", 1)[0].strip()
-        if body.startswith("org.gradle.java.home") and "=" in body:
-            value = body.split("=", 1)[1].strip()
-            return value or None
-    return None
-
-
-def _home_from_java(binary: Path) -> Path:
-    resolved = binary.resolve()
-    if resolved.parent.name == "bin":
-        return resolved.parent.parent
-    raise JdkUnavailable("host", f"cannot derive a JDK home from {resolved}")
-
-
-def java_for_project(project: Path, tool: str) -> tuple[Path, str]:
-    """JDK the tool process will run on. Never substitutes a different one.
-
-    Gradle honors `org.gradle.java.home` when the project sets it (the path must exist).
-    Otherwise `.jdk-version` is ensured. With neither, the environment's `JAVA_HOME` or
-    the `java` on `PATH` is recorded and used as-is.
-    """
-    if tool == "gradle":
-        declared = _gradle_java_home(project)
-        if declared:
-            home = Path(declared).expanduser()
-            if not home.is_absolute():
-                home = (project / home).resolve()
-            if not (home / "bin" / "java").is_file():
-                raise JdkUnavailable(f"org.gradle.java.home={declared}", "path has no bin/java")
-            return home.resolve(), java_version_line(home)
-    pin = project / ".jdk-version"
-    if pin.is_file():
-        spec = pin.read_text(encoding="utf-8", errors="replace").strip()
-        if not spec:
-            raise JdkUnavailable(".jdk-version", "empty")
-        home = ensure_jdk(spec)
-        return home, java_version_line(home)
-    env_home = os.environ.get("JAVA_HOME")
-    if env_home:
-        home = Path(env_home).expanduser()
-        if not (home / "bin" / "java").is_file():
-            raise JdkUnavailable(f"JAVA_HOME={env_home}", "path has no bin/java")
-        return home.resolve(), java_version_line(home)
-    found = shutil.which("java")
-    if not found:
-        raise JdkUnavailable("host", "no JAVA_HOME and no java on PATH")
-    home = _home_from_java(Path(found))
-    return home.resolve(), java_version_line(home)
+    return _accept_home(spec, Path(lines[-1]).expanduser())
 
 
 _HOST: dict | None = None
@@ -552,8 +377,10 @@ def _git_head(repo: Path) -> str:
 
 
 def _daemon_commit() -> str:
-    """The commit jkd reports in `jk daemon status` (`identity.commit`, abbreviated), or ""."""
-    proc = subprocess.run(["jk", "daemon", "status", "-O", "jsonl"], capture_output=True, text=True, timeout=180)
+    """The commit jkd reports in `jk daemon status` (`identity.commit`, abbreviated), or "". The
+    daemon is started first: one that is not running reports no identity."""
+    subprocess.run([jk_binary(), "daemon", "start"], capture_output=True, text=True, timeout=180)
+    proc = subprocess.run([jk_binary(), "daemon", "status", "-O", "jsonl"], capture_output=True, text=True, timeout=180)
     for line in (proc.stdout or "").splitlines():
         try:
             data = json.loads(line)
@@ -575,7 +402,7 @@ def jk_identity() -> dict:
     global _IDENTITY
     if _IDENTITY is not None:
         return dict(_IDENTITY)
-    version = subprocess.run(["jk", "--version"], capture_output=True, text=True, timeout=60)
+    version = subprocess.run([jk_binary(), "--version"], capture_output=True, text=True, timeout=60)
     reported = (version.stdout or "").strip()
     if version.returncode != 0 or not reported:
         detail = (version.stderr or "").strip()
@@ -597,13 +424,13 @@ def jk_identity() -> dict:
         source = "release"
     if not commit:
         raise SystemExit("refusing to run: cannot derive the jk commit from `jk daemon status` or git -C $JK_SRC")
-    binary = shutil.which("jk")
-    daemon = Path(binary).resolve().parent / "jkd" if binary else None
+    binary = jk_binary()
+    daemon = Path(binary).parent / "jkd"
     _IDENTITY = {
         "jk_version": reported,
         "jk_commit": commit,
         "jk_source": source,
-        "jk_binary": f"{binary} sha256:{_sha256_of(Path(binary))}" if binary else "",
-        "jk_daemon": f"{daemon} sha256:{_sha256_of(daemon)}" if daemon and daemon.is_file() else "",
+        "jk_binary": f"{binary} sha256:{_sha256_of(Path(binary))}",
+        "jk_daemon": f"{daemon} sha256:{_sha256_of(daemon)}" if daemon.is_file() else "",
     }
     return dict(_IDENTITY)

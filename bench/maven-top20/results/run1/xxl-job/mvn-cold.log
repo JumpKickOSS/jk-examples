@@ -1,0 +1,3 @@
+
+$ (cd /var/tmp/wsroot/corpus2/xxl-job && /var/tmp/wsroot/bench/tools/maven/3.10.2/bin/mvn -B -q -Dmaven.repo.local=/var/tmp/wsroot/corpus2/.m2 -DskipTests package)   # 11:34:42
+# -> ok exit=0 wall=20.1s

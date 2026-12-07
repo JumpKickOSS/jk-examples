@@ -1,0 +1,4 @@
+
+$ (cd /var/tmp/wsroot/corpus2/TheAlgorithms-Java && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify build --skip-tests --redo)   # 11:34:18
+jk: + Build > Build successful. Built project - took 3.8s
+# -> ok exit=0 wall=3.8s

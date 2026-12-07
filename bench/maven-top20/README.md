@@ -11,18 +11,21 @@ states the counts a later run must not lower.
 |------|------|
 | `repos.toml` | the pinned list: `[[repo]]` (selected), `[[skipped]]` (root pom present but excluded, with reason), `[[alternate]]` (next in line) |
 | `run.sh` / `run.py` | the harness (Python 3.11+, stdlib only) |
-| `tools.toml` | pinned Maven and Gradle GA versions; a stale pin refuses the run |
+| `tools.toml` | the pinned Maven GA version; a stale pin refuses the run |
 | `results/<date>.jsonl` | one row per repo per run, every number and status |
 | `results/runN/<repo>/` | per-step logs, `import-report.md` (the `jk import` fidelity report), `jk-results.md` for that run label |
 | `results/tier3-reasons.md` | every distinct import ERROR / jk failure reason with the repos it affects — ticket fodder |
-| `lockdiff.py` | the lock-vs-Maven diff: per module, the coordinates jk's lock and Maven's `dependency:tree` resolve to different versions, each named by the rule behind jk's answer |
-| `lock-diff/<date>.md`, `results/lock-diff/<date>.jsonl` | its report (summary table + per-repo examples) and one JSON row per repo |
 | `RESULTS.md` | the summary table + Ratchet section |
 
 Clones live **outside** this repo under `$JK_BENCH_HOME/maven-corpus/<name>/`
 (`JK_BENCH_HOME` defaults to `${XDG_CACHE_HOME:-~/.cache}/jk-bench`; override the corpus
 directory with `CORPUS_SCRATCH`). The corpus-private Maven local repository is
-`$CORPUS_SCRATCH/.m2`, so the first Maven run on a fresh machine really is cold.
+`$CORPUS_SCRATCH/.m2`, so the first Maven run on a fresh machine really is cold. The pinned Maven is
+unpacked under `$JK_BENCH_HOME/tools/maven/<version>`.
+
+The jk under test is `$JK_BIN`, else the `jk` on PATH; `jkd` is the one beside it. Run it in a
+private jk home when the machine's owner has one:
+`JK_HOME=<home> JK_BIN=<home>/bin/jk ./run.sh …`.
 
 ## How the 20 were chosen
 
@@ -51,7 +54,8 @@ Hard cap 45 minutes per repo (`CORPUS_REPO_CAP`); a step that would start after 
 1. **Clone** `--depth 1` at the pinned SHA (reused if present; the tree is reset to the SHA and
    `git clean -fdx`ed before each side).
 2. **Maven**, `MAVEN_OPTS=-Xmx3g` (override with `CORPUS_MAVEN_XMX`), `JAVA_HOME` = the Temurin
-   `jk jdk ensure temurin-<N>` installs for the declared level (or `maven_jdk`). If that ensure
+   `jk toolchain ensure jdk =temurin-<N>` gives for the declared level (or `maven_jdk`; the `=`
+   binds the line, where a bare `21` is a floor a JDK 25 would serve). If that ensure
    fails, the row is `jdk-unavailable: temurin-<N>` and the Maven side is not run — the host JDK
    is not a substitute. The row records `JAVA_HOME` and the first line of `java -version`.
    Plus the repo's `mvn_args` from `repos.toml` when it has any:
@@ -60,26 +64,30 @@ Hard cap 45 minutes per repo (`CORPUS_REPO_CAP`); a step that would start after 
    `package -DskipTests` (touch), revert → `test` once with a 20-minute timeout
    (`CORPUS_TEST_CAP`); totals summed from `**/target/surefire-reports/TEST-*.xml`.
    The launcher is the Maven binary pinned in `tools.toml` (latest GA; the harness refuses a stale
-   pin unless `--allow-stale-tools`, and refuses a failed latest-GA check unless `--offline-tools`).
-   The repo's `mvnw` is not used, and neither is `jk mvn` inside the clone (that would follow the
-   wrapper). The binary is called directly so `MAVEN_OPTS` can cap the heap; `JAVA_TOOL_OPTIONS`,
+   pin unless `--allow-stale-tools`, and refuses a failed latest-GA check unless `--offline-tools`),
+   downloaded from Maven Central and checked against the `.sha512` Central publishes beside it.
+   The repo's `mvnw` is not used. The binary is called directly so `MAVEN_OPTS` can cap the heap; `JAVA_TOOL_OPTIONS`,
    `_JAVA_OPTIONS` and `JDK_HOME` are stripped so they cannot point the JVM somewhere else.
-3. **jk**, with `JK_CACHE_DIR` = a per-repo action cache wiped first (see below): `jk import pom.xml
-   --report results/<run>/<repo>/import-report.md` (Tier 3 = ERROR, Tier 2 =
-   WARNING, counted from the report) → `jk lock` (its own 15-minute cap, `cap=900`; hitting it is
-   `timeout`, distinct from the 45-minute repo cap) → `jk build --skip-tests` cold → again (no-op) → the
-   same touch + `jk build --skip-tests` → revert → `jk test` once with the 20-minute timeout; totals
-   from the `Tests:` line of `target/jk-results.md` (and the JUnit XML under
-   `target/reports/test-results/` as a cross-check). When a jk step fails, the reason is taken from
-   `target/jk-results.md`, not the TTY.
+3. **jk**, on its own form of the project: `jk import pom.xml --report
+   results/<run>/<repo>/import-report.md` (Tier 3 = ERROR, Tier 2 = WARNING, counted from the
+   report), then the harness deletes every `pom.xml`, `mvnw`, `mvnw.cmd` and `.mvn/` (the row
+   counts them, `maven_files_removed`), so nothing after the import reads Maven's files → `jk lock`
+   (its own 15-minute cap, `cap=900`; hitting it is `timeout`, distinct from the 45-minute repo cap)
+   → `jk build --skip-tests --redo` cold → `jk build --skip-tests` (no-op) → the same touch +
+   `jk build --skip-tests` → revert → `jk test` once with the 20-minute timeout; totals from the
+   `Tests:` line of `target/jk-results.md`, and the case lines of each member's
+   `test-results*/results.jsonl` and `test-results*.live.jsonl` under `target/` (`target/<member>/` in a workspace) as a cross-check (a
+   class that passed is in the live report, the rest in the results file). When a jk step fails,
+   the reason is taken from `target/jk-results.md`, not the TTY.
 4. **Row** appended to `results/<date>.jsonl`; `RESULTS.md` and `results/tier3-reasons.md` re-rendered
    from the latest row of every repo.
 
 Dependent steps are skipped, not faked: if the cold build fails, the no-op / touch / test steps of that
 side are `skipped`; if `jk lock` fails, the jk build steps are `skipped`.
 
-The clone is never modified except for the touch (reverted with `git checkout -- <file>`) and the files
-jk itself writes (`jk.toml`, `jk-lock.toml`, `target/`), which the next run's reset removes.
+The clone is never modified except for the touch (reverted with `git checkout -- <file>`), the Maven
+files the jk side deletes, and the files jk itself writes (`jk.toml`, `jk-lock.toml`, `target/`, the
+agent files `jk import` adds), which the next run's reset restores and removes.
 
 ## Running
 
@@ -115,16 +123,14 @@ Never `jk update` mid-run. Every row records `jk --version` and the commit `jk d
 reports (`identity.commit` in `-O jsonl`, resolved to its full id in `$JK_SRC`), or the release
 tag in `$JK_SRC` when the daemon reports none. The run refuses if it cannot derive either the
 version or the commit. The sha256 of the `jk` binary and of the `jkd` beside it are recorded, so
-two runs' rows are attributable to the exact jk that produced them. A private install drives a run as
-`JK_HOME=<home> PATH=<home>/bin:$PATH ./run.sh …`.
-Every row also records `maven_version`, `gradle_version`, the binary paths used, `maven_xmx`,
+two runs' rows are attributable to the exact jk that produced them.
+Every row also records `maven_version`, the binary paths used, `maven_xmx`,
 `java_home`, `java_version`, and a host block. The host id is the first 12 hex digits of sha256
 over cpu model, logical CPUs, RAM GiB rounded, and the OS id (`/etc/os-release` `ID` and
 `VERSION_ID`), unless `JK_BENCH_HOST` is set. Rows written with no host id are host `bocabox`.
 The side-by-side, the ratchet and `Delta vs runN` compare only rows with the current host id;
-other hosts are a separate section and do not move the bar. The Gradle pin is recorded on the
-row; this harness does not run Gradle. Maven numbers are reused only from a previous row on this
-host measured with the same `maven_version`.
+other hosts are a separate section and do not move the bar. Maven numbers are reused only from a
+previous row on this host measured with the same `maven_version`.
 Rows whose Maven side was reused carry `mvn_reused_from = <date of the measured row>` and a `*` in the
 table.
 
@@ -140,7 +146,7 @@ measures the reactor on both sides rather than an empty workspace against a buil
 lists are recorded in the row (`import_args`, `mvn_args`) and named above the tables.
 
 A repo whose whole suite outlasts the test cap names a `test_classes` list in `repos.toml`, and both
-sides run only those classes (`jk test --class C` for each, `mvn test -Dtest=C,...` with
+sides run only those classes (`jk test --select C` for each, `mvn test -Dtest=C,...` with
 `-Dsurefire.failIfNoSpecifiedTests=false`), so the row records what ran instead of `timeout`. floci's
 suite runs for hours in one JVM by design (fixed ports, TLS proxies); its row runs twelve plain unit
 tests of the core package. The list is recorded in the row (`test_classes`), counted above the
@@ -156,60 +162,10 @@ tables, and a Maven side measured over another list is never reused for the row.
   count in the ratchet.
 - A step killed by the 45-minute repo cap is `capped`, distinct from a step that hit its own 20-minute
   test timeout (`timeout`).
-- `jk cold` is cold on every run: each repo's jk steps run with `JK_CACHE_DIR` pointing at
-  `$CORPUS_SCRATCH/.jk-cache/<name>` (override the parent with `CORPUS_JK_CACHE`), wiped before the
-  repo's first jk step, so the action cache holds nothing and the cold build compiles everything; the
-  no-op and touch builds then read the cache that cold build filled. The artifact store stays the
-  install's, so nothing re-downloads — the same warm-downloads, cold-compilation shape Maven gets from the
-  corpus `.m2`. The row records the directory (`jk_cache_dir`).
-
-## Diffing the lock against Maven's resolution
-
-`./lockdiff.py` runs after a corpus run, on every repo whose latest `jk lock` on this host is green. It copies the
-clone (with the harness's `jk.toml` / `jk-lock.toml`) to `$JK_BENCH_HOME/lock-diff/<name>`
-(`LOCKDIFF_SCRATCH`; `$JK_BENCH_HOME` defaults to `${XDG_CACHE_HOME:-~/.cache}/jk-bench`); with `--relock` it rewrites that copy's lock with the jk under test first, and
-with `--reimport` it drops the corpus run's manifests and runs `jk import pom.xml` with that jk before
-the lock (`--jk-home <dir>` names a private install, `<dir>/bin/jk` run with `JK_HOME=<dir>`; the
-default is the `jk` on PATH), so the diff measures the importer and resolver as they are. Maven runs against the harness's own
-local repo (`LOCKDIFF_SCRATCH/.m2`, a hardlink copy of the corpus `.m2` made on first use, so the
-corpus repo stays as cold as the runner left it): `dependency:go-offline -U` first, then the verbose
-tree per module (`maven-dependency-plugin:3.8.1:tree -Dverbose -DoutputFile=target/jk-lockdiff-tree.txt`,
-offline, `-fae` so one module's failure keeps the others, 15 minutes per repo via
-`LOCKDIFF_REPO_CAP`). A POM the local repo lacks makes Maven render that artifact as a leaf (`The POM
-for X is missing`) and its whole subtree lands in `only jk`, so every POM a tree run reports missing,
-absent or present-but-unavailable is fetched with curl from Central or a repository the POMs declare
-(with its parents and imported BOMs), and the run repeats until none is missing; Central refuses the
-JVM's TLS stack when it throttles a host, which is why Maven cannot fill them itself and why
-`go-offline` may show `fail`. An online tree run is the last resort for a POM no repository served.
-The report's `maven` cell carries the POMs filled and the ones still missing. jk's per-module closure
-is read with `jk tree <module> -t -f -s all`. Modules both builds know are compared coordinate by coordinate
-(`group:artifact[:classifier]`, Maven `compile|runtime|provided|system` against jk's main-side
-scopes, Maven `test` against jk's `test`); workspace siblings are skipped. Every version difference
-is classified by the rule that produced jk's answer:
-
-| rule | meaning |
-|------|---------|
-| `bom` | jk's version is a `[platform-dependencies]` BOM's (the lock row carries `pinned-by`); Maven managed the coordinate from a different BOM set or order, or did not manage it at all |
-| `managed` | Maven's tree says `version managed from X` and the version is an inline `<dependencyManagement>` entry of the repo's own POMs that jk's row does not carry: the entry reached no `[managed-dependencies]` table (a property the import could not read, a profile, a parent outside the repo) or a BOM or pin of jk's own outranked it |
-| `pin` | jk's version is a version another workspace member declares directly; under `pins = "nearest"` a pin any member declares is the whole lock's version |
-| `depth` | neither side managed it; Maven omitted jk's version "for conflict" with a nearer declaration (nearest-by-depth) where jk kept the highest declared version |
-| `unknown` | none of the above explains it |
-
-Same-version scope disagreements and coordinates only one side resolves are counted apart from
-version differences. Among the coordinates only jk resolves, those it reaches only through a module's
-**inactive-feature rows** — `optional = true` rows a `[features.<name>]` table names (a test-jar as
-`<artifact>-tests`, the handle the import gives it) and no default feature activates, which the build
-and Maven's profile-off tree never see but `jk tree` renders like any declared root — are counted in
-their own column, `via inactive features`, read from a second `jk tree` over a copy of the module's
-manifest with those rows and the `[features]` tables removed (the copy is restored afterwards; a copy
-that does not parse skips the split for that module). hadoop's `hadoop-client-integration-tests` has
-four such rows, and 13 of its 206 test coordinates come only through them: the rest arrive through
-the shaded client siblings (`hadoop-client-api`, `hadoop-client-minicluster`, `hadoop-client-runtime`),
-whose Maven trees are leaves because their dependency-reduced POMs declare nothing while jk exports
-each sibling's declared graph. A Maven side that cannot answer is a `maven unavailable: <reason>` cell, not a
-failed run. `--only <name>` limits the repos, `--reuse` keeps the scratch copy and its Maven trees and
-redoes only the jk side and the diff, `--render` rewrites the report from the rows on disk. The
-corpus clones are never touched. `RESULTS.md` carries the latest report's summary table.
+- `jk cold` is cold on every run: `jk build --skip-tests --redo` runs every action again, whatever
+  the action cache holds, while packages already fetched are verified by digest and not fetched again;
+  the no-op and touch builds then read the cache that cold build filled. That is the same
+  warm-downloads, cold-compilation shape Maven gets from the corpus `.m2`.
 
 ## Reading the ratchet
 
@@ -221,3 +177,21 @@ it cannot fetch where it wrote `=unresolved`, a `war` module it would have built
 kind of fall must show up in `results/tier3-reasons.md` as a new reason, not as a repo that stopped
 importing. `results/tier3-reasons.md` groups every distinct cause (module prefixes, coordinates,
 versions and paths normalized) with the repos it hits — each line is a ticket candidate.
+
+## History
+
+On 2026-12-07 the harness was ported from the Java-only jk to today's jk: `jk toolchain ensure jdk`
+for `jk jdk ensure`, Maven fetched from Central for `jk mvn`, `[workspace] members` for `modules`,
+`jk build --redo` for a wiped `JK_CACHE_DIR`, `jk test --select` for `--class`, jk's `jk:jsonl` test
+reports for its JUnit XML, and the jk side building only what `jk import` wrote. The rows the
+Java-only jk produced (run1 to run20, 2026-09-15 to 2026-10-01, Maven 3.9.16) were measured under the
+old protocol and were removed with the port; git history keeps them. The lock-vs-Maven diff
+(`lockdiff.py`) was removed too: it read each module's closure through `jk tree`, which today's jk
+does not have, and the lock it parsed is no longer flat (each member's resolution is a TOML document
+under `[pack.java.members]`, without a per-module tree), so it would be a rewrite, not a port.
+
+The port was proved on three repos (run1, 2026-12-07, Maven 3.10.2, jk at 633bb1fc, both sides
+measured): TheAlgorithms-Java passes end to end (jk 9745 tests, Maven 9742); xxl-job's jk build
+fails in xxl-job-core's javadoc on a JDK found only through `JAVA_HOME` (JK-R6VBD); analysis-ik
+builds and its ik-core tests fail on JDK 17 against Lucene built for 21 (JK-80Q1H). The other
+seventeen have no row yet.

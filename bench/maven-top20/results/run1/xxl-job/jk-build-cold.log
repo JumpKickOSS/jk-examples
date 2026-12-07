@@ -1,0 +1,13 @@
+
+$ (cd /var/tmp/wsroot/corpus2/xxl-job && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify build --skip-tests --redo)   # 11:35:45
+xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java:55:48: warning: io.netty.channel.nio.NioEventLoopGroup in io.netty.channel.nio has been deprecated
+xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java:56:50: warning: io.netty.channel.nio.NioEventLoopGroup in io.netty.channel.nio has been deprecated
+xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java:56:56: warning: newInstance() in java.lang.Class has been deprecated
+error: Java:javadoc in xxl-job-core: xxl-job-core:java:javadoc: toolchain toolchain:jdk:temurin-25.0.4.1: toolchain toolchain:jdk:temurin-25.0.4.1 is not bound to an install
+! [1 of 5] xxl-job-core -- failed
++ [2 of 5] xxl-job-executor-sample-frameless - took 574ms
++ [3 of 5] xxl-job-executor-sample-springboot - took 574ms
++ [4 of 5] xxl-job-admin - took 589ms
++ [5 of 5] xxl-job-executor-sample-springboot-ai - took 632ms
+jk: ! Build > Failed to build xxl-job-core - took 1.2s
+# -> fail exit=1 wall=1.2s

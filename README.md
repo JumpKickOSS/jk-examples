@@ -114,7 +114,7 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 | Dir | Shows |
 |---|---|
 | `ports/netty/` | **Full Netty Maven→jk port** (~40 modules, Mill graph parity) — black-box + benchmarks. A pinned checkout plus `overlay/`. |
-| `bench/agent-graph/` | Tokens an agent reads before it finds the answer to ten navigation questions about the hotel app: grep-and-open vs graphify vs `jk graph`; `RESULTS.md` is a ratchet. |
+| `bench/agent-graph/` | Tokens an agent reads before it finds the answer to ten navigation questions about the hotel app: grep-and-open vs graphify vs `jk code`; `RESULTS.md` is a ratchet. |
 | `bench/maven-top20/` | The 20 most-starred Maven-built repositories, each pinned to a SHA and driven through its own Maven build and `jk import` → `lock` → `build` → `test`; `RESULTS.md` is a ratchet. |
 
 One scenario per directory; keep each self-contained and its README honest about deviations. A

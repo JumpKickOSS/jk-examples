@@ -1,16 +1,16 @@
-# jk import report
+﻿# jk import report
 
-Source: `/home/bsant/src/scratch/maven-corpus/analysis-ik/pom.xml`
+Source: `/var/tmp/wsroot/corpus2/analysis-ik/pom.xml`
 
 ## Tier 2 — imported with best-effort
 
 These were mapped but you should review the result.
 
-- `<parent>` was referenced (org.sonatype.oss:oss-parent:9) but jk-import did not flatten its dependencyManagement / properties / build config. Run `mvn help:effective-pom` and re-import if any dependency versions are unresolved.
-- Maven profile `disable-java8-doclint`: activation=jdk=[1.8,); properties=[additionalparam] (no jk equivalent — fold maven.compiler.* into project.jdk; drop the rest).
-- Maven profile `release`: plugins=[nexus-staging-maven-plugin,maven-release-plugin,maven-compiler-plugin,maven-gpg-plugin,maven-source-plugin,maven-javadoc-plugin] (plugin mapping is not yet implemented).
-- `<plugin>maven-surefire-plugin</plugin>` was not imported. Plugin-aware mappings (Spotless, JaCoCo, Spring Boot, ...) arrive in slice D.
-- `<plugin>maven-source-plugin</plugin>` was not imported. Plugin-aware mappings (Spotless, JaCoCo, Spring Boot, ...) arrive in slice D.
-- [elasticsearch] `<plugin>maven-assembly-plugin</plugin>` was not imported. Plugin-aware mappings (Spotless, JaCoCo, Spring Boot, ...) arrive in slice D.
-- [opensearch] `<plugin>maven-assembly-plugin</plugin>` was not imported. Plugin-aware mappings (Spotless, JaCoCo, Spring Boot, ...) arrive in slice D.
+- evaluated as JDK 21 (the oldest LTS at or above the highest declared level, elasticsearch: maven.compiler.target 21): <jdk> profile activations and ${java.version} read as on Java 21, never the JDK the import runs on; a .java-version file at the root names another; active by JDK, OS or property: core: disable-java8-doclint (jdk [1.8,)) of com.infinilabs:analysis-ik:1.0
+- maven-enforcer-plugin not imported; declared by parent org.sonatype.oss:oss-parent:9, inherited by 3 modules
+- maven-enforcer-plugin not imported
+- core, elasticsearch, opensearch: <source>/<target> without <release>: [java.javac] source-target = true, compiled with -source/-target against the build JDK's API as Maven does (--release would hide the JDK's newer and internal APIs)
+- elasticsearch: <resources> <includes>/<excludes> on src/main/resources: not imported; [java.resources] copies whole roots to the classpath root
+- elasticsearch: maven-assembly-plugin descriptors elasticsearch/src/main/assemblies/plugin.xml: skipped; only jar-with-dependencies maps (to the fat jar)
+- opensearch: maven-assembly-plugin descriptors opensearch/src/main/assemblies/plugin.xml: skipped; only jar-with-dependencies maps (to the fat jar)
 

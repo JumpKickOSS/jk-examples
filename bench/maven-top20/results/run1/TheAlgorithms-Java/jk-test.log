@@ -1,0 +1,186 @@
+
+$ (cd /var/tmp/wsroot/corpus2/TheAlgorithms-Java && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify test)   # 11:34:22
+info: Java:test Jdk: tests run on temurin-21.0.12.1: Java
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/var/tmp/wsroot/u
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/var/tmp/wsroot/u
+No pattern found
+-1
+Found pattern at index 4
+4
+Found pattern at index 4
+4
+Found pattern at index 10
+10
+Found pattern at index 0
+0
+Eviction listener failed: Exception
+No element has been added, empty heap.
+No element has been added, empty heap.
+Null element. Not added to heap
+No element has been added, empty heap.
+Total Number of Nodes: 2	Initial PageRank of All Nodes: 0.500000
+
+Initial PageRank Values, 0th Step
+PageRank of 1: 0.500000
+PageRank of 2: 0.500000
+
+After 1 iteration(s)
+PageRank of 1: 0.150000
+PageRank of 2: 0.575000
+
+After 2 iteration(s)
+PageRank of 1: 0.150000
+PageRank of 2: 0.277500
+
+Final PageRank:
+PageRank of 1: 0.150000
+PageRank of 2: 0.277500
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/var/tmp/wsroot/jkhome/cache/packages/a9/a9ba887dca252ad61b7d5153294f34e6f3bdf4b2736b04373d13615a695fc0ff/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Eviction listener failed: null
+Eviction listener failed: Exception
+Process 1 finished at time 10
+Process 2 finished at time 15
+Process 3 finished at time 35
+Process 1 finished at time 10
+Process 2 finished at time 25
+Process 3 finished at time 50
+Bucket 0: 15=Value15 -> 25=Value25 -> 35=Value35
+Bucket 1: null
+Bucket 2: null
+Bucket 3: null
+Bucket 4: null
+Performance test: 100 segments processed in 15ms, found 355 intersections
+	1	2	3	4
+1	0	1	5	2	
+2	999	0	4	7	
+3	999	999	0	3	
+4	999	999	999	0	
+	1	2	3
+1	0	3	4	
+2	999	0	1	
+3	999	999	0	
+|	|---->80
+|---->70
+|	|---->60
+50
+|	|---->40
+|---->30
+|	|---->20
+1 not found.
+42 is present in given BST.
+42 not found.
+Postorder traversal of this tree is:
+10 30 20 
+banana is present in given BST.
+date not found.
+Preorder traversal of this tree is:
+20 10 30 
+10 is present in given BST.
+5 is present in given BST.
+15 is present in given BST.
+20 not found.
+Inorder traversal of this tree is:
+10 20 30 
+5 is present in given BST.
+5 not found.
+No such data present in BST.
+100 not found.
+Final CircularScan Position: 55
+CircularScan Moving Down: false
+Request Order: [39, 18, 160, 150, 90, 58, 55]
+Final CircularScan Position: 39
+CircularScan Moving Up: true
+Request Order: [55, 58, 90, 150, 160, 18, 39]
+Final LookScheduling Position: 50
+LookScheduling Moving Up: false
+Farthest Position Reached: 160
+Request Order: [55, 58, 90, 150, 160, 39, 18]
+MathBuilder Result :: 3000.0
+MathBuilder Result :: 12.24744871391589
+5 1 3 2 
+6 3 4 5 
+5 8 6 6 
+7 9 10 8 
+8 9 12 9 
+
+5 1 3 
+6 3 4 
+5 8 6 
+
+5 1 3 2 
+6 3 4 3 
+5 8 6 9 
+6 7 8 9 
+8 8 12 13 
+11 10 12 12 
+
+Load factor is 0.80, rehashing table.
+Infinite loop occurred, lengthening & rehashing table
+Infinite loop occurred, lengthening & rehashing table
+Load factor is 0.80, rehashing table.
+Vertical Projectile Test
+Input Angle: 90.0 degrees
+Horizontal Range: 1.2246467991473533E-15 meters
+TEST PASSED
+
+Horizontal Projectile Test
+Input Angle: 0.0 degrees
+Max Height: 0.0 meters
+TEST PASSED
+
+Projectile Flight Time Test
+Input Initial Velocity: 5.0 m/s
+Input Angle: 40.0 degrees
+Expected Output: 0.655 seconds
+Actual Output: 0.655 seconds
+TEST PASSED
+
+Projectile Max Height Test
+Input Initial Velocity: 5.0 m/s
+Input Angle: 40.0 degrees
+Expected Output: 0.527 meters
+Actual Output: 0.527 meters
+TEST PASSED
+
+Custom Gravity Test (Moon)
+Input Initial Velocity: 10.0 m/s
+Input Angle: 45.0 degrees
+Gravity: 1.62 m/s^2
+Flight Time: 8.729713347982067 seconds
+TEST PASSED
+
+Projectile Horizontal Range Test
+Input Initial Velocity: 5.0 m/s
+Input Angle: 40.0 degrees
+Input Time Of Flight: 0.655 seconds
+Expected Output: 2.51 meters
+Actual Output: 2.51 meters
+TEST PASSED
+
+[2, 5, 1, 2, 1, 2]
+Original: BABA
+Compressed to: 0.625
+Compression: 4 characters -> 1 BigDecimal number
+Eviction listener failed: null
+Eviction listener failed: Exception
+[cached intentional error]
+2
+4
+0
+4
+0
+-1
+Slowest tests
+  containers  8.0s  TokenBucketTest
+              7.5s  AmicableNumberTest
+              3.8s  IPv6ConverterTest
+              1.2s  LIFOCacheTest
+              1.1s  FIFOCacheTest
+
+jk: + Test > Tests passed - took 16.6s
+# -> ok exit=0 wall=16.6s

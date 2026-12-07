@@ -1,8 +1,18 @@
 
-$ (cd /home/bsant/src/scratch/maven-corpus/TheAlgorithms-Java && jk --no-progress --no-ansi --no-notify import pom.xml --report /home/bsant/src/oss/jk-examples/corpus/maven-top20/results/TheAlgorithms-Java/import-report.md)   # 01:51:26
-
-jk: + Import > Wrote /home/bsant/src/scratch/maven-corpus/TheAlgorithms-Java/jk.toml
-jk: + Import > Wrote /home/bsant/src/oss/jk-examples/corpus/maven-top20/results/TheAlgorithms-Java/import-report.md
-Import notes: 6 issue(s)
-
-# -> ok exit=0 wall=0.1s
+$ (cd /var/tmp/wsroot/corpus2/TheAlgorithms-Java && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify import pom.xml --report <jk-examples>/bench/maven-top20/results/run1/TheAlgorithms-Java/import-report.md)   # 11:34:17
+Import reads the project's build to write jk.toml: a Gradle build's own scripts run (they are the project's code) to read its model; a Maven POM is read, its parents and BOMs fetched.
+  wrote jk.toml
+  created AGENTS.md
+  created CLAUDE.md
+  created .mcp.json
+  created .claude/settings.json
+  created .github/hooks/jk.json
+  report <jk-examples>/bench/maven-top20/results/run1/TheAlgorithms-Java/import-report.md
+  1. evaluated as JDK 21 (the oldest LTS at or above the highest declared level, pom.xml: maven.compiler.target 21): <jdk> profile activations and ${java.version} read as on Java 21, never the JDK the import runs on; a .java-version file at the root names another; no profile is active by JDK, OS or property
+  2. versions for org.junit.jupiter:junit-jupiter managed by a BOM imported by this POM
+  3. jacoco-maven-plugin: not imported; run jk test -T for coverage
+  4. lint plugins: became [java.lint]; fail-on sets which severity fails a tool's step
+  5. <source>/<target> without <release>: [java.javac] source-target = true, compiled with -source/-target against the build JDK's API as Maven does (--release would hide the JDK's newer and internal APIs)
+  6. lint ([java.lint]): runs under `jk guard` and `jk test -g`, not `jk build` or `jk test`; run-on = "build" in [java.lint] lints in every build too
+jk: + Import > Imported pom.xml into .
+# -> ok exit=0 wall=0.5s

@@ -1,11 +1,22 @@
 
-$ (cd /home/bsant/src/scratch/maven-corpus/analysis-ik && jk --no-progress --no-ansi --no-notify import pom.xml --report /home/bsant/src/oss/jk-examples/corpus/maven-top20/results/analysis-ik/import-report.md)   # 01:53:28
-
-jk: + Import > Wrote /home/bsant/src/scratch/maven-corpus/analysis-ik/jk.toml
-jk: + Import > Wrote /home/bsant/src/scratch/maven-corpus/analysis-ik/core/jk.toml
-jk: + Import > Wrote /home/bsant/src/scratch/maven-corpus/analysis-ik/elasticsearch/jk.toml
-jk: + Import > Wrote /home/bsant/src/scratch/maven-corpus/analysis-ik/opensearch/jk.toml
-jk: + Import > Wrote /home/bsant/src/oss/jk-examples/corpus/maven-top20/results/analysis-ik/import-report.md
-Import notes: 7 issue(s)
-
-# -> ok exit=0 wall=0.1s
+$ (cd /var/tmp/wsroot/corpus2/analysis-ik && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify import pom.xml --report <jk-examples>/bench/maven-top20/results/run1/analysis-ik/import-report.md)   # 11:36:16
+Import reads the project's build to write jk.toml: a Gradle build's own scripts run (they are the project's code) to read its model; a Maven POM is read, its parents and BOMs fetched.
+  wrote jk.toml
+  wrote core/jk.toml
+  wrote elasticsearch/jk.toml
+  wrote opensearch/jk.toml
+  created AGENTS.md
+  created CLAUDE.md
+  created .mcp.json
+  created .claude/settings.json
+  created .github/hooks/jk.json
+  report <jk-examples>/bench/maven-top20/results/run1/analysis-ik/import-report.md
+  1. evaluated as JDK 21 (the oldest LTS at or above the highest declared level, elasticsearch: maven.compiler.target 21): <jdk> profile activations and ${java.version} read as on Java 21, never the JDK the import runs on; a .java-version file at the root names another; active by JDK, OS or property: core: disable-java8-doclint (jdk [1.8,)) of com.infinilabs:analysis-ik:1.0
+  2. maven-enforcer-plugin not imported; declared by parent org.sonatype.oss:oss-parent:9, inherited by 3 modules
+  3. maven-enforcer-plugin not imported
+  4. core, elasticsearch, opensearch: <source>/<target> without <release>: [java.javac] source-target = true, compiled with -source/-target against the build JDK's API as Maven does (--release would hide the JDK's newer and internal APIs)
+  5. elasticsearch: <resources> <includes>/<excludes> on src/main/resources: not imported; [java.resources] copies whole roots to the classpath root
+  6. elasticsearch: maven-assembly-plugin descriptors elasticsearch/src/main/assemblies/plugin.xml: skipped; only jar-with-dependencies maps (to the fat jar)
+  7. opensearch: maven-assembly-plugin descriptors opensearch/src/main/assemblies/plugin.xml: skipped; only jar-with-dependencies maps (to the fat jar)
+jk: + Import > Imported pom.xml into .
+# -> ok exit=0 wall=1.6s

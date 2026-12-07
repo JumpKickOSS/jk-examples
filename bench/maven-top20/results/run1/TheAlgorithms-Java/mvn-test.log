@@ -1,0 +1,177 @@
+
+$ (cd /var/tmp/wsroot/corpus2/TheAlgorithms-Java && /var/tmp/wsroot/bench/tools/maven/3.10.2/bin/mvn -B -q -Dmaven.repo.local=/var/tmp/wsroot/corpus2/.m2 test)   # 11:33:38
+Private Key: 16063358773314486452092012648459410121646221564283334458031683698229957316323
+Elliptic Curve Parameters:
+a: 68203480852794203755195142930742568903772088666508732202775593068205544741360
+b: 99693535284052360816551677463786470506466682739633475657583175012691269872006
+p: 59580339809772589072034207714148996997740608173167005324912910164610987777389
+Base Point G: ECPoint(x=4, y=8)
+Encrypted Points:
+ECPoint(x=58787243645103358187372285526298985831482777994432910764635712474083609280251, y=10034570041712816858046110958919758693440409833840343227022138479672748866205)
+ECPoint(x=30018671384912203617167718232662001315606858305915767593509450920468663568743, y=39751562858604758969557993022853168630040715398381291981266906301750126710580)
+Original: BABA
+Compressed to: 0.625
+Compression: 4 characters -> 1 BigDecimal number
+Eviction listener failed: null
+Eviction listener failed: Exception
+Eviction listener failed: null
+Eviction listener failed: Exception
+Eviction listener failed: Exception
+Vertex 	 Distance
+0 	 0
+1 	 2
+2 	 3
+3 	 4
+4 	 5
+Vertex 	 Distance
+0 	 0
+Vertex 	 Distance
+0 	 0
+1 	 3
+2 	 4
+3 	 2147483647
+Vertex 	 Distance
+0 	 0
+1 	 1000
+2 	 3000
+Vertex 	 Distance
+0 	 0
+1 	 4
+2 	 12
+3 	 19
+4 	 21
+5 	 11
+6 	 9
+7 	 8
+8 	 14
+Vertex 	 Distance
+0 	 0
+1 	 4
+2 	 12
+3 	 19
+4 	 21
+5 	 11
+6 	 9
+7 	 8
+8 	 14
+Vertex 	 Distance
+0 	 11
+1 	 12
+2 	 4
+3 	 11
+4 	 10
+5 	 0
+6 	 2
+7 	 3
+8 	 6
+Vertex 	 Distance
+0 	 0
+1 	 1
+2 	 1
+3 	 2
+Vertex 	 Distance
+0 	 0
+1 	 2
+2 	 5
+3 	 9
+Vertex 	 Distance
+0 	 0
+1 	 1
+2 	 2
+3 	 3
+Vertex 	 Distance
+0 	 0
+1 	 7
+Vertex 	 Distance
+0 	 0
+1 	 5
+2 	 8
+3 	 10
+Vertex 	 Distance
+0 	 8
+1 	 3
+2 	 0
+3 	 2
+Vertex 	 Distance
+0 	 10
+1 	 5
+2 	 2
+3 	 0
+Vertex 	 Distance
+0 	 0
+1 	 1
+2 	 3
+	1	2	3	4
+1	0	1	5	2	
+2	999	0	4	7	
+3	999	999	0	3	
+4	999	999	999	0	
+	1	2	3
+1	0	3	4	
+2	999	0	1	
+3	999	999	0	
+Load factor is 0.80, rehashing table.
+Infinite loop occurred, lengthening & rehashing table
+Infinite loop occurred, lengthening & rehashing table
+Load factor is 0.80, rehashing table.
+Bucket 0: 15=Value15 -> 25=Value25 -> 35=Value35
+Bucket 1: null
+Bucket 2: null
+Bucket 3: null
+Bucket 4: null
+No element has been added, empty heap.
+No element has been added, empty heap.
+Null element. Not added to heap
+No element has been added, empty heap.
+|	|---->80
+|---->70
+|	|---->60
+50
+|	|---->40
+|---->30
+|	|---->20
+1 not found.
+42 is present in given BST.
+42 not found.
+Postorder traversal of this tree is:
+10 30 20 
+banana is present in given BST.
+date not found.
+Preorder traversal of this tree is:
+20 10 30 
+10 is present in given BST.
+5 is present in given BST.
+15 is present in given BST.
+20 not found.
+Inorder traversal of this tree is:
+10 20 30 
+5 is present in given BST.
+5 not found.
+No such data present in BST.
+100 not found.
+3 5 7 9 12 3 5 7 9 12 3 5 7 9 12 12 9 7 5 3 5 1 3 2 
+6 3 4 5 
+5 8 6 6 
+7 9 10 8 
+8 9 12 9 
+
+5 1 3 
+6 3 4 
+5 8 6 
+
+5 1 3 2 
+6 3 4 3 
+5 8 6 9 
+6 7 8 9 
+8 8 12 13 
+11 10 12 12 
+
+Performance test: 100 segments processed in 10ms, found 317 intersections
+[cached intentional error]
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/var/tmp/wsroot/corpus2/.m2/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+# -> ok exit=0 wall=38.8s

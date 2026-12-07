@@ -33,9 +33,6 @@ import benchtools  # noqa: E402
 
 SCRATCH = benchtools.scratch("CORPUS_SCRATCH", "maven-corpus")
 M2 = SCRATCH / ".m2"                 # dedicated Maven local repo so the first run is really cold
-# jk's action cache, one directory per repo, wiped before the repo's first jk step: `jk cold` compiles
-# everything on every run while the artifact store (downloads) stays warm, as Maven's .m2 does for it.
-JK_CACHE = Path(os.environ.get("CORPUS_JK_CACHE", SCRATCH / ".jk-cache"))
 RESULTS = HERE / "results"
 REPO_CAP = int(os.environ.get("CORPUS_REPO_CAP", 45 * 60))   # hard cap per repo, seconds
 TEST_CAP = int(os.environ.get("CORPUS_TEST_CAP", 1200))      # per test run, seconds
@@ -47,12 +44,13 @@ JK_STAGE_STEPS = {"import": ["jk_import"], "lock": ["jk_lock"],
                   "build": ["jk_build_cold", "jk_build_noop", "jk_build_touch"], "test": ["jk_test"]}
 NOT_RUN = {"status": "not-run", "exit": None, "wall": 0.0}
 
-JK = ["jk", "--no-progress", "--no-ansi", "--no-notify"]
+JK: list[str] = []                   # the jk under test and its flags; main() fills it (benchtools.jk_binary)
+JK_FLAGS = ["--no-progress", "--no-ansi", "--no-notify"]
 
 
 def jk_test_args(classes: list[str]) -> list[str]:
     """`jk test` arguments that run only `classes` (a repo's `test_classes`); none runs the whole suite."""
-    return [arg for c in classes for arg in ("--class", c)]
+    return [arg for c in classes for arg in ("--select", c)]
 
 
 def mvn_test_args(classes: list[str]) -> list[str]:
@@ -228,10 +226,34 @@ def surefire_totals(root: Path) -> dict:
     return sum_junit_xml([p for p in root.rglob("target/surefire-reports/TEST-*.xml")])
 
 
-def jk_junit_totals(root: Path, since: float) -> dict:
-    """jk writes Maven's layout, target/surefire-reports/TEST-*.xml; only files the jk run wrote count."""
-    return sum_junit_xml([p for p in root.rglob("target/surefire-reports/TEST-*.xml")
-                          if p.is_file() and p.stat().st_mtime >= since])
+def jk_case_totals(root: Path, since: float) -> dict:
+    """jk's test reports: each member's test-results*/results.jsonl under target/ (target/<member>/
+    in a workspace) and the live report beside it (test-results*.live.jsonl), one `test-case` line per case; a case is in one of the two.
+    Only files the jk run wrote count."""
+    tot = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0, "files": 0}
+    files = [p for pat in ("test-results*/results.jsonl", "test-results*.live.jsonl") for p in root.rglob(pat)
+             if "target" in p.relative_to(root).parts]   # target/test-results… or target/<member>/test-results…
+    for f in files:
+        if not f.is_file() or f.stat().st_mtime < since:
+            continue
+        tot["files"] += 1
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") != "test-case":
+                continue
+            outcome = (ev.get("result") or {}).get("outcome")
+            tot["tests"] += 1
+            if outcome == "failed":
+                tot["failures"] += 1
+            elif outcome in ("errored", "error"):
+                tot["errors"] += 1
+            elif outcome == "skipped":
+                tot["skipped"] += 1
+    tot["passed"] = tot["tests"] - tot["failures"] - tot["errors"] - tot["skipped"]
+    return tot
 
 
 def jk_results_tests_line(root: Path) -> dict | None:
@@ -356,7 +378,8 @@ def first_jk_error(log: Path, root: Path, since: float = 0.0) -> str:
 
 
 def jk_workspace_modules(root: Path) -> int | None:
-    """How many modules the imported jk.toml actually declares (None when there is no jk.toml)."""
+    """How many members the imported jk.toml declares: `[workspace] members` (paths or globs) that
+    hold a jk.toml, or 1 for a project without a workspace (None when there is no jk.toml)."""
     p = root / "jk.toml"
     if not p.is_file():
         return None
@@ -364,10 +387,25 @@ def jk_workspace_modules(root: Path) -> int | None:
         d = tomllib.load(open(p, "rb"))
     except Exception:
         return None
-    mods = d.get("workspace", {}).get("modules")
-    if mods is None:
-        return 1 if (root / "src").is_dir() else 0
-    return len(mods)
+    members = d.get("workspace", {}).get("members")
+    if members is None:
+        return 1
+    dirs = {m for pat in members for m in root.glob(pat) if (m / "jk.toml").is_file()}
+    return len(dirs)
+
+
+def drop_maven_files(root: Path) -> list[str]:
+    """Remove Maven's form of the project (every pom.xml, the wrapper and .mvn/) once jk import has
+    read it, so the jk side builds the project the import wrote and nothing of Maven's."""
+    gone = [p for p in poms(root)]
+    gone += [p for p in (root / "mvnw", root / "mvnw.cmd") if p.is_file()]
+    for p in gone:
+        p.unlink()
+    for d in root.rglob(".mvn"):
+        if d.is_dir() and ".git" not in d.parts:
+            shutil.rmtree(d)
+            gone.append(d)
+    return sorted(str(p.relative_to(root)) for p in gone)
 
 
 def parse_import_report(path: Path) -> dict:
@@ -506,18 +544,14 @@ def measure(repo: dict, args) -> dict:
                     row["steps"][k] = dict(NOT_RUN)
     jk_first_error = ""
     report = rdir / "import-report.md"
-    cache = JK_CACHE / name
-    if cache.exists():
-        shutil.rmtree(cache)
-    cache.mkdir(parents=True)
-    jenv = {"JK_CACHE_DIR": str(cache)}   # every jk step of this repo; the cold build finds it empty
-    row["jk_cache_dir"] = str(cache)
+    jenv: dict = {}
     import_args = list(repo.get("import_args", []))   # e.g. ["-P", "default,default-heavy"]; see repos.toml
     row["import_args"] = import_args
     r = step("jk_import", JK + ["import", "pom.xml", *import_args, "--report", str(report)], "jk-import.log", cap=600,
              env=jenv)
     row["import"] = parse_import_report(report)
     row["jk_modules"] = jk_workspace_modules(root)
+    row["maven_files_removed"] = len(drop_maven_files(root))
     if r["status"] != "ok":
         jk_first_error = first_jk_error(rdir / "jk-import.log", root, step_start.get("jk-import.log", 0.0)) or "jk import failed"
     lock_ok = False
@@ -534,7 +568,8 @@ def measure(repo: dict, args) -> dict:
     if "build" not in stages:
         pass
     elif lock_ok:
-        r = step("jk_build_cold", JK + ["build", "--skip-tests"], "jk-build-cold.log", env=jenv)
+        # --redo: every action runs again (the cold build), packages already fetched are verified, not fetched.
+        r = step("jk_build_cold", JK + ["build", "--skip-tests", "--redo"], "jk-build-cold.log", env=jenv)
         if r["status"] == "ok":
             step("jk_build_noop", JK + ["build", "--skip-tests"], "jk-build-noop.log", env=jenv)
             if tf:
@@ -545,7 +580,7 @@ def measure(repo: dict, args) -> dict:
                 jk_test_started = time.time()
                 step("jk_test", JK + ["test", *jk_test_args(test_classes)], "jk-test.log", cap=TEST_CAP, env=jenv)
                 row["jk_tests_line"] = jk_results_tests_line(root)
-                row["jk_tests"] = jk_junit_totals(root, jk_test_started)
+                row["jk_tests"] = jk_case_totals(root, jk_test_started)
                 if row["steps"]["jk_test"]["status"] != "ok" and not jk_first_error:
                     jk_first_error = first_jk_error(rdir / "jk-test.log", root, step_start.get("jk-test.log", 0.0))
         else:
@@ -777,11 +812,11 @@ def render(repos: list[dict], rows: dict[str, dict] | None = None) -> None:
              f"Generated {dt.datetime.now():%Y-%m-%d %H:%M} by `run.py`. Host: {benchtools.host_summary(info)}. Host id `{hid}`.", "",
              f"Maven {pin['maven']}" + (f" at `{maven_path}`" if maven_path else "")
              + f" (pinned in tools.toml; the repo wrapper is not used) with `MAVEN_OPTS={maven_xmx_opt()}` "
-             f"(`CORPUS_MAVEN_XMX`, default `3g`). `JAVA_HOME` is the Temurin `jk jdk ensure` installs for the declared level "
+             f"(`CORPUS_MAVEN_XMX`, default `3g`). `JAVA_HOME` is the Temurin `jk toolchain ensure jdk =temurin-<N>` gives for the declared level "
              f"(or `maven_jdk`); if that fails the row is `jdk-unavailable: temurin-<N>` and Maven is not run. "
-             f"Gradle pin {pin['gradle']} is recorded on every row; this harness does not run Gradle. "
-             f"Corpus-private local repo `{M2}`; jk ran with defaults and a per-repo action cache under `{JK_CACHE}` "
-             "wiped before its first step (`JK_CACHE_DIR`), so `jk cold` compiles everything on every run while the artifact store stays warm. "
+             f"Corpus-private local repo `{M2}`. Each tool builds its own form of the project: Maven the clone's POMs; "
+             "jk the jk.toml files `jk import` wrote, after the harness deletes every pom.xml, `mvnw` and `.mvn/`. "
+             "`jk cold` is `jk build --skip-tests --redo` (every action runs again; packages already fetched are verified, not fetched). "
              "Wall = seconds. `pass/total` from surefire XML (Maven) and the `Tests:` line of `target/jk-results.md` (jk). "
              "Per-step logs and each import report live under `results/<run>/<repo>/`.", "",
              "The tables, side-by-side and ratchet below use only rows from this host. "
@@ -818,7 +853,6 @@ def render(repos: list[dict], rows: dict[str, dict] | None = None) -> None:
     lines += ["`built nothing` / `ok (n/m modules)` = `jk build` exited 0 but the imported workspace covers none / only n of the m poms; a build of nothing does not count in the ratchet.", "",
               "`no tests ran` = the step exited 0 but no test result was produced (e.g. an aggregator root imported with no sources, or a pom that sets `maven.test.skip`); it never counts as a pass.", "",
               "`capped` = killed by the 45-minute repo cap; `timeout` = the step's own 20-minute test timeout.", ""]
-    lines += lock_diff_section(repos, hid)
     sk = cfg.get("skipped", [])
     lines += ["## Skipped (in the same star range, root pom.xml present)", "",
               "| repo | stars | reason | detail |", "|------|------:|--------|--------|"]
@@ -845,59 +879,8 @@ def render(repos: list[dict], rows: dict[str, dict] | None = None) -> None:
                   "Not compared with this host. These rows do not enter the ratchet or the delta.", ""]
         for label in olabels:
             lines += [f"### {other} · {label}", ""] + run_table(repos, oruns[label]) + [""]
-        lines += lock_diff_section(repos, other)
     (HERE / "RESULTS.md").write_text("\n".join(lines))
     render_tier3(repos, runs.get(latest_label, {}) if latest_label else {}, latest_label or "none")
-
-
-def lock_diff_section(repos: list[dict], host: str | None = None) -> list[str]:
-    """The latest lockdiff.py report's summary table, when one exists (results/lock-diff/<date>.jsonl)."""
-    files = sorted((RESULTS / "lock-diff").glob("*.jsonl"))
-    if not files:
-        return []
-    rows: dict[str, dict] = {}
-    for line in files[-1].read_text().splitlines():
-        if not line.strip():
-            continue
-        parsed = json.loads(line)
-        if host and benchtools.row_host(parsed) != host:
-            continue
-        rows[parsed["repo"]] = parsed
-    if not rows:
-        return []
-    date = files[-1].stem
-    lines = ["## Lock vs Maven resolution", "",
-             f"From `lockdiff.py` on {date} ([lock-diff/{date}.md](lock-diff/{date}.md) has the per-repo examples): for every repo whose "
-             "`jk lock` is green, each module Maven and jk both build, coordinate by coordinate. `pairs` = (module, coordinate) pairs whose "
-             "version differs; rules: bom = a `[platform-dependencies]` BOM's version where Maven's differs, managed = an inline "
-             "`<dependencyManagement>` version Maven applied to a transitive and jk did not, pin = another member's direct pin, depth = "
-             "nearest-by-depth (Maven) against highest-declared (jk), unknown = unexplained. `relocked` = the lock was rewritten by the jk under test "
-             "before the diff, `reimported` = its manifests were imported from the POMs by that jk as well; `partial` = a reactor module failed Maven's tree goal and the other modules' trees stand.", "",
-             "| repo | maven | modules compared | modules that differ | pairs / coords | by rule (pairs) |",
-             "|------|-------|-----------------:|--------------------:|---------------:|-----------------|"]
-    tot = {"repos": 0, "compared": 0, "differ": 0, "pairs": 0}
-    for repo in repos:
-        r = rows.get(repo["name"])
-        if not r:
-            continue
-        mv = r.get("maven", {})
-        relocked = (", reimported + relocked" if r.get("reimport", {}).get("status") == "ok"
-                    else ", relocked" if r.get("relock", {}).get("status") == "ok" else "")
-        if mv.get("status") == "ok":
-            mcell = f"ok ({mv.get('mode')}{relocked})"
-        elif r.get("modules_maven"):
-            mcell = f"partial ({mv.get('mode')}{relocked}; {r['modules_maven']} module trees)"
-        else:
-            mcell = f"maven unavailable: {mv.get('reason', mv.get('status', ''))}".replace("|", "\\|")[:120]
-        rules = ", ".join(f"{k} {v}" for k, v in r.get("by_rule", {}).items() if v) or "—"
-        lines.append(f"| {r['full']} | {mcell} | {r['modules_compared']} | {r['modules_differ']} | {r['pairs_differ']} / {r['coords_differ']} | {rules} |")
-        if r["modules_compared"]:
-            tot["repos"] += 1
-            tot["compared"] += r["modules_compared"]
-            tot["differ"] += r["modules_differ"]
-            tot["pairs"] += r["pairs_differ"]
-    lines += ["", f"{tot['repos']} repos answered by Maven: {tot['differ']} of {tot['compared']} modules differ on at least one version, {tot['pairs']} pairs.", ""]
-    return lines
 
 
 def normalize_reason(text: str) -> str:
@@ -981,7 +964,6 @@ def main() -> int:
     ap.add_argument("--no-tests", action="store_true", help="same as --steps import,lock,build: measure the walls, skip jk test")
     benchtools.add_arguments(ap)
     args = ap.parse_args()
-    benchtools.use_flags(args)
     args.jk_stages = parse_stages(args.steps, args.no_tests, ap)
     args.run = args.run or next_run_label()
 
@@ -992,6 +974,7 @@ def main() -> int:
         render(repos)
         return 0
     global TOOLS
+    JK[:] = [benchtools.jk_binary(), *JK_FLAGS]
     jk_identity()
     TOOLS = benchtools.resolve(allow_stale=args.allow_stale_tools, offline=args.offline_tools)
     if args.fresh_m2 and M2.exists():

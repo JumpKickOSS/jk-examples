@@ -1,30 +1,49 @@
-# jk results — FAIL
+﻿# jk results — FAIL
 
-**FAIL** · lock · `com.xuxueli:xxl-job` · 630ms · **exit 6** · jid 133
-trigger: cli · commit: e74c784 · jk 0.13.7
+**FAIL** · build · #2 · 1.2s · **exit 1** · jid 7
+checkout: /var/tmp/wsroot/corpus2/xxl-job · trigger: cli · jk 0.0.0-dev
+tokens ≈ 495
 
-- `xxl-job` `resolve-deps`: ‼ Cannot resolve dependencies:
+- `xxl-job-core` `java:javadoc`: xxl-job-core:java:javadoc: toolchain toolchain:jdk:temurin-25.0.4.1: toolchain toolchain:jdk:temurin-25.0.4.1 is not bound to an install
 
-Diagnostics: **1 error**
+Members: 5 (**1 failed**, 4 skipped)
+Diagnostics: **1 error**, 3 warnings
 
 ## Files
 
-- High-level report (this file): `/home/bsant/src/scratch/maven-corpus/xxl-job/target/jk-results.md`
-- Step-by-step transcript: `/home/bsant/.jk/state/builds/projects/c25d62c6d24ff0d0a95cce6246238102/runs/j-20260916T055138298-133/details.jsonl` — JSONL, same shape as `--output json`
+- This report: `/var/tmp/wsroot/corpus2/xxl-job/target/jk-results.md`
+- Step log (JSONL, job events): `/var/tmp/wsroot/jkhome/journal/workspaces/xxl-job-01c5c41ebeb1/runs/2/details.jsonl`
 
 ## Failures
 
-### resolve-deps — xxl-job
+### java:javadoc — xxl-job-core
 ```
-‼ Cannot resolve dependencies:
-  │ No versions of org.apache.groovy:groovy match unresolved
-  │   available: 6.0.0-RC-2, 6.0.0-RC-1, 6.0.0-beta-3, 6.0.0-beta-2, 6.0.0-beta-1, 6.0.0-alpha-2, 6.0.0-alpha-1, 5.1.2, 5.1.1, 5.1.0, 5.0.8, 5.0.7, …
-  │ The project depends on org.apache.groovy:groovy unresolved
-  │ Therefore, the project's requirements cannot be resolved
+xxl-job-core:java:javadoc: toolchain toolchain:jdk:temurin-25.0.4.1: toolchain toolchain:jdk:temurin-25.0.4.1 is not bound to an install
+```
 
-Suggestions:
-  • Pin org.apache.groovy:groovy to 6.0.0-RC-2 (e.g. `org.apache.groovy:groovy:6.0.0-RC-2`)
-  • Or relax the version constraint on org.apache.groovy:groovy so one of [6.0.0-RC-2, 6.0.0-RC-1, 6.0.0-beta-3] is allowed
-  • Relax or remove the project constraint on org.apache.groovy:groovy
-```
+## Failed steps
+
+| Member | Step | Status | Time |
+|---|---|---|---|
+| xxl-job-core | `java:javadoc` | FAILED | 1ms |
+
+_5 steps stopped by the failure._
+
+_8 steps skipped._
+
+## Warnings
+
+- `java:compile` `xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java:55:48` — io.netty.channel.nio.NioEventLoopGroup in io.netty.channel.nio has been deprecated
+- `java:compile` `xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java:56:50` — io.netty.channel.nio.NioEventLoopGroup in io.netty.channel.nio has been deprecated
+- `java:compile` `xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java:56:56` — newInstance() in java.lang.Class has been deprecated
+
+## Members
+
+| Member | Outcome | Time |
+|---|---|---|
+| xxl-job-core | FAIL | 574ms |
+| xxl-job-admin | SKIPPED | 589ms |
+| xxl-job-executor-sample-frameless | SKIPPED | 574ms |
+| xxl-job-executor-sample-springboot | SKIPPED | 574ms |
+| xxl-job-executor-sample-springboot-ai | SKIPPED | 632ms |
 

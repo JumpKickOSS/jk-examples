@@ -1,0 +1,7 @@
+
+$ (cd /var/tmp/wsroot/corpus2/analysis-ik && /var/tmp/wsroot/bin/jk --no-progress --no-ansi --no-notify build --skip-tests)   # 11:36:27
++ [1 of 3] ik-core - took 79ms
++ [2 of 3] opensearch-analysis-ik - took 80ms
++ [3 of 3] elasticsearch-analysis-ik - took 80ms
+jk: + Build > Build successful. Built 1 member, 2 up to date - took 84ms
+# -> ok exit=0 wall=0.1s
