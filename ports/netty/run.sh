@@ -8,7 +8,6 @@ if [ ! -f checkout/jk.toml ]; then
   ./setup.sh
 fi
 
-export PATH="${HOME}/.jk/bin:${PATH}"
 if ! command -v jk >/dev/null 2>&1; then
   echo "jk not on PATH — install from the jk monorepo first" >&2
   exit 1

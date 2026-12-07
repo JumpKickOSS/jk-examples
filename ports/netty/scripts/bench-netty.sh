@@ -20,7 +20,6 @@ RUNS="${RUNS:-3}"
 # PARALLEL=0 → serial (-j 1); empty → tool default parallelism
 PARALLEL="${PARALLEL-}"
 JK_BIN="${JK_BIN:-jk}"
-export PATH="${HOME}/.jk/bin:${PATH}"
 
 median() {
   sort -n | awk '{a[NR]=$1} END{if(NR==0)print 0; else if(NR%2)print a[(NR+1)/2]; else print (a[NR/2]+a[NR/2+1])/2}'
