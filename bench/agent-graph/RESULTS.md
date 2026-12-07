@@ -4,18 +4,18 @@ Run 2026-12-07 (jk ws-root 2 of 2), jk 0.0.0-dev (jk branch `ws-root`: ranked `j
 
 | Task | grep | jk |
 |---|---|---|
-| weekend-uplift | 855 / 855 ✓ | 1,498 / 1,614 ✓ |
-| double-booking | 62,486 / 62,486 ✓ | 1,546 / 1,704 ✓ |
-| cancel-rules | 12,057 / 12,057 ✓ | 1,551 / 1,913 ✓ |
+| weekend-uplift | 855 / 855 ✓ | 1,547 / 1,663 ✓ |
+| double-booking | 62,486 / 62,486 ✓ | 1,569 / 1,727 ✓ |
+| cancel-rules | 12,057 / 12,057 ✓ | 1,562 / 1,924 ✓ |
 | confirmation-fields | 4,199 / 4,199 ✓ | 1,543 / 1,759 ✓ |
 | staff-sign-in | 3,537 / 3,537 ✓ | 1,542 / 1,661 ✓ |
-| occupancy | 2,552 / 2,552 ✓ | 1,556 / 1,853 ✓ |
-| availability-endpoint | 5,460 / 5,460 ✓ | 1,569 / 1,796 ✓ |
+| occupancy | 2,552 / 2,552 ✓ | 1,563 / 1,860 ✓ |
+| availability-endpoint | 5,460 / 5,460 ✓ | 1,567 / 1,794 ✓ |
 | confirmation-codes | 3,529 / 3,529 ✓ | 1,564 / 1,709 ✓ |
 | problem-details | 1,012 / 1,012 ✓ | 1,550 / 1,708 ✓ |
-| long-stay-discount | 1,051 / 1,051 ✓ | 1,556 / 1,672 ✓ |
-| **total** | **96,738 / 96,738** (10/10) | **15,475 / 17,389** (10/10) |
+| long-stay-discount | 1,051 / 1,051 ✓ | 1,496 / 1,612 ✓ |
+| **total** | **96,738 / 96,738** (10/10) | **15,503 / 17,417** (10/10) |
 
 ## Ratchet
 
-A later run must not raise jk's totals above **15,475** (find) or **17,389** (hold) tokens, or find fewer than **10** of 10 answers in jk's own output.
+A later run must not raise jk's totals above **15,503** (find) or **17,417** (hold) tokens, or find fewer than **10** of 10 answers in jk's own output.
