@@ -1,5 +1,5 @@
 # The front end vite-sidecar carries under static/ in its jar: a member of its own, built by the node
-# pack (npm ci, then the build script), split off by jk-manifest-rewrite from [node] dir.
+# pack (npm ci, then the build script), as jk writes the front end a JVM root's [java.node] dir names.
 name = "web"
 pack = "node"
 

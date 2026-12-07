@@ -26,7 +26,7 @@ Graph: Mill [`example/thirdparty/netty/build.mill`](https://github.com/com-lihao
 | Inter-module deps without `mvn install` | reactor jars | direct | **workspace jars** | `target/{module}/` |
 | common Groovy codegen | gmaven | GroovyShell | **`.jk/scripts/before-compile.groovy`** (+ optional shell) | same `codegen.groovy` |
 | Java 8 bytecode (`-source 1.8`) | yes | yes | **java = 25** | same sources at a current release |
-| `javac --add-exports` for `sun.security.x509` | yes | forkArgs | **yes** | `handler/jk.toml` `[javac] args`; `OpenJdkSelfSignedCertGenerator` compiles |
+| `javac --add-exports` for `sun.security.x509` | yes | forkArgs | **yes** | `handler/jk.toml` `[java.javac] args`; `OpenJdkSelfSignedCertGenerator` compiles |
 | SCTP `com.sun.nio.sctp` stubs | compiler exclude | as Maven | **setup strip** | matches Maven exclude |
 | JNI epoll/kqueue/macos DNS | yes | clang/make | **deferred** | Java class modules included |
 | OSGi / shading / Autobahn / H2Spec | yes | partial | **deferred** | same honesty class as Mill |
@@ -53,7 +53,7 @@ Graph: Mill [`example/thirdparty/netty/build.mill`](https://github.com/com-lihao
 | Drop `NativeImage*` / `*IntegrationTest` | optional suite cost; re-enable with `kind = "tests"` |
 | `transport = { workspace = true, kind = "tests" }` | Mill `testModuleDeps` / Maven test-jar (ChannelHandlerMetadataUtil) |
 | `brotli4j` + every platform native the POMs list | codec-http / codec-http2 Brotli tests load one on any host |
-| codec-http2 `[test] jvm-args = ["-Xmx2g"]` | HPACK tests allocate 4 GiB-capacity tables concurrently |
-| root `[managed-dependencies]` `slf4j-api` at the parent POM's release | Netty parent POM's dependencyManagement |
+| codec-http2 `[java.test] jvm-args = ["-Xmx2g"]` | HPACK tests allocate 4 GiB-capacity tables concurrently |
+| root `[java.managed-dependencies]` `slf4j-api` at the parent POM's release | Netty parent POM's dependencyManagement |
 | `HttpContentDecoderTest.isNotSupported → !Brotli.isAvailable()` | safety net if native missing |
 | `git checkout -f` + `clean -fdq` on setup | soft re-checkout left prior curate deletions |

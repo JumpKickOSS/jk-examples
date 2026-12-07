@@ -16,7 +16,7 @@ jk run -- ledger.csv
 | In `pom.xml` | In `jk.toml` |
 |---|---|
 | `<groupId>`, `<artifactId>`, `<version>`, `<description>` | the same fields |
-| `maven.compiler.release` = 25 | `java = 25` (a language level, not a JDK pin) |
+| `maven.compiler.release` = 25 | `[java] version = 25` (a language level, not a JDK pin) |
 | `${commons-csv.version}`, `${slf4j.version}` properties | resolved into exact pins |
 | `junit-bom` imported in `<dependencyManagement>` | `[java.platform-dependencies]`; `junit-jupiter = "managed"` |
 | compile / runtime / test scopes | `[java.dependencies]` / `[java.runtime-dependencies]` / `[java.test-dependencies]` |

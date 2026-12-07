@@ -29,11 +29,11 @@ conventions they all follow; read it before adding or reshaping one.
 - A scenario's check is the `check` list in its `scenario.toml`: `scripts/scenarios.py check <dir>`
   runs it. After adding, moving or renaming a scenario, `scripts/scenarios.py lint` must pass: it
   wants a manifest, a README row, and the agent files below.
-- Conventions: bare identity keys at the top of `jk.toml`, `java = 25` (Android: 21), exact pins
-  that `jk update` moves, a lock that is never hand-edited, a clean `jk guard`, `[image]` on every
-  runnable service. A README names no version `jk.toml` or `jk-lock.toml` holds (a TOML snippet
-  elides it as `"…"`), so `jk update` never leaves one behind; change the README with the
-  behaviour it describes.
+- Conventions: jk's `jk.toml` format (`name` and `version` at the top, the JVM's settings under
+  `[java]`), `[java] version = 25` (Android: 21), exact pins that `jk update` moves, a lock that is
+  never hand-edited, a clean `jk guard`, `[java.image]` on every runnable service. A README names
+  no version `jk.toml` or `jk-lock.toml` holds (a TOML snippet elides it as `"…"`), so `jk update`
+  never leaves one behind; change the README with the behaviour it describes.
 - Build scripts live in a scenario's `.jk/scripts/`. jk's code graph is a build artifact
   (`target/graph/` and jk's action cache), never in the tree.
 - `ports/netty` and `04-clients/nowinandroid` are pinned upstream checkouts: edit `overlay/`, run

@@ -68,7 +68,7 @@ because `[java.application] main` names a main class (Metals offers a run lens o
 ```
 
 `buildTarget/scalacOptions` and `buildTarget/javacOptions` — the flags jk's Zinc session passes for
-`java = 25`, the same classpath (the Scala library jars first, then the resolved libraries) and the
+`[java] version = 25`, the same classpath (the Scala library jars first, then the resolved libraries) and the
 one class directory both halves compile into:
 
 ```json

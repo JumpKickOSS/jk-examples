@@ -21,7 +21,7 @@ jk guard
 ```
 
 For another project on this machine, `jk install` puts the jar and its POM into the local Maven
-repository (jk 0.60 called it `jk snapshot`; JumpKick 0.71 has no `jk snapshot`).
+repository.
 
 Every build but a release names its outputs `-SNAPSHOT` (`money-0.1.0-SNAPSHOT.jar`), and `jk publish`
 refuses a tree that is not a clean checkout of the version's tag. A real release is `jk publish -R

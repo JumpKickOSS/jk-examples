@@ -26,10 +26,10 @@ text: the `subprojects { }` block, catalog accessors and plugin defaults are alr
 | `api` / `implementation` / `test*` | `[java.dependencies]` / `[java.test-dependencies]` |
 | `implementation(project(":core"))` | `core.workspace = true` |
 | `application { mainClass }` | `[java.application] main` |
-| `toolchain.languageVersion = 25` | `java = 25` at the root, which both modules inherit |
+| `toolchain.languageVersion = 25` | `[java] version = 25` at the root, which both modules inherit |
 
 A toolchain with no vendor at the major the host JDK already compiles to needs no JDK pin, so the
-import writes only `java = 25`, the language level, and no `jdk` line.
+import writes only `[java] version = 25`, the language level, and no `jdk` key.
 
 ## Teaches
 

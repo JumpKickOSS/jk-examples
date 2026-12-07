@@ -18,7 +18,7 @@ Here we build **Netty's own sources** as a JumpKick workspace: the module graph 
 tag — JUnit Jupiter, Mockito, Bouncy Castle, log4j, … — so do
 not `jk update` them; move them with the tag. The module graph and each module's dependency set
 follow Mill's `build.mill`. The workspace root's `[java.managed-dependencies]` pins `slf4j-api` to
-the release Netty's parent POM does, and `java = 25` compiles the same sources Mill compiles at a
+the release Netty's parent POM does, and `[java] version = 25` compiles the same sources Mill compiles at a
 current release. jk's test launcher follows the declared Jupiter onto its own Platform release, so no
 module pins the platform.
 

@@ -35,8 +35,8 @@ no AGP.
   gap. Most suites also need NiA's `core:testing` / `core:screenshot-testing` modules, which the
   port does not carry, and the instrumented suites need a device.
 - **`min-sdk = 24`**, NiA's own floor (Navigation3 1.2's AARs require 24).
-- **`java = 21`** on purpose: that is the Android platform's language level; the host JDK 25
-  emits it (`java =`, not `jdk =`).
+- **`[java] version = 21`** on purpose: that is the Android platform's language level; the host
+  JDK 25 emits it (`version`, not `jdk`).
 
 ```sh
 ./setup.sh

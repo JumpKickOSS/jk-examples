@@ -129,10 +129,12 @@ benchmarks are not members.
 
 ## Conventions every scenario follows
 
-- **Bare identity keys.** `name`, `group`, `version`, `java` sit at the top of `jk.toml`; there is
-  no `[project]` table.
-- **`java = 25`** (bytecode target; the host JDK is already 25+). Prefer `java =`, never
-  `jdk = 17/21` — those force obsolete runtime downloads. Android keeps `java = 21` for that
+- **jk's `jk.toml` format** (`docs/manifest.md` in the jk repository). `name` and `version` sit at
+  the top of `jk.toml`, with no `[project]` table; everything of the JVM is under `[java]` (`group`,
+  the language level, `[java.dependencies]`, `[java.application]`, …), and a front end of its own
+  says `pack = "node"` with a `[node]` table.
+- **`[java] version = 25`** (bytecode target; the host JDK is already 25+). Prefer `version`, never
+  `jdk = 17/21` — those force obsolete runtime downloads. Android keeps `version = 21` for that
   platform.
 - **Versions are exact pins** (`h2 = "2.5.250"`, a catalog short name with its version, or a
   `group:artifact:version` string; a BOM-managed artifact is its catalog short name set to
@@ -167,11 +169,13 @@ benchmarks are not members.
 
 ## Running
 
-Prerequisite: **JumpKick 0.71.0** or later. Every manifest and lock here is in JumpKick 0.70's
-format (`jk migrate` wrote them from the Java-only jk's): jk 0.60 and earlier cannot build them.
-The starter guard packs are pinned at 0.71.0 and every lock was relocked by 0.71.0, and jk-plugin
-compiles against the plugin SDK 0.71.0. A project of your own pinned at an earlier release's
-starter packs need not move: 0.71.0 answers those pins as they are.
+Prerequisite: **JumpKick 0.71.0**. Every manifest here is in jk's `jk.toml` format (identity at
+the top, the JVM's settings under `[java]`: `docs/manifest.md` in the jk repository), every lock was
+written by 0.71.0, the starter guard packs are pinned at 0.71.0 and jk-plugin compiles against the
+plugin SDK 0.71.0. A jk ships its starter guard packs at its own version only and refuses a pin at
+any other: with a later jk, pin them at its version in `jk-guards.toml` and run `jk lock`. A
+`jk.toml` in the Java-only jk's flat form is refused: `jk import` its POM or Gradle build again, or
+move its keys under `[java]`.
 
 ```sh
 # release install (`jk self update` moves an installed jk to the newest release)
@@ -209,7 +213,7 @@ refused = "…"                        # what a jk that refuses the scenario on 
 ```
 
 The two Android scenarios declare `refused`: JumpKick 0.71 does not build Android (planned after
-its first release) and says so before any work; jk 0.60.0 and older build them.
+its first release) and says so before any work.
 
 ```sh
 scripts/scenarios.py list --cadence nightly --have docker   # what a nightly with Docker runs
