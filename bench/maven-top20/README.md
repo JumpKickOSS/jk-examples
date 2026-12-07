@@ -111,12 +111,11 @@ side-by-side table (one column per label, Maven as the fixed reference), a per-l
 Ratchet counts of the latest label with the delta against the previous one. `results/tier3-reasons.md`
 is always the latest label's.
 
-Never `jk update` mid-run. Every row records `jk --version` and the commit `git rev-parse HEAD`
-resolves in the checkout `jk engine status` names as `Source` (`installSource` in
-`--output json`), or in `$JK_SRC` when that line is absent. The run refuses if it cannot derive
-either the version or the commit. The sha256 of the `jk` binary and the engine jar are recorded
-when those files are present (read under `JK_HOME` when a private install sets it), so two runs'
-rows are attributable to the exact jk that produced them. A private install drives a run as
+Never `jk update` mid-run. Every row records `jk --version` and the commit `jk daemon status`
+reports (`identity.commit` in `-O jsonl`, resolved to its full id in `$JK_SRC`), or the release
+tag in `$JK_SRC` when the daemon reports none. The run refuses if it cannot derive either the
+version or the commit. The sha256 of the `jk` binary and of the `jkd` beside it are recorded, so
+two runs' rows are attributable to the exact jk that produced them. A private install drives a run as
 `JK_HOME=<home> PATH=<home>/bin:$PATH ./run.sh …`.
 Every row also records `maven_version`, `gradle_version`, the binary paths used, `maven_xmx`,
 `java_home`, `java_version`, and a host block. The host id is the first 12 hex digits of sha256

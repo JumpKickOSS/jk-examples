@@ -12,7 +12,7 @@ answer's code has been read.
            answer as it finds it.
   graphify `graphify query "<question>"` over graphify's graph of the tree. Holding the answer
            means opening the answer file whole: graphify names a file and a line, with no reader.
-  jk       `jk graph query "<question>"`; holding the answer means `jk graph read` of the answer
+  jk       `jk code query "<question>"`; holding the answer means `jk code read` of the answer
            file's type, which is what the guide tells an agent to do instead of opening it.
 
 A graph method whose output names no answer file opens it whole, in both counts. Tokens are
@@ -91,13 +91,13 @@ def graphify_method(task, project, checkout):
 
 
 def jk_method(task, project):
-    out = run(["jk", "graph", "query", task["question"], "--no-ansi"], project)
+    out = run(["jk", "code", "query", task["question"], "--no-ansi"], project)
     found = named(out, task["answer"])
     if not found:
         spent = tokens(out) + penalty(task, project)
         return {"find": spent, "hold": spent, "found": False}
     answer = pathlib.Path(task["answer"][0]).stem
-    read = tokens(run(["jk", "graph", "read", answer, "-w", "structure", "--no-ansi"], project))
+    read = tokens(run(["jk", "code", "read", answer, "--view", "structure", "--no-ansi"], project))
     return {"find": tokens(out), "hold": tokens(out) + read, "found": True}
 
 
@@ -112,7 +112,7 @@ def main():
     corpus = sum(tokens(p.read_text(errors="replace")) for p in source_files(project))
 
     print("building jk's graph …", file=sys.stderr)
-    run(["jk", "graph", "--no-ansi"], project)
+    run(["jk", "code", "status", "--no-ansi"], project)
     gfy = pathlib.Path(args.graphify).expanduser() if args.graphify else None
     if gfy:
         print("building graphify's graph …", file=sys.stderr)

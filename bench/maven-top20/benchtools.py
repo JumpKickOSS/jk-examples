@@ -551,25 +551,16 @@ def _git_head(repo: Path) -> str:
     return proc.stdout.strip() if proc.returncode == 0 else ""
 
 
-def _engine_source() -> str:
-    proc = subprocess.run(
-        ["jk", "engine", "status", "--output", "json", "--no-ansi"],
-        capture_output=True, text=True, timeout=180,
-    )
-    if proc.returncode == 0 and proc.stdout.strip():
+def _daemon_commit() -> str:
+    """The commit jkd reports in `jk daemon status` (`identity.commit`, abbreviated), or ""."""
+    proc = subprocess.run(["jk", "daemon", "status", "-O", "jsonl"], capture_output=True, text=True, timeout=180)
+    for line in (proc.stdout or "").splitlines():
         try:
-            data = json.loads(proc.stdout)
+            data = json.loads(line)
         except json.JSONDecodeError:
-            data = {}
-        source = data.get("installSource") or ""
-        if source:
-            return source
-    text = subprocess.run(["jk", "engine", "status", "--no-ansi"], capture_output=True, text=True, timeout=180)
-    for line in ((text.stdout or "") + "\n" + (text.stderr or "")).splitlines():
-        if "Source" in line and ":" in line:
-            value = line.split(":", 1)[1].strip()
-            if value:
-                return value
+            continue
+        if data.get("type") == "daemon-status":
+            return ((data.get("identity") or {}).get("commit") or data.get("buildId") or "").strip()
     return ""
 
 
@@ -577,8 +568,9 @@ _IDENTITY: dict | None = None
 
 
 def jk_identity() -> dict:
-    """Version from `jk --version`; commit from the engine's Source checkout, or for a release
-    install the release tag in `$JK_SRC`. Refuses when a source install's commit is unreadable.
+    """Version from `jk --version`; commit from the one `jk daemon status` reports (in full from
+    `$JK_SRC` when that checkout has it), or for a daemon that reports none the release tag in
+    `$JK_SRC`. Refuses when neither gives a commit.
     """
     global _IDENTITY
     if _IDENTITY is not None:
@@ -588,30 +580,30 @@ def jk_identity() -> dict:
     if version.returncode != 0 or not reported:
         detail = (version.stderr or "").strip()
         raise SystemExit("refusing to run: `jk --version` did not report a version" + (f"\n{detail}" if detail else ""))
-    source = _engine_source()
-    if source:
-        commit = _git_head(Path(source))
+    # jkd names the commit it was built from; $JK_SRC (the jk checkout) gives its full id.
+    src = Path(os.environ.get("JK_SRC", Path.home() / "src" / "oss" / "jk")).expanduser()
+    short = _daemon_commit()
+    if short:
+        proc = subprocess.run(["git", "-C", str(src), "rev-parse", "--verify", "-q", short + "^{commit}"],
+                              capture_output=True, text=True)
+        commit = proc.stdout.strip() if proc.returncode == 0 else short
+        source = "jkd"
     else:
-        # A release install has no source checkout: the published version is the identity, and
-        # its tag in $JK_SRC names the commit when the release was tagged.
+        # A release whose daemon reports no commit: the published version's tag in $JK_SRC.
         tag = "v" + reported.split()[-1]
-        src = Path(os.environ.get("JK_SRC", Path.home() / "src" / "oss" / "jk")).expanduser()
         proc = subprocess.run(["git", "-C", str(src), "rev-parse", "--verify", "-q", tag + "^{commit}"],
                               capture_output=True, text=True)
         commit = proc.stdout.strip() if proc.returncode == 0 else f"release {tag} (untagged)"
         source = "release"
     if not commit:
-        raise SystemExit(
-            "refusing to run: cannot derive the jk commit from `jk engine status` "
-            "(Source / installSource) or git -C $JK_SRC"
-        )
+        raise SystemExit("refusing to run: cannot derive the jk commit from `jk daemon status` or git -C $JK_SRC")
     binary = shutil.which("jk")
-    engine = sorted((jk_home() / "lib" / "jk-engine").glob("jk-engine-*.jar"))
+    daemon = Path(binary).resolve().parent / "jkd" if binary else None
     _IDENTITY = {
         "jk_version": reported,
         "jk_commit": commit,
         "jk_source": source,
         "jk_binary": f"{binary} sha256:{_sha256_of(Path(binary))}" if binary else "",
-        "jk_engine_jar": f"{engine[-1].name} sha256:{_sha256_of(engine[-1])}" if engine else "",
+        "jk_daemon": f"{daemon} sha256:{_sha256_of(daemon)}" if daemon and daemon.is_file() else "",
     }
     return dict(_IDENTITY)

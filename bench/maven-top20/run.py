@@ -795,7 +795,7 @@ def render(repos: list[dict], rows: dict[str, dict] | None = None) -> None:
         lines += ["Test subsets from `repos.toml` (`test_classes`), run on both sides because the whole suite "
                   "outlasts the test cap: " + "; ".join(subsets) + ".", ""]
     for l in labels:
-        ids = sorted({(r.get("jk_version", ""), r.get("jk_commit", ""), r.get("jk_binary", ""), r.get("jk_engine_jar", "")) for r in runs[l].values() if r.get("jk_version")})
+        ids = sorted({(r.get("jk_version", ""), r.get("jk_commit", ""), r.get("jk_binary", ""), r.get("jk_daemon") or r.get("jk_engine_jar", "")) for r in runs[l].values() if r.get("jk_version")})
         lines.append(f"- **{l}**: " + ("; ".join(f"`{v}` commit `{c}` — {b}; {e}" for v, c, b, e in ids) or "jk identity not recorded (rows predate the identity fields)"))
     lines.append("")
     if len(labels) > 1:

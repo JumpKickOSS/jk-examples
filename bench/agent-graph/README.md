@@ -9,7 +9,7 @@ until an answer file is named, and **hold**, until the answer's code has been re
 |---|---|---|
 | **grep** | `grep -rni` for the task's words, then whole files by hit count until one is an answer file | the same: it read the file to find it |
 | **graphify** | `graphify query "<question>"` over graphify's graph of the tree | plus the answer file opened whole (graphify names a file and line; it has no reader) |
-| **jk** | `jk graph query "<question>"` | plus `jk graph read <Type> -w structure` (declarations, no bodies), the step jk's agent guide prescribes instead of opening the file |
+| **jk** | `jk code query "<question>"` | plus `jk code read <Type> --view structure` (declarations, no bodies), the step jk's agent guide prescribes instead of opening the file |
 
 A graph method that does not name an answer file opens it whole, in both counts. Tokens are
 characters ÷ 4 for every method. `tasks.toml` holds the questions, grep words and answer files.
