@@ -8,7 +8,7 @@ the plugin's build step wrote.
 ```sh
 (cd hello-plugin && jk build)                 # target/hello-plugin-0.1.0-SNAPSHOT.jar is the plugin
 cd consumer
-jk trust plugin sha256:548b54e36bae358c22c75106cb00345f4e0196a68c3a5b829e2f66f0eb5830cf
+jk trust plugin sha256:4ddd9998f23656def5a78925410a6224af82b986132eb6854405ee9454c312b7
 jk build && jk run                            # Hello from a jk plugin
 ```
 
