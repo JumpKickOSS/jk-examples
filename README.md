@@ -169,10 +169,10 @@ benchmarks are not members.
 
 ## Running
 
-Prerequisite: **JumpKick 0.71.0**. Every manifest here is in jk's `jk.toml` format (identity at
+Prerequisite: **JumpKick 0.71.1**. Every manifest here is in jk's `jk.toml` format (identity at
 the top, the JVM's settings under `[java]`: `docs/manifest.md` in the jk repository), every lock was
-written by 0.71.0, the starter guard packs are pinned at 0.71.0 and jk-plugin compiles against the
-plugin SDK 0.71.0. A jk ships its starter guard packs at its own version only and refuses a pin at
+written by 0.71.1, the starter guard packs are pinned at 0.71.1 and jk-plugin compiles against the
+plugin SDK 0.71.1. A jk ships its starter guard packs at its own version only and refuses a pin at
 any other: with a later jk, pin them at its version in `jk-guards.toml` and run `jk lock`. A
 `jk.toml` in the Java-only jk's flat form is refused: `jk import` its POM or Gradle build again, or
 move its keys under `[java]`.
