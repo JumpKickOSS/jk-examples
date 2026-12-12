@@ -10,7 +10,7 @@ pack = "cc.jumpkick.guards:monorepo"
 root = "."
 sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"
 source = "pack:java"
-version = "0.71.1"
+version = "0.72.0"
 
 [pack.java.members]
 buffer = '''

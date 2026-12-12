@@ -1,7 +1,7 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
 [inputs]
-java = "sha256:3a07343718ec55b26cbc4f9822c567d092bf81106962658fda128d89345d5970"
+java = "sha256:d99b992b76c2ecc6ea12fca6e6746fdd5211709fd2dfc35530c06486bd87a8b9"
 
 [pack.java]
 
@@ -10,7 +10,7 @@ pack = "cc.jumpkick.guards:spring"
 root = "."
 sha256 = "966d45ff40aec3e1ada772b2ed59184e1483a68a5d3adb1b6278cf42e513c96b"
 source = "pack:java"
-version = "0.71.1"
+version = "0.72.0"
 
 [pack.java.members]
 "." = '''

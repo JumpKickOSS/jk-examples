@@ -1,7 +1,7 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
 [inputs]
-java = "sha256:4bb24d37da4f30f6a8933e7b17f2bc310ad4827a5d930df3aab4bc680f0acebf"
+java = "sha256:7d3c2c13df26c54b6f625abe7d1eab761055205cd296c11e4973d9e56c42c43f"
 
 [pack.java]
 
@@ -10,20 +10,20 @@ pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
 source = "pack:java"
-version = "0.71.1"
+version = "0.72.0"
 
 [pack.java.members]
 "." = '''
 version = 1
-generated-by = "jk 0.71.1"
+generated-by = "jk 0.72.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
 
 [[artifact]]
 name     = "cc.jumpkick:jk-host:jar:"
-version  = "0.71.1"
+version  = "0.72.0"
 source   = "jumpkick+https://jumpkick.build/repo/"
-checksum = "sha256:ddfc544eea06276be65fac40c228c75fc5d0a7ceb29612fb79d5cb1b520ed6d0"
+checksum = "sha256:fa4fd9663155e0cbfa8ca45bc9f50b4255f32968a443355b490abd6ace744945"
 scopes   = ["main"]
 licenses = ["Apache-2.0"]
 deps = [
@@ -32,13 +32,13 @@ deps = [
 
 [[artifact]]
 name     = "cc.jumpkick:jk-plugin-sdk:jar:"
-version  = "0.71.1"
+version  = "0.72.0"
 source   = "jumpkick+https://jumpkick.build/repo/"
-checksum = "sha256:b09c2d49d4aa60fb758d4d282b3a7243a33e74f4593deb1204e15285a56b6e2b"
+checksum = "sha256:fa095e9c115cc0862c2781b960478d0df3992c2bff9e26e35302a868a1bb37ba"
 scopes   = ["main"]
 licenses = ["Apache-2.0"]
 deps = [
-  "cc.jumpkick:jk-host:jar:@0.71.1",
+  "cc.jumpkick:jk-host:jar:@0.72.0",
 ]
 
 [[artifact]]

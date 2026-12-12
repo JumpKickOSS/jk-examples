@@ -1,7 +1,7 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
 
 [inputs]
-java = "sha256:e82277463f59656d3b10c37ec55ee054e0c84142b77c7a61ba26c66550f66e70"
+java = "sha256:fbfd5d6f8e6aa41f06f220b5730c4bdb820d46583fd5c9f32cc1fccc4960e4e3"
 
 [pack.java]
 
@@ -10,12 +10,12 @@ pack = "cc.jumpkick.guards:quarkus"
 root = "."
 sha256 = "0872f75648e4464cc170cabd6846ae55fc50aae6cc3c3800776d65b87d2e6347"
 source = "pack:java"
-version = "0.71.1"
+version = "0.72.0"
 
 [pack.java.members]
 "." = '''
 version = 1
-generated-by = "jk 0.71.1"
+generated-by = "jk 0.72.0"
 resolution-algorithm = "pubgrub-v1"
 jk-min = "0.52.0"
 
@@ -4350,8 +4350,8 @@ checksum   = "sha256:44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf0
 
 [[tool]]
 resolved-by = "quarkus/deployment"
-plugin      = "quarkus 1.0.0 jk 0.71.1 jar fa32b23d9ed501ed"
-inputs      = "sha256:2eff05ee12b727b7a8ccbd4c53b0d6ee7b74a039a0aea375ebd0014c83f5366c"
+plugin      = "quarkus 1.0.0 jk 0.72.0 jar 3af3f3e68374c218"
+inputs      = "sha256:fd35706504d0ac83ab7e13d9ca71675ce29046e2640b7c16d8532250c35e047a"
 files = [
   "com.aayushatharva.brotli4j:brotli4j-parent:1.24.0!pom sha256:7f4f1dfa0bd70d26a1ecee6338595708b0d6f1711c2bb81520d3d4c94634f76f",
   "com.aayushatharva.brotli4j:brotli4j:1.24.0 sha256:cd0ac4425d2c8449723c93d66ec4379faf1093eb6609ede83e49947f90a772e8",
@@ -5176,8 +5176,8 @@ files = [
 
 [[tool]]
 resolved-by = "quarkus/test-deployment"
-plugin      = "quarkus 1.0.0 jk 0.71.1 jar fa32b23d9ed501ed"
-inputs      = "sha256:7b5570ada729c51831bb5c649a86dcea072ef63130d853ffd1dde2922c6bf27c"
+plugin      = "quarkus 1.0.0 jk 0.72.0 jar 3af3f3e68374c218"
+inputs      = "sha256:5c5d2a27b8519d6cc192788dbee24d2d5bd00ff8b1be40322fd0867987485e68"
 files = [
   "aopalliance:aopalliance:1.0 sha256:0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08",
   "aopalliance:aopalliance:1.0!pom sha256:26e82330157d6b844b67a8064945e206581e772977183e3e31fec6058aa9a59b",
