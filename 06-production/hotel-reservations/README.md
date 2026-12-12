@@ -149,7 +149,7 @@ uses a Spring annotation (a stub `Component` stands in for Spring) and must be f
 ### Production notes
 
 - **Startup.** Spring AOT (`[java.spring-boot] aot = true`) generates bean definitions at build time
-  (JumpKick 0.71 does not run the AOT step yet: `jk build` warns `built without [spring-boot] step
+  (JumpKick 0.72 does not run the AOT step yet: `jk build` warns `built without [spring-boot] step
   spring-aot`, and the app starts without it), and the image carries a JEP 514 AOT cache trained by starting the app inside the image's JVM.
   The training run has no database, so `[java.image.training-env]` turns migrations off and exits once
   the context has refreshed; the image itself never sees those settings. Migrations are switched by
@@ -172,7 +172,7 @@ uses a Spring annotation (a stub `Component` stands in for Spring) and must be f
 The workspace has a code graph: `jk code query "how is a stay priced"` answers with `file:line`
 references within a token budget, and `jk code read PricingPolicy.quote` prints one method.
 `[graph.aliases]` in `jk.toml` records the hotel's vocabulary ("booking" is a `Reservation`) for the
-graph; JumpKick 0.71 does not read that table yet, so a question has to use the code's own names.
+graph, and `jk code query` reads it, so a question can use the hotel's words or the code's names.
 
 ## Credits
 
