@@ -13,7 +13,8 @@ One module, every knob the `[java.spring-boot]` plugin has, plus the core `[java
   BOM is imported as the platform.
 - `[java.build-info]` — `git.properties` and `META-INF/build-info.properties` in the jar, so the
   actuator's `/info` reports the commit and version the build came from.
-- `[java.dev-dependencies] devtools` — on the classpath for `jk dev`, never in the jar.
+- `[java.dev-dependencies] devtools` — declared as Spring's own starters do, never in the jar; `jk dev`
+  does not use it: it restarts the program on a change itself.
 - `[java.runtime-dependencies] h2` — runtime only.
 - The CycloneDX SBOM jk writes into every jar (`META-INF/sbom/application.cdx.json`) is what the
   actuator's `sbom` endpoint serves: `curl -s localhost:8080/actuator/sbom/application`.
@@ -24,7 +25,7 @@ One module, every knob the `[java.spring-boot]` plugin has, plus the core `[java
 ```sh
 jk build           # layered boot jar at target/kitchen-sink-1.0.0-SNAPSHOT.jar
 jk run             # then: curl -s localhost:8080/actuator/info
-jk dev             # reload loop with devtools
+jk dev             # restarts the app on a change
 jk guard
 jk image
 jk native          # optional: a GraalVM executable, then ./target/kitchen-sink
