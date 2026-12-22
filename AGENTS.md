@@ -3,9 +3,9 @@
 <!-- BEGIN:jumpkick form=1 files=.claude/settings.json,.mcp.json,CLAUDE.md -->
 ## JumpKick
 
-`jk` builds and tests this project. On a project of a few files, read and edit as usual, and run the tests once, in the same step as your last edit (`jk test`).
-Use `rename` (`jk code rename T.m new`) to rename or move a symbol or `file:path`, and `usages` (`jk code usages`) for its users, where grep would be slow or unsure.
-When `rename` succeeds the task is done: it compiled every use, so no re-read, grep or build is needed; for tests, pass `check`.
+This repository groups self-contained `jk` workspaces, the `[workspaces] members` of `jk.toml`: work inside one (`cd <member>`; in a call to jk's MCP server, `dir` is its absolute path), where its own `jk.toml` and `AGENTS.md` apply.
+From here `jk build`, `test`, `format`, `install`, `guard`, `lock`, `update`, `clean` and `explain` run over every member, `-m <member>` over that one; a member left out by default is named with why, and `jk build -p <profile>` adds it back.
+`jk run`, `release` and `publish` run only in a member.
 <!-- jk rewrites this section; put project rules outside the markers. -->
 <!-- END:jumpkick -->
 
