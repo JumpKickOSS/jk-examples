@@ -1,6 +1,6 @@
 # A JavaFX desktop app: FXML view, a controller, and the arithmetic in a plain class that tests
 # without a display. [javafx] puts the OpenJFX jars on the module path for jk run and the tests;
-# the lock pins this host's javafx-graphics classifier.
+# the lock holds every platform's native jars, and a build takes its own.
 
 name    = "loans"
 version = "0.1.0"

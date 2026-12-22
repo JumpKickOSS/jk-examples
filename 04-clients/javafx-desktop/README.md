@@ -22,7 +22,8 @@ javafx-fxml     = { group = "org.openjfx", version = "…" }
 JavaFX runs as named modules. `[java.javafx]` puts every OpenJFX jar on the module path with
 `--add-modules` for `jk run` and the test JVM, the job `javafx-maven-plugin` or the
 `org.openjfx.javafxplugin` Gradle plugin does. OpenJFX ships a native jar per platform, so the
-lock pins this machine's `javafx-graphics` classifier.
+lock holds every platform's jars (each row says its `platforms`) and a build takes its own: one
+committed lock serves Linux, macOS and Windows.
 
 | File | What |
 |---|---|
