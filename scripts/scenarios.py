@@ -155,7 +155,7 @@ def cmd_lint(_args):
         if rel(d).startswith("bench/"):
             continue
         agents, claude = d / "AGENTS.md", d / "CLAUDE.md"
-        if not agents.exists() or "<!-- BEGIN:jumpkick -->" not in agents.read_text(encoding="utf-8"):
+        if not agents.exists() or "<!-- BEGIN:jumpkick" not in agents.read_text(encoding="utf-8"):
             problems.append(f"{rel(d)}: no AGENTS.md with jk's section (run `jk agents {rel(d)}`)")
         elif not claude.exists() or "@AGENTS.md" not in claude.read_text(encoding="utf-8"):
             problems.append(f"{rel(d)}: no CLAUDE.md importing AGENTS.md (run `jk agents {rel(d)}`)")
@@ -188,9 +188,15 @@ def stale_first_party_pins():
     for lock in ROOT.glob("**/jk-lock.toml"):
         if SKIP_DIRS & set(lock.relative_to(ROOT).parts):
             continue
-        m = re.search(r'^generated-by = "jk ([^"]+)"', lock.read_text(encoding="utf-8"), re.M)
+        text = lock.read_text(encoding="utf-8")
+        m = re.search(r'^generated-by = "jk ([^"]+)"', text, re.M)
         if m and "SNAPSHOT" not in m[1]:
             writers.add(m[1])
+        # A lock whose graph did not move keeps its generated-by; its starter-pack rows still say
+        # which jk wrote it, as a jk pins them at its own version only.
+        for v in re.findall(r'^source = "pack:java"\nversion = "([^"]+)"', text, re.M):
+            if "SNAPSHOT" not in v:
+                writers.add(v)
     if not writers:
         return []
     want = max(writers, key=version_key)

@@ -1,4 +1,5 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
+form = 1
 
 [inputs]
 java = "sha256:29cdce2e9b99069c51ebfaa897d32454a5837702ccd569f378c08dd877db9221"
