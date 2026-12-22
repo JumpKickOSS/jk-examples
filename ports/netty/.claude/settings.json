@@ -110,11 +110,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Grep",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "jk agent-hook --rename"
+            "command": "jk agent-hook"
           }
         ]
       }

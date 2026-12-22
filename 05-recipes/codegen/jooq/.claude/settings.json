@@ -110,11 +110,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Grep",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "jk agent-hook --deny gradle,gradlew,mvn,mvnw --rename"
+            "command": "jk agent-hook --deny gradle,gradlew,mvn,mvnw"
           }
         ]
       }

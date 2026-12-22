@@ -1,20 +1,12 @@
 # AGENTS.md
 
-<!-- BEGIN:jumpkick -->
+<!-- BEGIN:jumpkick form=1 files=.claude/settings.json,.mcp.json,CLAUDE.md -->
 ## JumpKick
 
-This repository groups self-contained **JumpKick** (`jk`) workspaces: `[workspaces] members` in
-`jk.toml` lists them. jk rewrites this section; put repository rules outside the markers.
-
-- Work inside one member (`cd <member>`): its own `AGENTS.md` and `jk.toml` apply, and it builds
-  the same with or without this root.
-- From here `jk build`, `jk test`, `jk install`, `jk guard`, `jk format`, `jk explain` and
-  `jk clean` run over every member, one after another in the order `members` lists them;
-  `-m <member>` runs that one. A member left out by default prints why; `-p <profile>` adds
-  it back.
-- `jk release` and `jk publish` run in the member being released; its tag is
-  `<artifact>-v<version>`.
-- Never add `pom.xml` or Gradle files, or run `mvn` or `./gradlew`.
+`jk` builds and tests this project. On a project of a few files, read and edit as usual, and run the tests once, in the same step as your last edit (`jk test`).
+Use `rename` (`jk code rename T.m new`) to rename or move a symbol or `file:path`, and `usages` (`jk code usages`) for its users, where grep would be slow or unsure.
+When `rename` succeeds the task is done: it compiled every use, so no re-read, grep or build is needed; for tests, pass `check`.
+<!-- jk rewrites this section; put project rules outside the markers. -->
 <!-- END:jumpkick -->
 
 ## This repository
@@ -27,6 +19,10 @@ conventions they all follow; read it before adding or reshaping one.
   each in turn, as inside it. Work inside one scenario, the directory holding `scenario.toml`.
   Each has its own `AGENTS.md` (read it), `jk.toml`, committed `jk-lock.toml` and
   `jk-guards.toml`. Scenarios never depend on one another.
+- From the root `jk build`, `jk test`, `jk lock`, `jk guard`, `jk format`, `jk explain` and
+  `jk clean` run over every member in the order `members` lists them; `-m <member>` runs that one.
+  A member left out by default prints why; `-p <profile>` adds it back. `jk release` and
+  `jk publish` run in the member being released.
 - A scenario's check is the `check` list in its `scenario.toml`: `scripts/scenarios.py check <dir>`
   runs it. After adding, moving or renaming a scenario, `scripts/scenarios.py lint` must pass: it
   wants a manifest, a README row, and the agent files below.

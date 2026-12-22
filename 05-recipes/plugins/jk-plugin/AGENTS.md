@@ -1,21 +1,10 @@
 # AGENTS.md
 
-<!-- BEGIN:jumpkick -->
+<!-- BEGIN:jumpkick form=1 files=.claude/settings.json,.mcp.json,CLAUDE.md -->
 ## JumpKick
 
-**JumpKick** (`jk`) builds, tests and indexes this project: `jk` MCP tools first, the CLI as fallback.
-JumpKick rewrites this section; put project rules outside the markers.
-
-| To | MCP | CLI |
-|---|---|---|
-| test, fix what the verdict names, rerun | `build()` | `jk test -a` |
-| some tests / one suite | `build(tests=[T])` / `build(suites=[s])` | `-S T` / `-s s` |
-| build | `build(kind=build)` | `jk -a build` |
-| every error of the last run | `diagnostics()` | `jk results -A` |
-| who uses `T.m`, `T.f`, `T`, `env:NAME` / rename it | `usages` / `rename` | `jk code usages` |
-| anything else | `skill(topic=…)` | `jk skill <topic>` |
-
-- Done when `build()` is OK, or when `rename` says the task is done (it ran the tests).
-  `· up to date`: nothing was left to run. A `W` saying an input moved: rerun.
-- A complete `usages` answer is final: do not grep, re-read or re-test to check it.
+`jk` builds and tests this project. On a project of a few files, read and edit as usual, and run the tests once, in the same step as your last edit (`jk test`).
+Use `rename` (`jk code rename T.m new`) to rename or move a symbol or `file:path`, and `usages` (`jk code usages`) for its users, where grep would be slow or unsure.
+When `rename` succeeds the task is done: it compiled every use, so no re-read, grep or build is needed; for tests, pass `check`.
+<!-- jk rewrites this section; put project rules outside the markers. -->
 <!-- END:jumpkick -->
