@@ -65,7 +65,7 @@ jk test                  # the unit tier: domain rules, mappers, web slices, Arc
 jk test -g               # + the integration tier (the real schema on PostgreSQL 18 via Testcontainers), then the guards
 jk test -s e2e           # the end-to-end tier: Playwright drives Chromium through booking and the front desk
 jk guard                 # the architecture rules alone
-jk image                 # the OCI image, AOT cache trained, loaded into docker or podman
+jk image                 # the OCI image, loaded into docker or podman (not on JumpKick 0.74: below)
 docker compose --profile app up   # the image against PostgreSQL 18 (podman compose works the same)
 ```
 
@@ -149,8 +149,10 @@ uses a Spring annotation (a stub `Component` stands in for Spring) and must be f
 ### Production notes
 
 - **Startup.** Spring AOT (`[java.spring-boot] aot = true`) generates bean definitions at build time
-  (JumpKick 0.72 does not run the AOT step yet: `jk build` warns `built without [spring-boot] step
-  spring-aot`, and the app starts without it), and the image carries a JEP 514 AOT cache trained by starting the app inside the image's JVM.
+  (JumpKick 0.74 does not run the AOT step yet: `jk build` warns `built without [spring-boot] step
+  spring-aot`, and the app starts without it), and the image is to carry a JEP 514 AOT cache trained by starting the app inside the image's JVM
+  (not trained by JumpKick 0.74, whose `jk image` also stops here before building: it asks the
+  library modules `contract`, `core` and `service` for a main class, with `-m backend/rest` too).
   The training run has no database, so `[java.image.training-env]` turns migrations off and exits once
   the context has refreshed; the image itself never sees those settings. Migrations are switched by
   `hotel.migrate-on-start` (read at run time) rather than `spring.flyway.enabled`, because Spring AOT

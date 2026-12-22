@@ -27,8 +27,8 @@ picocli-codegen = "info.picocli:picocli-codegen:…"
   native-image cannot see. `picocli-codegen` in `[java.processor-dependencies]` runs during compile and
   writes `META-INF/native-image/picocli-generated/` into the classes; native-image reads it from
   there. Remove it and `jk native` still succeeds, but the binary rejects every option.
-- **No GraalVM install step.** jk uses `GRAALVM_HOME`, or a GraalVM JDK it already manages, or
-  provisions one.
+- **GraalVM comes from you.** jk does not install one: have its `native-image` on `PATH` when jk's
+  daemon starts (`jk daemon stop` first if it was already running).
 - **Same code.** There is no native-only source set; `[java.native] args` is the one place for extra
   native-image flags. Libraries that need config and don't generate it are usually covered by the
   GraalVM reachability-metadata repository, which jk pins in the lock (`metadata-repository`).

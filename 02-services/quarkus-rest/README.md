@@ -16,10 +16,9 @@ the fast-jar tree (`target/quarkus-app/`), and `quarkus-test-model` writes the a
 ```sh
 jk build                     # compile, unit tier (plain JUnit), augment → target/quarkus-app/
 jk test -g                   # @QuarkusTest on PostgreSQL 18: Dev Services starts it in Docker or Podman
-jk dev                       # Quarkus dev mode; Dev Services starts the database
+jk dev                       # the built app, restarted on a change; needs a database at DATABASE_URL
 curl 'localhost:8080/talks?track=jvm'
 jk image                     # OCI image of the fast-jar tree (non-root, liberica JRE 25)
-jk native                    # Quarkus's native build on the GraalVM jk provisions
 ```
 
 ## Layout
@@ -35,10 +34,11 @@ jk native                    # Quarkus's native build on the GraalVM jk provisio
 
 ## Configuration
 
-`application.properties` names PostgreSQL once. In `jk dev` and in the integration tier no URL is
-set, so Quarkus Dev Services starts `postgres:18-alpine`. With Podman, point Testcontainers at
-its socket (`DOCKER_HOST`) and set `TESTCONTAINERS_RYUK_DISABLED=true`. In production (`%prod`) the
-URL and credentials come from `DATABASE_URL`, `DATABASE_USER` and `DATABASE_PASSWORD`:
+`application.properties` names PostgreSQL once. In the integration tier no URL is set,
+so Quarkus Dev Services starts `postgres:18-alpine`. With Podman, point Testcontainers at its
+socket (`DOCKER_HOST`) and set `TESTCONTAINERS_RYUK_DISABLED=true`. `jk dev` runs the packaged app,
+not Quarkus dev mode, so it starts no database and reads the production settings. In production
+(`%prod`) the URL and credentials come from `DATABASE_URL`, `DATABASE_USER` and `DATABASE_PASSWORD`:
 
 ```sh
 docker run --rm -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://db:5432/talks quarkus-rest:0.1.0
@@ -49,7 +49,8 @@ docker run --rm -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://db:5432/talks qua
 - A Quarkus app in `jk.toml`: `[java.quarkus] version`, versionless extensions, test libraries on
   `[java.test-dependencies]` only.
 - Tiers by directory: logic in `src/test`, anything that needs a container in `src/integration`.
-- `[java.native] enabled = true` makes `jk native` available without changing what `jk build` ships.
+- `[java.native] enabled = true` asks for a native build under `jk native` without changing what
+  `jk build` ships. JumpKick 0.74 does not run Quarkus's own native build yet and refuses.
 
 ## Validates
 

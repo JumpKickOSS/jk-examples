@@ -18,7 +18,7 @@ a **resource jar**:
 2. `app/jk.toml` depends on it with `web.workspace = true`, so jk puts `dist/` on app's classpath
    under `static/`: in the Boot jar it is `BOOT-INF/classes/static/`. Nothing is copied between
    module trees. (The Java-only jk packaged `dist/` as a `web-0.1.0.jar` resource jar in
-   `BOOT-INF/lib/`; JumpKick 0.72 lays it below app's classes instead, with the same result at run
+   `BOOT-INF/lib/`; JumpKick 0.74 lays it below app's classes instead, with the same result at run
    time.)
 3. Spring Boot's default static locations already include `classpath:/static/`, so `GET /` and
    `GET /assets/<hash>.js` are served with no configuration. `spa/StaticAssets` adds a one-year
@@ -40,7 +40,7 @@ jk build                                      # Node.js, the bundle and its Vite
 unzip -l target/app/app-0.1.0-SNAPSHOT.jar | grep static/index.html
 java -jar target/app/app-0.1.0-SNAPSHOT.jar   # http://localhost:8080/ and /about and /api/hello
 jk guard                                      # spring + monorepo packs
-jk image -m app                               # optional: JRE 25 image with a trained AOT cache
+jk image -m app                               # optional: JRE 25 image (no AOT cache in JumpKick 0.74)
 ```
 
 ## Two live loops with one command
@@ -54,7 +54,7 @@ so the Java-only jk inferred it and ran web's `dev` script under the locked Node
 app, with the Vite URL (5173) as the front door; Vite serves the React app with hot reload and
 proxies `/api` to the JVM on 8080 (`server.proxy` in `vite.config.ts`).
 
-JumpKick 0.72 does not infer it yet: `jk dev` runs the app and serves the bundle from its build
+JumpKick 0.74 does not infer it yet: `jk dev` runs the app and serves the bundle from its build
 (8080), says so for `web`, and a front-end edit rebuilds the bundle and restarts the app. For
 Vite's hot reload meanwhile, declare its dev script in `[dev.sidecars]`.
 

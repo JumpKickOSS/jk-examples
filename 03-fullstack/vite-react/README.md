@@ -10,9 +10,9 @@ plus a front end from Vite's own generator (`npm create vite@latest -- --templat
 
 ```sh
 jk build                          # Node.js, the bundle and its Vitest test, the Boot jar, app's tests
-jk dev                            # the app, serving the bundle from its build (JumpKick 0.72 does not run Vite's dev server beside it yet)
+jk dev                            # the app, serving the bundle from its build (JumpKick 0.74 does not run Vite's dev server beside it yet)
 jk image -m app --tarball target/vite-react-image.tar
 ```
 
-Known gap: `jk image` fails in the AOT-cache training run on this host ("the training run
-recorded nothing"); the JVM image path, not the front end.
+Known gap: the image is built without the AOT cache `[java.image] aot-cache` asks for (JumpKick 0.74
+does not train it yet, and `jk image` warns so).
