@@ -17,7 +17,7 @@ jk native                         # target/sums, built by native-image
 
 ```toml
 [java.native]
-enabled = true          # `jk native` builds it; `jk build` stays JVM. "always" builds both.
+enabled = true          # `jk native` builds it; `jk build` stays JVM.
 
 [java.processor-dependencies]
 picocli-codegen = "info.picocli:picocli-codegen:…"

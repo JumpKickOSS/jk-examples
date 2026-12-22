@@ -4,9 +4,9 @@ One module, every knob the `[java.spring-boot]` plugin has, plus the core `[java
 
 - `version` — the Boot release, an exact pin; the BOM auto-imports and every
   starter is a versionless coordinate it manages.
-- `aot = true` — asks for the Spring AOT step in the build. JumpKick 0.74 does not run it yet:
-  `jk build` warns `built without [spring-boot] step spring-aot` and packages the jar without the
-  generated classes.
+- `aot = true` — Spring's ahead-of-time processing. `jk native` runs it and links its output into
+  the executable; a JVM build does not use it, and `jk build` warns `built without [spring-boot]
+  step spring-aot, which runs for jk native only`.
 - `aot-jvm-args`, `aot-args`, `include-tools`, `platform` — written out at their defaults so
   every key is in view: flags for the AOT processor's JVM, arguments the app sees under AOT
   processing, the nested `jarmode` tools (`java -Djarmode=tools -jar …`), and whether Boot's
@@ -27,6 +27,7 @@ jk run             # then: curl -s localhost:8080/actuator/info
 jk dev             # reload loop with devtools
 jk guard
 jk image
+jk native          # optional: a GraalVM executable, then ./target/kitchen-sink
 ```
 
 There is no test suite here on purpose — the scenario is the packaging surface; see

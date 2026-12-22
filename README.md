@@ -47,7 +47,7 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 
 | Dir | Language | Shows |
 |---|---|---|
-| `02-services/spring-boot-kitchen-sink/` | Java | Spring Boot at an exact pin — web + data-jpa + validation + actuator, BOM auto-import, boot-jar layout, `aot = true` (the Spring AOT step, not run by JumpKick 0.74), `[java.build-info]`, the actuator `sbom` endpoint over jk's SBOM, dev-scope devtools, `[java.image]`. |
+| `02-services/spring-boot-kitchen-sink/` | Java | Spring Boot at an exact pin — web + data-jpa + validation + actuator, BOM auto-import, boot-jar layout, `aot = true` (Spring's AOT step, run by `jk native`), `[java.build-info]`, the actuator `sbom` endpoint over jk's SBOM, dev-scope devtools, `[java.image]`. |
 | `02-services/spring-boot-petshop/` | Java | Multi-module Spring Boot pet shop (domain / service / web) — Boot's BOM as the workspace platform, workspace DI + MockMvc tests, the spring and monorepo guard packs. |
 | `02-services/micronaut-http/` | Java | Micronaut HTTP service — the `[java.micronaut]` plugin at an exact platform pin, assembly fat jar, `@MicronautTest` client smoke, `[java.native]` through `jk native`, `[java.image]`. |
 | `02-services/quarkus-rest/` | Java | Quarkus REST + Hibernate ORM Panache + Flyway on PostgreSQL 18 — `[java.quarkus] version` and versionless extensions, the augment and `@QuarkusTest` models from the lock, plain JUnit in `src/test` and Dev Services Postgres in `src/integration`, the fast-jar `[java.image]`. |
