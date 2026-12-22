@@ -6,7 +6,8 @@ group = "com.example"
 version = 25
 
 # `admin` is a Vite SPA served by `app` from its classpath; `storefront` is a Next.js server of its
-# own; `app` is the Spring Boot API. `jk dev` here runs all three.
+# own; `app` is the Spring Boot API. `jk dev -m app` runs it with admin's bundle, and `jk run` in
+# `storefront` that server.
 [workspace]
 members = ["admin", "storefront", "app"]
 
