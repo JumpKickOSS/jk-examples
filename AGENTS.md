@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN:jumpkick form=1 files=.claude/settings.json,.mcp.json,CLAUDE.md -->
+<!-- BEGIN:jumpkick form=2 files=.claude/settings.json,.mcp.json,CLAUDE.md -->
 ## JumpKick
 
 This repository groups self-contained `jk` workspaces, the `[workspaces] members` of `jk.toml`: work inside one (`cd <member>`; in a call to jk's MCP server, `dir` is its absolute path), where its own `jk.toml` and `AGENTS.md` apply.

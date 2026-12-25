@@ -1,126 +1,133 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
-java = "sha256:edcf82c71a3acb241e3a183ed204ee6a17ce4c7345d311a0bb8a2245f36223ef"
+java = "sha256:d22ceadeab92f9e3577bfe8f765ef6c77820cc49078002fdb13b3367f198d912"
 
 [pack.java]
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
+]
 
-[[pack.java.guards]]
-pack = "cc.jumpkick.guards:library"
-root = "."
-sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
-source = "pack:java"
-version = "0.74.0"
-
-[pack.java.members]
-"." = '''
-version = 1
-generated-by = "jk 0.70.0"
-resolution-algorithm = "pubgrub-v1"
-jk-min = "0.52.0"
-
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-annotations:jar:"
-version  = "2.18.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-annotations:jar:"
+version = "2.18.3"
 checksum = "sha256:8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-core:jar:"
-version  = "2.18.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-core:jar:"
+version = "2.18.3"
 checksum = "sha256:056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-databind:jar:"
-version  = "2.18.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-databind:jar:"
+version = "2.18.3"
 checksum = "sha256:510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.18.3",
   "com.fasterxml.jackson.core:jackson-core:jar:@2.18.3",
 ]
-
-[[artifact]]
-name     = "com.github.ben-manes.caffeine:caffeine:jar:"
-version  = "3.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:5d015adc655191c8f9a152c4cc871170a04d28040ed281d0e74ade87d6ae8aff"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.github.ben-manes.caffeine:caffeine:jar:"
+version = "3.3.0"
+checksum = "sha256:5d015adc655191c8f9a152c4cc871170a04d28040ed281d0e74ade87d6ae8aff"
 deps = [
   "com.google.errorprone:error_prone_annotations:jar:@2.51.0",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.github.kevinstern:software-and-algorithms:jar:"
-version  = "1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.github.kevinstern:software-and-algorithms:jar:"
+version = "1.0"
 checksum = "sha256:61ab82439cef37343b14f53154c461619375373a56b9338e895709fb54e0864c"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto.service:auto-service-annotations:jar:"
-version  = "1.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto.service:auto-service-annotations:jar:"
+version = "1.1.1"
 checksum = "sha256:16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto.value:auto-value-annotations:jar:"
-version  = "1.11.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto.value:auto-value-annotations:jar:"
+version = "1.11.1"
 checksum = "sha256:6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto:auto-common:jar:"
-version  = "1.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto:auto-common:jar:"
+version = "1.2.2"
 checksum = "sha256:f50b1ce8a41fad31a8a819c052f8ffa362ea0a3dbe9ef8f7c7dc9a36d4738a59"
-scopes   = ["processor"]
+deps = ["com.google.guava:guava:jar:@33.7.2-jre"]
 licenses = ["Apache-2.0"]
-deps = [
-  "com.google.guava:guava:jar:@33.7.2-jre",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_annotation:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_annotation:jar:"
+version = "2.51.0"
 checksum = "sha256:e9a7e46490fa272381a427e91dd266189c6b6b622985821a092d24acad3aa7c9"
-scopes   = ["processor"]
+deps = ["com.google.guava:guava:jar:@33.7.2-jre"]
 licenses = ["Apache-2.0"]
-deps = [
-  "com.google.guava:guava:jar:@33.7.2-jre",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_annotations:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_annotations:jar:"
+version = "2.51.0"
 checksum = "sha256:51a6d8348c7e307e47183859c07597dc8a2899c5d1b6f18a471bccaa3203d5cf"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_check_api:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_check_api:jar:"
+version = "2.51.0"
 checksum = "sha256:208d9ae3f9de9b9f2e6e773b27a5c4c363cc62f27d4699bd6fde57be373e0174"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.github.ben-manes.caffeine:caffeine:jar:@3.3.0",
   "com.github.kevinstern:software-and-algorithms:jar:@1.0",
@@ -133,14 +140,16 @@ deps = [
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.safere:safere:jar:@1.0.0",
 ]
-
-[[artifact]]
-name     = "com.google.errorprone:error_prone_core:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9a2e2d326fc686c7a0497ab508fde32c298f59cbb78b88e3f26a24fa8e30c31d"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_core:jar:"
+version = "2.51.0"
+checksum = "sha256:9a2e2d326fc686c7a0497ab508fde32c298f59cbb78b88e3f26a24fa8e30c31d"
 deps = [
   "com.google.auto.service:auto-service-annotations:jar:@1.1.1",
   "com.google.auto.value:auto-value-annotations:jar:@1.11.1",
@@ -156,35 +165,41 @@ deps = [
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.pcollections:pcollections:jar:@5.0.0",
 ]
-
-[[artifact]]
-name     = "com.google.googlejavaformat:google-java-format:jar:"
-version  = "1.37.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:49874ad1d6b1006d2f8660482135609eb124888e0046c3dbfefc706a0387c700"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.googlejavaformat:google-java-format:jar:"
+version = "1.37.0"
+checksum = "sha256:49874ad1d6b1006d2f8660482135609eb124888e0046c3dbfefc706a0387c700"
 deps = [
   "com.google.guava:guava:jar:@33.7.2-jre",
   "org.commonmark:commonmark-ext-gfm-tables:jar:@0.29.0",
   "org.commonmark:commonmark:jar:@0.29.0",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:failureaccess:jar:"
-version  = "1.0.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:failureaccess:jar:"
+version = "1.0.3"
 checksum = "sha256:cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:guava:jar:"
-version  = "33.7.2-jre"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:guava:jar:"
+version = "33.7.2-jre"
 checksum = "sha256:b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.google.errorprone:error_prone_annotations:jar:@2.51.0",
   "com.google.guava:failureaccess:jar:@1.0.3",
@@ -192,61 +207,71 @@ deps = [
   "com.google.j2objc:j2objc-annotations:jar:@3.1",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:listenablefuture:jar:"
-version  = "9999.0-empty-to-avoid-conflict-with-guava"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:listenablefuture:jar:"
+version = "9999.0-empty-to-avoid-conflict-with-guava"
 checksum = "sha256:b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.j2objc:j2objc-annotations:jar:"
-version  = "3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.j2objc:j2objc-annotations:jar:"
+version = "3.1"
 checksum = "sha256:84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.protobuf:protobuf-java:jar:"
-version  = "4.36.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.protobuf:protobuf-java:jar:"
+version = "4.36.2"
 checksum = "sha256:0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.graphql-java:graphql-java:jar:"
-version  = "22.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.graphql-java:graphql-java:jar:"
+version = "22.3"
 checksum = "sha256:8828fef5d8133d3d5ad23cee262a9b3ab4ce95aedf5e3332bb577a9aa7c627e0"
-scopes   = ["main"]
-licenses = ["MIT"]
 deps = [
   "com.graphql-java:java-dataloader:jar:@3.3.0",
   "org.reactivestreams:reactive-streams:jar:@1.0.3",
 ]
+licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.graphql-java:java-dataloader:jar:"
-version  = "3.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.graphql-java:java-dataloader:jar:"
+version = "3.3.0"
 checksum = "sha256:08cec84ac76e32b53ea666260f288f10b3731c21c89f9199b109ced2361f78b8"
-scopes   = ["main"]
+deps = ["org.slf4j:slf4j-api:jar:@1.7.30"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.slf4j:slf4j-api:jar:@1.7.30",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-shared-core:jar:"
-version  = "8.7.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-shared-core:jar:"
+version = "8.7.0"
 checksum = "sha256:234a5b67ba875661708d0fb0490d0e4ddd15456d254ec070c08731ef661139ee"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.18.3",
   "com.fasterxml.jackson.core:jackson-databind:jar:@2.18.3",
@@ -254,309 +279,374 @@ deps = [
   "org.jetbrains.kotlin:kotlin-reflect:jar:@2.0.21",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.0.21",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.uber.nullaway:nullaway:jar:"
-version  = "0.14.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.uber.nullaway:nullaway:jar:"
+version = "0.14.3"
 checksum = "sha256:440d3217f6a74d3b8dab766b0c63dbfbb87bea36d798879865218249dc3f1604"
-scopes   = ["processor"]
-licenses = ["MIT"]
 deps = [
   "com.google.guava:guava:jar:@33.7.2-jre",
   "org.checkerframework:dataflow-nullaway:jar:@4.3.1",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
-
-[[artifact]]
-name     = "io.github.eisop:dataflow-errorprone:jar:"
-version  = "3.41.0-eisop1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:10434fba4e53f55fa9c76904cde414b918932548c9dfc4e2d634ac05ff7a7d10"
-scopes   = ["processor"]
-licenses = ["GPL-2.0-with-classpath-exception"]
-
-[[artifact]]
-name     = "io.github.java-diff-utils:java-diff-utils:jar:"
-version  = "4.17"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:3e3b6e149bf5d091422689ad6fcc22baad503a52b1139a9baf250fb6de633024"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "javax.inject:javax.inject:jar:"
-version  = "1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "org.checkerframework:checker-qual:jar:"
-version  = "4.3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:66c061a19e20fb005c173169534aba7bf78e904a8a6da6fe8c6e97d277f6d347"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.checkerframework:dataflow-nullaway:jar:"
-version  = "4.3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:dc7b9ceddc9a68a1ffa9d66b5d62967ca3843712a671127c5a6c184f23a4f940"
-scopes   = ["processor"]
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.github.eisop:dataflow-errorprone:jar:"
+version = "3.41.0-eisop1"
+checksum = "sha256:10434fba4e53f55fa9c76904cde414b918932548c9dfc4e2d634ac05ff7a7d10"
 licenses = ["GPL-2.0-with-classpath-exception"]
-deps = [
-  "org.checkerframework:checker-qual:jar:@4.3.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.commonmark:commonmark-ext-gfm-tables:jar:"
-version  = "0.29.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.github.java-diff-utils:java-diff-utils:jar:"
+version = "4.17"
+checksum = "sha256:3e3b6e149bf5d091422689ad6fcc22baad503a52b1139a9baf250fb6de633024"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "javax.inject:javax.inject:jar:"
+version = "1"
+checksum = "sha256:91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
+checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:checker-qual:jar:"
+version = "4.3.1"
+checksum = "sha256:66c061a19e20fb005c173169534aba7bf78e904a8a6da6fe8c6e97d277f6d347"
+licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:dataflow-nullaway:jar:"
+version = "4.3.1"
+checksum = "sha256:dc7b9ceddc9a68a1ffa9d66b5d62967ca3843712a671127c5a6c184f23a4f940"
+deps = ["org.checkerframework:checker-qual:jar:@4.3.1"]
+licenses = ["GPL-2.0-with-classpath-exception"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.commonmark:commonmark-ext-gfm-tables:jar:"
+version = "0.29.0"
 checksum = "sha256:f263d284c0795b0ddd6071d4fa969f67d460644c20828e51957ad5aec0d75612"
-scopes   = ["processor"]
+deps = ["org.commonmark:commonmark:jar:@0.29.0"]
 licenses = ["BSD-2-Clause"]
-deps = [
-  "org.commonmark:commonmark:jar:@0.29.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.commonmark:commonmark:jar:"
-version  = "0.29.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.commonmark:commonmark:jar:"
+version = "0.29.0"
 checksum = "sha256:4c9b0fa481e36d7176f38e572c134656424cf9601bc190855d0f89478df901c6"
-scopes   = ["processor"]
 licenses = ["BSD-2-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-reflect:jar:"
-version  = "2.0.21"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-reflect:jar:"
+version = "2.0.21"
 checksum = "sha256:3ad2fcad0c09ddc0922debab4444d612144b7b465b75a8bb7587e20ddfafd799"
-scopes   = ["main"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.0.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.0.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
-version  = "2.0.21"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
+version = "2.0.21"
 checksum = "sha256:f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09"
-scopes   = ["main"]
+deps = ["org.jetbrains:annotations:jar:@13.0"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains:annotations:jar:@13.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains:annotations:jar:"
-version  = "13.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains:annotations:jar:"
+version = "13.0"
 checksum = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.1"
 checksum = "sha256:070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
-scopes   = ["main", "test", "processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
 checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.1"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.pcollections:pcollections:jar:"
-version  = "5.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.pcollections:pcollections:jar:"
+version = "5.0.0"
 checksum = "sha256:d42da212e052cbeedfea5eb20641b74ee574bc02302c584a16718db5376fa92c"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.reactivestreams:reactive-streams:jar:"
-version  = "1.0.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.reactivestreams:reactive-streams:jar:"
+version = "1.0.3"
 checksum = "sha256:1dee0481072d19c929b623e155e14d2f6085dc011529a0a0dbefc84cf571d865"
-scopes   = ["main"]
 licenses = ["CC0-1.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.safere:safere:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.safere:safere:jar:"
+version = "1.0.0"
 checksum = "sha256:388c5a91ad8648f96d55a6b0e7068d40b38c4fb9e19139026fc2c0168f54dd95"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.slf4j:slf4j-api:jar:"
-version  = "1.7.30"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.slf4j:slf4j-api:jar:"
+version = "1.7.30"
 checksum = "sha256:cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57"
-scopes   = ["main"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[tool]]
-coordinate = "com.fasterxml.jackson.core:jackson-annotations"
-version    = "2.18.3"
-checksum   = "sha256:8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931"
+[pack.java.artifact.members]
+"." = ["main"]
 
-[[tool]]
-coordinate = "com.fasterxml.jackson.core:jackson-core"
-version    = "2.18.3"
-checksum   = "sha256:056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9"
+[[pack.java.guards]]
+version = "0.74.1"
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
 
-[[tool]]
-coordinate = "com.fasterxml.jackson.core:jackson-databind"
-version    = "2.18.3"
-checksum   = "sha256:510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f"
+[pack.java.members]
 
-[[tool]]
-coordinate = "com.github.ajalt.clikt:clikt-jvm"
-version    = "4.4.0"
-checksum   = "sha256:dd424c7c4113c114efc103da3fab82ccbee7484970129c0764a4578b58677371"
+[pack.java.members."."]
+digest = "sha256:ffaf9f3c4619038a6f1e278e7c38f0188fd9343c0a2da4238b34408193de3f84"
 
-[[tool]]
-coordinate = "com.github.ajalt.colormath:colormath-jvm"
-version    = "3.5.0"
-checksum   = "sha256:43935db06558b4aac3dd900a775be3e89b54c9f488601457df27d2a1743167b0"
+[[pack.java.tool]]
+name = "com.fasterxml.jackson.core:jackson-annotations"
+version = "2.18.3"
+checksum = "sha256:8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931"
+members = ["."]
 
-[[tool]]
-coordinate = "com.github.ajalt.mordant:mordant-jvm"
-version    = "2.5.0"
-checksum   = "sha256:13dc1d15407490cfa3e9bc54010f031d6a5c52b735d3415cc7144f0b4680aad7"
+[[pack.java.tool]]
+name = "com.fasterxml.jackson.core:jackson-core"
+version = "2.18.3"
+checksum = "sha256:056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9"
+members = ["."]
 
-[[tool]]
-coordinate = "com.graphql-java:graphql-java"
-version    = "22.3"
-checksum   = "sha256:8828fef5d8133d3d5ad23cee262a9b3ab4ce95aedf5e3332bb577a9aa7c627e0"
+[[pack.java.tool]]
+name = "com.fasterxml.jackson.core:jackson-databind"
+version = "2.18.3"
+checksum = "sha256:510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f"
+members = ["."]
 
-[[tool]]
-coordinate = "com.graphql-java:java-dataloader"
-version    = "3.3.0"
-checksum   = "sha256:08cec84ac76e32b53ea666260f288f10b3731c21c89f9199b109ced2361f78b8"
+[[pack.java.tool]]
+name = "com.github.ajalt.clikt:clikt-jvm"
+version = "4.4.0"
+checksum = "sha256:dd424c7c4113c114efc103da3fab82ccbee7484970129c0764a4578b58677371"
+members = ["."]
 
-[[tool]]
-coordinate = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core"
-version    = "8.7.0"
-checksum   = "sha256:140cff74666486d9a322de72ea6ff20236e7b883836b371adcc90130f02eded8"
+[[pack.java.tool]]
+name = "com.github.ajalt.colormath:colormath-jvm"
+version = "3.5.0"
+checksum = "sha256:43935db06558b4aac3dd900a775be3e89b54c9f488601457df27d2a1743167b0"
+members = ["."]
 
-[[tool]]
-coordinate = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core"
-version    = "8.7.0"
+[[pack.java.tool]]
+name = "com.github.ajalt.mordant:mordant-jvm"
+version = "2.5.0"
+checksum = "sha256:13dc1d15407490cfa3e9bc54010f031d6a5c52b735d3415cc7144f0b4680aad7"
+members = ["."]
+
+[[pack.java.tool]]
+name = "com.graphql-java:graphql-java"
+version = "22.3"
+checksum = "sha256:8828fef5d8133d3d5ad23cee262a9b3ab4ce95aedf5e3332bb577a9aa7c627e0"
+members = ["."]
+
+[[pack.java.tool]]
+name = "com.graphql-java:java-dataloader"
+version = "3.3.0"
+checksum = "sha256:08cec84ac76e32b53ea666260f288f10b3731c21c89f9199b109ced2361f78b8"
+members = ["."]
+
+[[pack.java.tool]]
+name = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core"
+version = "8.7.0"
+checksum = "sha256:140cff74666486d9a322de72ea6ff20236e7b883836b371adcc90130f02eded8"
+members = ["."]
+
+[[pack.java.tool]]
+name = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core"
+version = "8.7.0"
 closure = [
   "com.fasterxml.jackson.core:jackson-annotations:2.18.3",
   "com.fasterxml.jackson.core:jackson-core:2.18.3",
@@ -583,79 +673,94 @@ closure = [
   "org.reactivestreams:reactive-streams:1.0.3",
   "org.slf4j:slf4j-api:1.7.30",
 ]
+members = ["."]
 
-[[tool]]
-coordinate = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-shared-core"
-version    = "8.7.0"
-checksum   = "sha256:234a5b67ba875661708d0fb0490d0e4ddd15456d254ec070c08731ef661139ee"
+[[pack.java.tool]]
+name = "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-shared-core"
+version = "8.7.0"
+checksum = "sha256:234a5b67ba875661708d0fb0490d0e4ddd15456d254ec070c08731ef661139ee"
+members = ["."]
 
-[[tool]]
-coordinate = "com.netflix.graphql.dgs:graphql-dgs"
-version    = "10.0.4"
-checksum   = "sha256:96804aa9ad96fcd4c87c47acdb8900f2f10a75e3ae0c63b0f081756fa7b28c9f"
+[[pack.java.tool]]
+name = "com.netflix.graphql.dgs:graphql-dgs"
+version = "10.0.4"
+checksum = "sha256:96804aa9ad96fcd4c87c47acdb8900f2f10a75e3ae0c63b0f081756fa7b28c9f"
+members = ["."]
 
-[[tool]]
-coordinate = "com.palantir.javapoet:javapoet"
-version    = "0.9.0"
-checksum   = "sha256:1fd424dc74c68db898a9ad016f3badadb9d6cb7990d3f04adcb850149328c2fd"
+[[pack.java.tool]]
+name = "com.palantir.javapoet:javapoet"
+version = "0.9.0"
+checksum = "sha256:1fd424dc74c68db898a9ad016f3badadb9d6cb7990d3f04adcb850149328c2fd"
+members = ["."]
 
-[[tool]]
-coordinate = "com.squareup:kotlinpoet-jvm"
-version    = "1.17.0"
-checksum   = "sha256:3133d4f48ce77766a6a8cc2e555d89164dfcefbd372f4ff43f89a7fed3586910"
+[[pack.java.tool]]
+name = "com.squareup:kotlinpoet-jvm"
+version = "1.17.0"
+checksum = "sha256:3133d4f48ce77766a6a8cc2e555d89164dfcefbd372f4ff43f89a7fed3586910"
+members = ["."]
 
-[[tool]]
-coordinate = "it.unimi.dsi:fastutil-core"
-version    = "8.5.12"
-checksum   = "sha256:f31c20f5b06312f3d5e06e6160a32e274d819aa6cebf27528b26b6b5c0c1df19"
+[[pack.java.tool]]
+name = "it.unimi.dsi:fastutil-core"
+version = "8.5.12"
+checksum = "sha256:f31c20f5b06312f3d5e06e6160a32e274d819aa6cebf27528b26b6b5c0c1df19"
+members = ["."]
 
-[[tool]]
-coordinate = "jakarta.annotation:jakarta.annotation-api"
-version    = "3.0.0"
-checksum   = "sha256:b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2"
+[[pack.java.tool]]
+name = "jakarta.annotation:jakarta.annotation-api"
+version = "3.0.0"
+checksum = "sha256:b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2"
+members = ["."]
 
-[[tool]]
-coordinate = "net.java.dev.jna:jna"
-version    = "5.14.0"
-checksum   = "sha256:34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6"
+[[pack.java.tool]]
+name = "net.java.dev.jna:jna"
+version = "5.14.0"
+checksum = "sha256:34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-reflect"
-version    = "2.0.21"
-checksum   = "sha256:3ad2fcad0c09ddc0922debab4444d612144b7b465b75a8bb7587e20ddfafd799"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-reflect"
+version = "2.0.21"
+checksum = "sha256:3ad2fcad0c09ddc0922debab4444d612144b7b465b75a8bb7587e20ddfafd799"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-stdlib"
-version    = "2.1.20"
-checksum   = "sha256:1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-stdlib"
+version = "2.1.20"
+checksum = "sha256:1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm"
-version    = "1.8.1"
-checksum   = "sha256:3565b6d4d789bf70683c45566944287fc1d8dc75c23d98bd87d01059cc76f2b3"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm"
+version = "1.8.1"
+checksum = "sha256:3565b6d4d789bf70683c45566944287fc1d8dc75c23d98bd87d01059cc76f2b3"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm"
-version    = "1.8.1"
-checksum   = "sha256:8769e5647557e3700919c32d508f5c5dad53c5d8234cd10846354fbcff14aa24"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm"
+version = "1.8.1"
+checksum = "sha256:8769e5647557e3700919c32d508f5c5dad53c5d8234cd10846354fbcff14aa24"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains:annotations"
-version    = "13.0"
-checksum   = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+[[pack.java.tool]]
+name = "org.jetbrains:annotations"
+version = "13.0"
+checksum = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains:markdown-jvm"
-version    = "0.7.0"
-checksum   = "sha256:c8b44be338598912e8bb8a4998b017df7dd198152cceffef01cf128a9900139e"
+[[pack.java.tool]]
+name = "org.jetbrains:markdown-jvm"
+version = "0.7.0"
+checksum = "sha256:c8b44be338598912e8bb8a4998b017df7dd198152cceffef01cf128a9900139e"
+members = ["."]
 
-[[tool]]
-coordinate = "org.reactivestreams:reactive-streams"
-version    = "1.0.3"
-checksum   = "sha256:1dee0481072d19c929b623e155e14d2f6085dc011529a0a0dbefc84cf571d865"
+[[pack.java.tool]]
+name = "org.reactivestreams:reactive-streams"
+version = "1.0.3"
+checksum = "sha256:1dee0481072d19c929b623e155e14d2f6085dc011529a0a0dbefc84cf571d865"
+members = ["."]
 
-[[tool]]
-coordinate = "org.slf4j:slf4j-api"
-version    = "1.7.30"
-checksum   = "sha256:cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57"
-'''
+[[pack.java.tool]]
+name = "org.slf4j:slf4j-api"
+version = "1.7.30"
+checksum = "sha256:cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57"
+members = ["."]

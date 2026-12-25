@@ -1,69 +1,67 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
 java = "sha256:14b7fc7d865203b592efd1a36d932208b69b661c91b208c34dbfbf8daa13df4a"
 
 [pack.java]
-
-[pack.java.members]
-"." = '''
-version = 1
-generated-by = "jk 0.70.0"
-resolution-algorithm = "pubgrub-v1"
-jk-min = "0.52.0"
-
-[native]
-metadata-repository = "1.1.18"
-checksum = "sha256:3f7ef39b26ccce3996ba2858d2d799113990309345980d6ff37ec6199cfc4c6a"
-
-[[artifact]]
-name     = "ch.qos.logback:logback-classic:jar:"
-version  = "1.5.37"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:fd68ff5aa2760857ac5b7ad301e98bc6c18a74d60d7e016da1a608307c9eead7"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
-licenses = ["EPL-2.0", "LGPL-2.1-only"]
-deps = [
-  "ch.qos.logback:logback-core:jar:@1.5.37",
-  "org.slf4j:slf4j-api:jar:@2.0.18",
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
 ]
 
-[[artifact]]
-name     = "ch.qos.logback:logback-core:jar:"
-version  = "1.5.37"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:c142955d757d923c6c626296bd97be2e0db1cfd33adeadbf2e2927403391e0a1"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
+[[pack.java.artifact]]
+name = "ch.qos.logback:logback-classic:jar:"
+version = "1.5.37"
+checksum = "sha256:fd68ff5aa2760857ac5b7ad301e98bc6c18a74d60d7e016da1a608307c9eead7"
+deps = ["ch.qos.logback:logback-core:jar:@1.5.37", "org.slf4j:slf4j-api:jar:@2.0.18"]
 licenses = ["EPL-2.0", "LGPL-2.1-only"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-annotations:jar:"
-version  = "2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "ch.qos.logback:logback-core:jar:"
+version = "1.5.37"
+checksum = "sha256:c142955d757d923c6c626296bd97be2e0db1cfd33adeadbf2e2927403391e0a1"
+licenses = ["EPL-2.0", "LGPL-2.1-only"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-annotations:jar:"
+version = "2.22"
 checksum = "sha256:21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "com.github.javaparser:javaparser-core:jar:"
-version  = "3.28.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b5499a3b1c40b16c0671fabe478c9aafeab38160c6fde74a6c13f42d86716ecd"
-scopes   = ["processor"]
-licenses = ["LGPL-3.0-only", "Apache-2.0"]
-
-[[artifact]]
-name     = "com.github.javaparser:javaparser-symbol-solver-core:jar:"
-version  = "3.28.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:4cb097c0834427939c01f4169dd0bab20068673913341c5b6db27be1a7445098"
 pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "com.github.javaparser:javaparser-core:jar:"
+version = "3.28.2"
+checksum = "sha256:b5499a3b1c40b16c0671fabe478c9aafeab38160c6fde74a6c13f42d86716ecd"
 licenses = ["LGPL-3.0-only", "Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.github.javaparser:javaparser-symbol-solver-core:jar:"
+version = "3.28.2"
+checksum = "sha256:4cb097c0834427939c01f4169dd0bab20068673913341c5b6db27be1a7445098"
 deps = [
   "com.github.javaparser:javaparser-core:jar:@3.28.2",
   "org.checkerframework:checker-qual:jar:@4.2.3",
@@ -72,40 +70,44 @@ excluded-by = [
   "com.google.guava:guava <- io.micronaut:micronaut-core-processor@5.2.22",
   "org.javassist:javassist <- io.micronaut:micronaut-core-processor@5.2.22",
 ]
+licenses = ["LGPL-3.0-only", "Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut.sourcegen:micronaut-sourcegen-annotations:jar:"
-version  = "2.2.4"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut.sourcegen:micronaut-sourcegen-annotations:jar:"
+version = "2.2.4"
 checksum = "sha256:f683cb075e1f4f0cbd37b71aa61d37d0d53f574bfb60c3677997ccfc02e8ba50"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
+deps = ["io.micronaut:micronaut-inject:jar:@5.2.22"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.micronaut:micronaut-inject:jar:@5.2.22",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut.sourcegen:micronaut-sourcegen-bytecode-writer-core:jar:"
-version  = "2.2.4"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut.sourcegen:micronaut-sourcegen-bytecode-writer-core:jar:"
+version = "2.2.4"
 checksum = "sha256:80304c5ac584c36bfd4cfe55c036e2ced1017b8610d803579b0438b90d537ace"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.micronaut.sourcegen:micronaut-sourcegen-model:jar:@2.2.4",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
 ]
-
-[[artifact]]
-name     = "io.micronaut.sourcegen:micronaut-sourcegen-bytecode-writer:jar:"
-version  = "2.2.4"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:2a8fba5e819a97e24d83c7cf3309bd3ab290bca51d1ff6bbe2a756d12957eb04"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut.sourcegen:micronaut-sourcegen-bytecode-writer:jar:"
+version = "2.2.4"
+checksum = "sha256:2a8fba5e819a97e24d83c7cf3309bd3ab290bca51d1ff6bbe2a756d12957eb04"
 deps = [
   "io.micronaut.sourcegen:micronaut-sourcegen-bytecode-writer-core:jar:@2.2.4",
   "io.micronaut.sourcegen:micronaut-sourcegen-model:jar:@2.2.4",
@@ -115,114 +117,127 @@ deps = [
   "org.ow2.asm:asm-util:jar:@9.10.1",
   "org.ow2.asm:asm:jar:@9.10.1",
 ]
-
-[[artifact]]
-name     = "io.micronaut.sourcegen:micronaut-sourcegen-model:jar:"
-version  = "2.2.4"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6ebc008752f685e42e416059f0ea0fd991b9716fff61cae91c43554bceec45df"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut.sourcegen:micronaut-sourcegen-model:jar:"
+version = "2.2.4"
+checksum = "sha256:6ebc008752f685e42e416059f0ea0fd991b9716fff61cae91c43554bceec45df"
 deps = [
   "io.micronaut.sourcegen:micronaut-sourcegen-annotations:jar:@2.2.4",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut.test:micronaut-test-core:jar:"
-version  = "5.2.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut.test:micronaut-test-core:jar:"
+version = "5.2.0"
 checksum = "sha256:25c5cdba8245bca5345e9c9ce988f754faf3fb812722f4f1e2ab901efc44e4fd"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
+deps = ["io.micronaut:micronaut-context:jar:@5.2.22", "io.micronaut:micronaut-inject:jar:@5.2.22"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.micronaut:micronaut-context:jar:@5.2.22",
-  "io.micronaut:micronaut-inject:jar:@5.2.22",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut.test:micronaut-test-junit5:jar:"
-version  = "5.2.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut.test:micronaut-test-junit5:jar:"
+version = "5.2.0"
 checksum = "sha256:2203d9c7fc193e88ed3b8ceeda5199b614790ead2524dd2901bf0a7c1da47468"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.micronaut.test:micronaut-test-core:jar:@5.2.0",
   "io.micronaut:micronaut-context:jar:@5.2.22",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-aop:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:cdf4e85aa9d5d5e3d6bdf046eeb5aae49c586855d941745d2290f341a21b753a"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-aop:jar:"
+version = "5.2.22"
+checksum = "sha256:cdf4e85aa9d5d5e3d6bdf046eeb5aae49c586855d941745d2290f341a21b753a"
 deps = [
   "io.micronaut:micronaut-core:jar:@5.2.22",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-buffer-netty:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:15ad2a71d26326dd20a6f838eda1329f4b0b86ddf6a3427017c035cc1bbeece0"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-buffer-netty:jar:"
+version = "5.2.22"
+checksum = "sha256:15ad2a71d26326dd20a6f838eda1329f4b0b86ddf6a3427017c035cc1bbeece0"
 deps = [
   "io.micronaut:micronaut-core:jar:@5.2.22",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-context-propagation:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:e776226728177aa9d1454a7cecc705d3f343bc9cfc75144502585e89f55a01b3"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-context-propagation:jar:"
+version = "5.2.22"
+checksum = "sha256:e776226728177aa9d1454a7cecc705d3f343bc9cfc75144502585e89f55a01b3"
 deps = [
   "io.micronaut:micronaut-aop:jar:@5.2.22",
   "io.micronaut:micronaut-context:jar:@5.2.22",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-context:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:866c326ce45052f0ddb2384a05525b2cbf23d3cc24e51c7db7ab4f7fb5e2ad50"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-context:jar:"
+version = "5.2.22"
+checksum = "sha256:866c326ce45052f0ddb2384a05525b2cbf23d3cc24e51c7db7ab4f7fb5e2ad50"
 deps = [
   "io.micronaut:micronaut-aop:jar:@5.2.22",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-core-processor:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:382b2ceb59b28056978f8d0a2618afd740313d9a56694010df6c9442ba494bdb"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-core-processor:jar:"
+version = "5.2.22"
+checksum = "sha256:382b2ceb59b28056978f8d0a2618afd740313d9a56694010df6c9442ba494bdb"
 deps = [
   "com.github.javaparser:javaparser-symbol-solver-core:jar:@3.28.2",
   "io.micronaut.sourcegen:micronaut-sourcegen-bytecode-writer:jar:@2.2.4",
@@ -232,57 +247,62 @@ deps = [
   "org.ow2.asm:asm:jar:@9.10.1",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-core-reactive:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:d569faaded42a33cab3355e9b0bd3e139274a476e6c54c06f38d914ac2f173c1"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-core-reactive:jar:"
+version = "5.2.22"
+checksum = "sha256:d569faaded42a33cab3355e9b0bd3e139274a476e6c54c06f38d914ac2f173c1"
 deps = [
   "io.micronaut:micronaut-core:jar:@5.2.22",
   "org.reactivestreams:reactive-streams:jar:@1.0.4",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut:micronaut-core:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-core:jar:"
+version = "5.2.22"
 checksum = "sha256:33bd83ebb7f73f494fedc09121aef58275cde0673f8f565d2b2dd13f3b3a90cf"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
+deps = ["org.jspecify:jspecify:jar:@1.0.0", "org.slf4j:slf4j-api:jar:@2.0.18"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.slf4j:slf4j-api:jar:@2.0.18",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut:micronaut-discovery-core:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-discovery-core:jar:"
+version = "5.2.22"
 checksum = "sha256:5978026ece754f4833fe162eba65b9949a4812b3f6903384d782f088649ec49c"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.micronaut:micronaut-context:jar:@5.2.22",
   "io.micronaut:micronaut-retry:jar:@5.2.22",
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-http-client-core:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:20caf3df39dcc01ea6da30700a967c1d67fef19fba0b786ec56b929df4df0e51"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-http-client-core:jar:"
+version = "5.2.22"
+checksum = "sha256:20caf3df39dcc01ea6da30700a967c1d67fef19fba0b786ec56b929df4df0e51"
 deps = [
   "io.micronaut:micronaut-discovery-core:jar:@5.2.22",
   "io.micronaut:micronaut-http:jar:@5.2.22",
@@ -290,15 +310,17 @@ deps = [
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-http-client:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6f75ab43cc7b9996d7047b1939e5f276582991ff5bbd0ff2dcbf1b29dc5c0393"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-http-client:jar:"
+version = "5.2.22"
+checksum = "sha256:6f75ab43cc7b9996d7047b1939e5f276582991ff5bbd0ff2dcbf1b29dc5c0393"
 deps = [
   "io.micronaut:micronaut-context:jar:@5.2.22",
   "io.micronaut:micronaut-http-client-core:jar:@5.2.22",
@@ -308,15 +330,17 @@ deps = [
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-http-netty:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dd2c285fc3e5c06be321a47b3882d9cd13ec823b0ab0b3dc23496a9ffd1c327"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-http-netty:jar:"
+version = "5.2.22"
+checksum = "sha256:1dd2c285fc3e5c06be321a47b3882d9cd13ec823b0ab0b3dc23496a9ffd1c327"
 deps = [
   "io.micronaut:micronaut-buffer-netty:jar:@5.2.22",
   "io.micronaut:micronaut-http:jar:@5.2.22",
@@ -326,15 +350,17 @@ deps = [
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-http-server-netty:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6f9a880968e4808496efbb5c8a606e1587685a19da34c2d4b0a1b1673d860a90"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-http-server-netty:jar:"
+version = "5.2.22"
+checksum = "sha256:6f9a880968e4808496efbb5c8a606e1587685a19da34c2d4b0a1b1673d860a90"
 deps = [
   "io.micronaut:micronaut-core:jar:@5.2.22",
   "io.micronaut:micronaut-http-netty:jar:@5.2.22",
@@ -344,30 +370,34 @@ deps = [
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-http-server:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:23c0d73e87bf2f0cd9e560deb4c9a4f37babacb5692e501531419d48bdb38afe"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-http-server:jar:"
+version = "5.2.22"
+checksum = "sha256:23c0d73e87bf2f0cd9e560deb4c9a4f37babacb5692e501531419d48bdb38afe"
 deps = [
   "io.micronaut:micronaut-http:jar:@5.2.22",
   "io.micronaut:micronaut-router:jar:@5.2.22",
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-http:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6a29fb102842eebed4fec7b8e279f2a960de1bc0c62879d106403c8d6659f1da"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-http:jar:"
+version = "5.2.22"
+checksum = "sha256:6a29fb102842eebed4fec7b8e279f2a960de1bc0c62879d106403c8d6659f1da"
 deps = [
   "io.micronaut:micronaut-context-propagation:jar:@5.2.22",
   "io.micronaut:micronaut-context:jar:@5.2.22",
@@ -375,115 +405,128 @@ deps = [
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut:micronaut-inject-java:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-inject-java:jar:"
+version = "5.2.22"
 checksum = "sha256:878312d7faf243ac173366b40db4093563b1e9a0e74a30373dce8bb2e3a0716d"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
+deps = ["io.micronaut:micronaut-core-processor:jar:@5.2.22", "org.slf4j:slf4j-api:jar:@2.0.18"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.micronaut:micronaut-core-processor:jar:@5.2.22",
-  "org.slf4j:slf4j-api:jar:@2.0.18",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.micronaut:micronaut-inject:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-inject:jar:"
+version = "5.2.22"
 checksum = "sha256:0141fa7a677be0063524da4b848e50a571be4dac04ef69757c91ecd5a1e4eeee"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.micronaut:micronaut-core:jar:@5.2.22",
   "jakarta.annotation:jakarta.annotation-api:jar:@2.1.1",
-  "jakarta.inject:jakarta.inject-api:jar:@2.0.1.MR",
+  "jakarta.inject:jakarta.inject-api:jar:@2.0.1",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-jackson-core:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:379a4d55d342db87dd7bfc6956856167ce695fb69d3f700df14b175761a47838"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-jackson-core:jar:"
+version = "5.2.22"
+checksum = "sha256:379a4d55d342db87dd7bfc6956856167ce695fb69d3f700df14b175761a47838"
 deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.22",
   "io.micronaut:micronaut-json-core:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
   "tools.jackson.core:jackson-core:jar:@3.2.3",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-jackson-databind:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05313347841e010f3e3981d68e889f21e5a3093b8d8c231f514e71293c9a8109"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-jackson-databind:jar:"
+version = "5.2.22"
+checksum = "sha256:05313347841e010f3e3981d68e889f21e5a3093b8d8c231f514e71293c9a8109"
 deps = [
   "io.micronaut:micronaut-jackson-core:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
   "tools.jackson.core:jackson-databind:jar:@3.2.3",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-json-core:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:5f293f8c671d2512fbe3175d35ce263cdc58089897ac85f0465798b6acac520b"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-json-core:jar:"
+version = "5.2.22"
+checksum = "sha256:5f293f8c671d2512fbe3175d35ce263cdc58089897ac85f0465798b6acac520b"
 deps = [
   "io.micronaut:micronaut-context:jar:@5.2.22",
   "io.micronaut:micronaut-http:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-retry:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:88ce91265bcfbcde2548db6dcbef2b87e56378f698aee02dcc50eae9ab2c0cf2"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-retry:jar:"
+version = "5.2.22"
+checksum = "sha256:88ce91265bcfbcde2548db6dcbef2b87e56378f698aee02dcc50eae9ab2c0cf2"
 deps = [
   "io.micronaut:micronaut-context:jar:@5.2.22",
   "io.micronaut:micronaut-core-reactive:jar:@5.2.22",
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-router:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:50529f8ad75cfc8843b1efed91f0173a12aa60e50421f1c09ff6efece2dab79a"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-router:jar:"
+version = "5.2.22"
+checksum = "sha256:50529f8ad75cfc8843b1efed91f0173a12aa60e50421f1c09ff6efece2dab79a"
 deps = [
   "io.micronaut:micronaut-http:jar:@5.2.22",
   "io.micronaut:micronaut-inject:jar:@5.2.22",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.micronaut:micronaut-websocket:jar:"
-version  = "5.2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:02419b7a0b082bd0bef1fb061c0b2365807b81ec10b93239f528e3f252b35c99"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.micronaut:micronaut-websocket:jar:"
+version = "5.2.22"
+checksum = "sha256:02419b7a0b082bd0bef1fb061c0b2365807b81ec10b93239f528e3f252b35c99"
 deps = [
   "io.micronaut:micronaut-aop:jar:@5.2.22",
   "io.micronaut:micronaut-http-client-core:jar:@5.2.22",
@@ -492,15 +535,17 @@ deps = [
   "io.projectreactor:reactor-core:jar:@3.8.7",
   "org.slf4j:slf4j-api:jar:@2.0.18",
 ]
-
-[[artifact]]
-name     = "io.netty.contrib:netty-codec-multipart-core:jar:"
-version  = "1.0.0.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:74b2428a2b510766a2cee9a0ef7e7a99cf4b619cc960e0815731772e7c41f330"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.netty.contrib:netty-codec-multipart-core:jar:"
+version = "1.0.0.Final"
+checksum = "sha256:74b2428a2b510766a2cee9a0ef7e7a99cf4b619cc960e0815731772e7c41f330"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-http:jar:@4.2.20.Final",
@@ -508,56 +553,62 @@ deps = [
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-buffer:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-buffer:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:794136fc6be78e44a286c2b1420a182e135c6d06eb8c397030c1551ee50acccd"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
+deps = ["io.netty:netty-common:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-common:jar:@4.2.20.Final",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-base:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-base:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:5a66da26b86d7eecedd9e0d8fe0e22ef1733bbf873e476cb9b860afbed22210c"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-compression:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:7ebae4ac80c01e2d279d0e50d377bcdaf0cf8f2f65797e0578afc810a66ab57d"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-compression:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:7ebae4ac80c01e2d279d0e50d377bcdaf0cf8f2f65797e0578afc810a66ab57d"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http2:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:168790c8d10d2e7cc53fa08906162e3d6c23b4528e7d062eea328d4a281484c6"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http2:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:168790c8d10d2e7cc53fa08906162e3d6c23b4528e7d062eea328d4a281484c6"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -566,15 +617,17 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:d08b0d473c48c61ebb2bc4d145111fa1777832aee4d2be1024891e904e36eaf5"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:d08b0d473c48c61ebb2bc4d145111fa1777832aee4d2be1024891e904e36eaf5"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -583,33 +636,35 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-marshalling:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:49ceb3f4f29f7f29a9acbb31b134b1c886d8fb843278d8dab530bf83cd6dfd0d"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-marshalling:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:49ceb3f4f29f7f29a9acbb31b134b1c886d8fb843278d8dab530bf83cd6dfd0d"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-excluded-by = [
-  "org.jboss.marshalling:jboss-marshalling <- io.netty:netty-codec@4.2.20.Final",
-]
-
-[[artifact]]
-name     = "io.netty:netty-codec-protobuf:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:dc995dcfc841c8593c482604d38aab0fa414e9a7c8ea49dc36ebf188064a6470"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
+excluded-by = ["org.jboss.marshalling:jboss-marshalling <- io.netty:netty-codec@4.2.20.Final"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-protobuf:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:dc995dcfc841c8593c482604d38aab0fa414e9a7c8ea49dc36ebf188064a6470"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -620,30 +675,34 @@ excluded-by = [
   "com.google.protobuf.nano:protobuf-javanano <- io.netty:netty-codec@4.2.20.Final",
   "com.google.protobuf:protobuf-java <- io.netty:netty-codec@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-socks:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:8510f0ceee40a4254760b2927431e2403a6588c4068022e2440356acfc5e24c1"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-socks:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:8510f0ceee40a4254760b2927431e2403a6588c4068022e2440356acfc5e24c1"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:f6616d7c26c6198c7fa3d94e20a1a0d17e8ef9fc2433de792f4009cf38b00c15"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:f6616d7c26c6198c7fa3d94e20a1a0d17e8ef9fc2433de792f4009cf38b00c15"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -653,24 +712,28 @@ deps = [
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-common:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-common:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:5807fef7eb619bc0a5d1c0e6c83199ea9bca8503203a3eb73cfdccec2d215743"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-handler-proxy:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-handler-proxy:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:9fd508051bb39829117e4dbfa2d0b485aafb88d2d627ae6ec1fed5a3faa3842a"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -680,15 +743,17 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-handler:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:211dbbba074298046b37f841ad9ca89ed91968f6b9e97400c99ab4e6177b1f96"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-handler:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:211dbbba074298046b37f841ad9ca89ed91968f6b9e97400c99ab4e6177b1f96"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -697,334 +762,389 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-resolver:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:cb7a6027e4f366fb28dcea7e1f7088ca16bd23c2cc38e8ddfdac77a77bd144dc"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
+deps = ["io.netty:netty-common:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-common:jar:@4.2.20.Final",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-unix-common:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-unix-common:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:6f600d5cbd3ce39e50680de66b00d7e6a9652dac7d08a5b022101d717cb7fb52"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ff4f1f8158c714c1b485ef10cf2456fbd3c1b2930256b70287aeb7dc3ad94783"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:ff4f1f8158c714c1b485ef10cf2456fbd3c1b2930256b70287aeb7dc3ad94783"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-resolver:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.projectreactor:reactor-core:jar:"
-version  = "3.8.7"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.projectreactor:reactor-core:jar:"
+version = "3.8.7"
 checksum = "sha256:9a5f1bfc5ad0416a410ff63beaa279cc30c2da3ae9b111a678c83c99298a1551"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test"]
+deps = ["org.jspecify:jspecify:jar:@1.0.0", "org.reactivestreams:reactive-streams:jar:@1.0.4"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.reactivestreams:reactive-streams:jar:@1.0.4",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "jakarta.annotation:jakarta.annotation-api:jar:"
-version  = "2.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "jakarta.annotation:jakarta.annotation-api:jar:"
+version = "2.1.1"
 checksum = "sha256:5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
 licenses = ["EPL-2.0", "GPL-2.0-with-classpath-exception"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "jakarta.inject:jakarta.inject-api:jar:"
-version  = "2.0.1.MR"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:c6020d26574f3c5eca0a4f28861408d947b663b977450987ec4e265dfaf168a2"
-scopes   = ["main", "test", "processor"]
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "jakarta.inject:jakarta.inject-api:jar:"
+version = "2.0.1"
+checksum = "sha256:f7dc98062fccf14126abb751b64fab12c312566e8cbdc8483598bffcea93af7c"
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
 checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.checkerframework:checker-qual:jar:"
-version  = "4.2.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:checker-qual:jar:"
+version = "4.2.3"
 checksum = "sha256:f868f731f6e37db3e1c2140d06016477989959a2d13fc5bed9c46760cffd5ba0"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
 licenses = ["MIT"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.0"
 checksum = "sha256:1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
 licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
 pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
+checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.0"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.ow2.asm:asm-analysis:jar:"
-version  = "9.10.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.ow2.asm:asm-analysis:jar:"
+version = "9.10.1"
 checksum = "sha256:dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc"
-scopes   = ["processor"]
+deps = ["org.ow2.asm:asm-tree:jar:@9.10.1"]
 licenses = ["BSD-3-Clause"]
-deps = [
-  "org.ow2.asm:asm-tree:jar:@9.10.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.ow2.asm:asm-commons:jar:"
-version  = "9.10.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.ow2.asm:asm-commons:jar:"
+version = "9.10.1"
 checksum = "sha256:6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
+deps = ["org.ow2.asm:asm-tree:jar:@9.10.1", "org.ow2.asm:asm:jar:@9.10.1"]
 licenses = ["BSD-3-Clause"]
-deps = [
-  "org.ow2.asm:asm-tree:jar:@9.10.1",
-  "org.ow2.asm:asm:jar:@9.10.1",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.ow2.asm:asm-tree:jar:"
-version  = "9.10.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.ow2.asm:asm-tree:jar:"
+version = "9.10.1"
 checksum = "sha256:3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
+deps = ["org.ow2.asm:asm:jar:@9.10.1"]
 licenses = ["BSD-3-Clause"]
-deps = [
-  "org.ow2.asm:asm:jar:@9.10.1",
-]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.ow2.asm:asm-util:jar:"
-version  = "9.10.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.ow2.asm:asm-util:jar:"
+version = "9.10.1"
 checksum = "sha256:1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
-licenses = ["BSD-3-Clause"]
 deps = [
   "org.ow2.asm:asm-analysis:jar:@9.10.1",
   "org.ow2.asm:asm-tree:jar:@9.10.1",
   "org.ow2.asm:asm:jar:@9.10.1",
 ]
-
-[[artifact]]
-name     = "org.ow2.asm:asm:jar:"
-version  = "9.10.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.reactivestreams:reactive-streams:jar:"
-version  = "1.0.4"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.ow2.asm:asm:jar:"
+version = "9.10.1"
+checksum = "sha256:ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+licenses = ["BSD-3-Clause"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.reactivestreams:reactive-streams:jar:"
+version = "1.0.4"
 checksum = "sha256:f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
 licenses = ["MIT-0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.slf4j:slf4j-api:jar:"
-version  = "2.0.18"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "org.slf4j:slf4j-api:jar:"
+version = "2.0.18"
 checksum = "sha256:44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main", "test", "processor"]
 licenses = ["MIT"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "tools.jackson.core:jackson-core:jar:"
-version  = "3.2.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "tools.jackson.core:jackson-core:jar:"
+version = "3.2.3"
 checksum = "sha256:a0c17e7e665a5e95c82f5fb45c0fec2ae3dc556c80f0016452c9c84cd23f3817"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "tools.jackson.core:jackson-databind:jar:"
-version  = "3.2.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "tools.jackson.core:jackson-databind:jar:"
+version = "3.2.3"
 checksum = "sha256:235b72436af983857e44efa42449f4f0a2c571e69d6c5d9dd1253ae7d192dcf2"
-pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.22",
   "tools.jackson.core:jackson-core:jar:@3.2.3",
 ]
+licenses = ["Apache-2.0"]
+pinned-by = "io.micronaut.platform:micronaut-platform:5.2.5"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[tool]]
-coordinate = "com.squareup:javapoet"
-version    = "1.13.0"
-checksum   = "sha256:4c7517e848a71b36d069d12bb3bf46a70fd4cda3105d822b0ed2e19c00b69291"
+[pack.java.artifact.members]
+"." = ["main"]
 
-[[tool]]
-coordinate = "info.picocli:picocli"
-version    = "4.7.7"
-checksum   = "sha256:f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8"
+[pack.java.members]
 
-[[tool]]
-coordinate = "io.micronaut.aot:micronaut-aot-api"
-version    = "3.1.0"
-checksum   = "sha256:560f75c3d547918a4fdc242618320eba579fa16a202fd9787fd51f5a4b7fc47e"
+[pack.java.members."."]
+digest = "sha256:c86970b50a92aa668234f045924803f1abae1efdfb3b09eeff8c602b0bd97705"
 
-[[tool]]
-coordinate = "io.micronaut.aot:micronaut-aot-cli"
-version    = "3.1.0"
-checksum   = "sha256:e9e29937968eb36d3c7bd7b255b7e57f79b5178bff3f9c7e5ac38a791b70f99c"
+[pack.java.members.".".native]
+checksum = "sha256:5e6e2c1334224ca1580d1d1f675e600a61dd3035d199c25f853594d6ec30fb0b"
+metadata-repository = "1.1.21"
 
-[[tool]]
-coordinate = "io.micronaut.aot:micronaut-aot-cli"
-version    = "3.1.0"
-with       = ["io.micronaut.aot:micronaut-aot-api:3.1.0", "io.micronaut.aot:micronaut-aot-std-optimizers:3.1.0"]
+[[pack.java.tool]]
+name = "com.squareup:javapoet"
+version = "1.13.0"
+checksum = "sha256:4c7517e848a71b36d069d12bb3bf46a70fd4cda3105d822b0ed2e19c00b69291"
+members = ["."]
+
+[[pack.java.tool]]
+name = "info.picocli:picocli"
+version = "4.7.7"
+checksum = "sha256:f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8"
+members = ["."]
+
+[[pack.java.tool]]
+name = "io.micronaut.aot:micronaut-aot-api"
+version = "3.1.0"
+checksum = "sha256:560f75c3d547918a4fdc242618320eba579fa16a202fd9787fd51f5a4b7fc47e"
+members = ["."]
+
+[[pack.java.tool]]
+name = "io.micronaut.aot:micronaut-aot-cli"
+version = "3.1.0"
+checksum = "sha256:e9e29937968eb36d3c7bd7b255b7e57f79b5178bff3f9c7e5ac38a791b70f99c"
+members = ["."]
+
+[[pack.java.tool]]
+name = "io.micronaut.aot:micronaut-aot-cli"
+version = "3.1.0"
 closure = [
   "com.squareup:javapoet:1.13.0",
   "info.picocli:picocli:4.7.7",
@@ -1033,14 +1153,20 @@ closure = [
   "io.micronaut.aot:micronaut-aot-core:3.1.0",
   "io.micronaut.aot:micronaut-aot-std-optimizers:3.1.0",
 ]
+members = ["."]
+with = [
+  "io.micronaut.aot:micronaut-aot-api:3.1.0",
+  "io.micronaut.aot:micronaut-aot-std-optimizers:3.1.0",
+]
 
-[[tool]]
-coordinate = "io.micronaut.aot:micronaut-aot-core"
-version    = "3.1.0"
-checksum   = "sha256:e000cdfda82659f6c1dbab447645757b8417434b7a2b24b97654ba35888961ec"
+[[pack.java.tool]]
+name = "io.micronaut.aot:micronaut-aot-core"
+version = "3.1.0"
+checksum = "sha256:e000cdfda82659f6c1dbab447645757b8417434b7a2b24b97654ba35888961ec"
+members = ["."]
 
-[[tool]]
-coordinate = "io.micronaut.aot:micronaut-aot-std-optimizers"
-version    = "3.1.0"
-checksum   = "sha256:f87dd07b327b95518b2a20c03ee28c52eab73adfaef72df1f6a2eeeb5464408f"
-'''
+[[pack.java.tool]]
+name = "io.micronaut.aot:micronaut-aot-std-optimizers"
+version = "3.1.0"
+checksum = "sha256:f87dd07b327b95518b2a20c03ee28c52eab73adfaef72df1f6a2eeeb5464408f"
+members = ["."]

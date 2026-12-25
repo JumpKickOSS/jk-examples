@@ -1,98 +1,99 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
-java = "sha256:7e50a1a1b5091722160efea4b6bb628051a75c69016dff13b4deab0c95d7500a"
+java = "sha256:c7a7dd7d93f1d4290e56f505885ffdb6ed6355d5cc0fb24c04bd253c40dbc165"
 
 [pack.java]
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
+]
 
-[[pack.java.guards]]
-pack = "cc.jumpkick.guards:library"
-root = "."
-sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
-source = "pack:java"
-version = "0.74.0"
-
-[pack.java.members]
-"." = '''
-version = 1
-generated-by = "jk 0.74.0"
-resolution-algorithm = "pubgrub-v1"
-jk-min = "0.52.0"
-
-[[artifact]]
-name     = "com.github.ben-manes.caffeine:caffeine:jar:"
-version  = "3.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[[pack.java.artifact]]
+name = "com.github.ben-manes.caffeine:caffeine:jar:"
+version = "3.3.0"
 checksum = "sha256:5d015adc655191c8f9a152c4cc871170a04d28040ed281d0e74ade87d6ae8aff"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.google.errorprone:error_prone_annotations:jar:@2.51.0",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.github.kevinstern:software-and-algorithms:jar:"
-version  = "1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.github.kevinstern:software-and-algorithms:jar:"
+version = "1.0"
 checksum = "sha256:61ab82439cef37343b14f53154c461619375373a56b9338e895709fb54e0864c"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto.service:auto-service-annotations:jar:"
-version  = "1.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto.service:auto-service-annotations:jar:"
+version = "1.1.1"
 checksum = "sha256:16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto.value:auto-value-annotations:jar:"
-version  = "1.11.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto.value:auto-value-annotations:jar:"
+version = "1.11.1"
 checksum = "sha256:6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto:auto-common:jar:"
-version  = "1.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto:auto-common:jar:"
+version = "1.2.2"
 checksum = "sha256:f50b1ce8a41fad31a8a819c052f8ffa362ea0a3dbe9ef8f7c7dc9a36d4738a59"
-scopes   = ["processor"]
+deps = ["com.google.guava:guava:jar:@33.7.2-jre"]
 licenses = ["Apache-2.0"]
-deps = [
-  "com.google.guava:guava:jar:@33.7.2-jre",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_annotation:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_annotation:jar:"
+version = "2.51.0"
 checksum = "sha256:e9a7e46490fa272381a427e91dd266189c6b6b622985821a092d24acad3aa7c9"
-scopes   = ["processor"]
+deps = ["com.google.guava:guava:jar:@33.7.2-jre"]
 licenses = ["Apache-2.0"]
-deps = [
-  "com.google.guava:guava:jar:@33.7.2-jre",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_annotations:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_annotations:jar:"
+version = "2.51.0"
 checksum = "sha256:51a6d8348c7e307e47183859c07597dc8a2899c5d1b6f18a471bccaa3203d5cf"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_check_api:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_check_api:jar:"
+version = "2.51.0"
 checksum = "sha256:208d9ae3f9de9b9f2e6e773b27a5c4c363cc62f27d4699bd6fde57be373e0174"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.github.ben-manes.caffeine:caffeine:jar:@3.3.0",
   "com.github.kevinstern:software-and-algorithms:jar:@1.0",
@@ -105,14 +106,16 @@ deps = [
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.safere:safere:jar:@1.0.0",
 ]
-
-[[artifact]]
-name     = "com.google.errorprone:error_prone_core:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9a2e2d326fc686c7a0497ab508fde32c298f59cbb78b88e3f26a24fa8e30c31d"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_core:jar:"
+version = "2.51.0"
+checksum = "sha256:9a2e2d326fc686c7a0497ab508fde32c298f59cbb78b88e3f26a24fa8e30c31d"
 deps = [
   "com.google.auto.service:auto-service-annotations:jar:@1.1.1",
   "com.google.auto.value:auto-value-annotations:jar:@1.11.1",
@@ -128,35 +131,41 @@ deps = [
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.pcollections:pcollections:jar:@5.0.0",
 ]
-
-[[artifact]]
-name     = "com.google.googlejavaformat:google-java-format:jar:"
-version  = "1.37.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:49874ad1d6b1006d2f8660482135609eb124888e0046c3dbfefc706a0387c700"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.googlejavaformat:google-java-format:jar:"
+version = "1.37.0"
+checksum = "sha256:49874ad1d6b1006d2f8660482135609eb124888e0046c3dbfefc706a0387c700"
 deps = [
   "com.google.guava:guava:jar:@33.7.2-jre",
   "org.commonmark:commonmark-ext-gfm-tables:jar:@0.29.0",
   "org.commonmark:commonmark:jar:@0.29.0",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:failureaccess:jar:"
-version  = "1.0.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:failureaccess:jar:"
+version = "1.0.3"
 checksum = "sha256:cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:guava:jar:"
-version  = "33.7.2-jre"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:guava:jar:"
+version = "33.7.2-jre"
 checksum = "sha256:b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.google.errorprone:error_prone_annotations:jar:@2.51.0",
   "com.google.guava:failureaccess:jar:@1.0.3",
@@ -164,222 +173,257 @@ deps = [
   "com.google.j2objc:j2objc-annotations:jar:@3.1",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:listenablefuture:jar:"
-version  = "9999.0-empty-to-avoid-conflict-with-guava"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:listenablefuture:jar:"
+version = "9999.0-empty-to-avoid-conflict-with-guava"
 checksum = "sha256:b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.j2objc:j2objc-annotations:jar:"
-version  = "3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.j2objc:j2objc-annotations:jar:"
+version = "3.1"
 checksum = "sha256:84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.protobuf:protobuf-java:jar:"
-version  = "4.36.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.protobuf:protobuf-java:jar:"
+version = "4.36.2"
 checksum = "sha256:0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.uber.nullaway:nullaway:jar:"
-version  = "0.14.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.uber.nullaway:nullaway:jar:"
+version = "0.14.3"
 checksum = "sha256:440d3217f6a74d3b8dab766b0c63dbfbb87bea36d798879865218249dc3f1604"
-scopes   = ["processor"]
-licenses = ["MIT"]
 deps = [
   "com.google.guava:guava:jar:@33.7.2-jre",
   "org.checkerframework:dataflow-nullaway:jar:@4.3.1",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
-
-[[artifact]]
-name     = "io.github.eisop:dataflow-errorprone:jar:"
-version  = "3.41.0-eisop1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:10434fba4e53f55fa9c76904cde414b918932548c9dfc4e2d634ac05ff7a7d10"
-scopes   = ["processor"]
-licenses = ["GPL-2.0-with-classpath-exception"]
-
-[[artifact]]
-name     = "io.github.java-diff-utils:java-diff-utils:jar:"
-version  = "4.17"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:3e3b6e149bf5d091422689ad6fcc22baad503a52b1139a9baf250fb6de633024"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "javax.inject:javax.inject:jar:"
-version  = "1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "org.checkerframework:checker-qual:jar:"
-version  = "4.3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:66c061a19e20fb005c173169534aba7bf78e904a8a6da6fe8c6e97d277f6d347"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.checkerframework:dataflow-nullaway:jar:"
-version  = "4.3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:dc7b9ceddc9a68a1ffa9d66b5d62967ca3843712a671127c5a6c184f23a4f940"
-scopes   = ["processor"]
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.github.eisop:dataflow-errorprone:jar:"
+version = "3.41.0-eisop1"
+checksum = "sha256:10434fba4e53f55fa9c76904cde414b918932548c9dfc4e2d634ac05ff7a7d10"
 licenses = ["GPL-2.0-with-classpath-exception"]
-deps = [
-  "org.checkerframework:checker-qual:jar:@4.3.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.commonmark:commonmark-ext-gfm-tables:jar:"
-version  = "0.29.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:f263d284c0795b0ddd6071d4fa969f67d460644c20828e51957ad5aec0d75612"
-scopes   = ["processor"]
-licenses = ["BSD-2-Clause"]
-deps = [
-  "org.commonmark:commonmark:jar:@0.29.0",
-]
+[pack.java.artifact.members]
+"." = ["processor"]
 
-[[artifact]]
-name     = "org.commonmark:commonmark:jar:"
-version  = "0.29.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:4c9b0fa481e36d7176f38e572c134656424cf9601bc190855d0f89478df901c6"
-scopes   = ["processor"]
-licenses = ["BSD-2-Clause"]
-
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
-scopes   = ["main", "test", "processor"]
+[[pack.java.artifact]]
+name = "io.github.java-diff-utils:java-diff-utils:jar:"
+version = "4.17"
+checksum = "sha256:3e3b6e149bf5d091422689ad6fcc22baad503a52b1139a9baf250fb6de633024"
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "javax.inject:javax.inject:jar:"
+version = "1"
+checksum = "sha256:91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
+checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:checker-qual:jar:"
+version = "4.3.1"
+checksum = "sha256:66c061a19e20fb005c173169534aba7bf78e904a8a6da6fe8c6e97d277f6d347"
+licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:dataflow-nullaway:jar:"
+version = "4.3.1"
+checksum = "sha256:dc7b9ceddc9a68a1ffa9d66b5d62967ca3843712a671127c5a6c184f23a4f940"
+deps = ["org.checkerframework:checker-qual:jar:@4.3.1"]
+licenses = ["GPL-2.0-with-classpath-exception"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.commonmark:commonmark-ext-gfm-tables:jar:"
+version = "0.29.0"
+checksum = "sha256:f263d284c0795b0ddd6071d4fa969f67d460644c20828e51957ad5aec0d75612"
+deps = ["org.commonmark:commonmark:jar:@0.29.0"]
+licenses = ["BSD-2-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.commonmark:commonmark:jar:"
+version = "0.29.0"
+checksum = "sha256:4c9b0fa481e36d7176f38e572c134656424cf9601bc190855d0f89478df901c6"
+licenses = ["BSD-2-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.1"
+checksum = "sha256:070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
 checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.1"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-base:jar:"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-base:jar:"
+version = "27.0.1.1"
 checksum = "sha256:96d6cf65983b431a39e7f6c4cd9aae245f9ec986e71537ef800353dc615d16b9"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
 deps = [
   "org.openjfx:javafx-base:jar:linux-aarch64@27.0.1.1",
   "org.openjfx:javafx-base:jar:linux@27.0.1.1",
@@ -387,74 +431,76 @@ deps = [
   "org.openjfx:javafx-base:jar:mac@27.0.1.1",
   "org.openjfx:javafx-base:jar:win@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-base:jar:linux"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-base:jar:linux"
+version = "27.0.1.1"
 checksum = "sha256:1d2329de2447fed91e6273347c3a12d22ec69c3eaecb10c3cfd7bf1d27cece73"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-base:jar:linux@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["linux-amd64"]
-deps = [
-  "org.openjfx:javafx-base:jar:linux@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-base:jar:linux-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-base:jar:linux-aarch64"
+version = "27.0.1.1"
 checksum = "sha256:eb7532f5fef2f60274d41b2ddf5a180a95f2e5a5276cf5c900a5281228097de2"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-base:jar:linux-aarch64@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["linux-arm64"]
-deps = [
-  "org.openjfx:javafx-base:jar:linux-aarch64@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-base:jar:mac"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-base:jar:mac"
+version = "27.0.1.1"
 checksum = "sha256:a239a308d71432f0a029cc9805547c5556e2e54a674a0809d780871afcc24575"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-base:jar:mac@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["darwin-amd64"]
-deps = [
-  "org.openjfx:javafx-base:jar:mac@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-base:jar:mac-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-base:jar:mac-aarch64"
+version = "27.0.1.1"
 checksum = "sha256:db1954b79b9152df4562864489f9a901b9bdd7abb4d647ae13f66a45a2789537"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-base:jar:mac-aarch64@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["darwin-arm64"]
-deps = [
-  "org.openjfx:javafx-base:jar:mac-aarch64@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-base:jar:win"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-base:jar:win"
+version = "27.0.1.1"
 checksum = "sha256:e9575a31db46bc5abe24e9bba59e5db952c4bde3fd178ef2c2886fb412d0ea42"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-base:jar:win@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["windows-amd64"]
-deps = [
-  "org.openjfx:javafx-base:jar:win@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-controls:jar:"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-controls:jar:"
+version = "27.0.1.1"
 checksum = "sha256:c784433ff123030dace20263dd9a1963337ad913ffb447353388ad76b66dac30"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
 deps = [
   "org.openjfx:javafx-controls:jar:linux-aarch64@27.0.1.1",
   "org.openjfx:javafx-controls:jar:linux@27.0.1.1",
@@ -463,79 +509,85 @@ deps = [
   "org.openjfx:javafx-controls:jar:win@27.0.1.1",
   "org.openjfx:javafx-graphics:jar:@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-controls:jar:linux"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-controls:jar:linux"
+version = "27.0.1.1"
 checksum = "sha256:5946570fce8d923d93ed8f59b973fc1107425f45e9757ea8f4d9417940d08706"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["linux-amd64"]
 deps = [
   "org.openjfx:javafx-controls:jar:linux@27.0.1.1",
   "org.openjfx:javafx-graphics:jar:@27.0.1.1",
 ]
-
-[[artifact]]
-name     = "org.openjfx:javafx-controls:jar:linux-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:51b02c10c7ebc76cd1eba27b299d6f43a5e133cdfe38b135739fdd7986a71ecf"
-scopes   = ["main"]
 licenses = ["GPLv2+CE"]
-platforms = ["linux-arm64"]
+platforms = ["linux-amd64"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-controls:jar:linux-aarch64"
+version = "27.0.1.1"
+checksum = "sha256:51b02c10c7ebc76cd1eba27b299d6f43a5e133cdfe38b135739fdd7986a71ecf"
 deps = [
   "org.openjfx:javafx-controls:jar:linux-aarch64@27.0.1.1",
   "org.openjfx:javafx-graphics:jar:@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+platforms = ["linux-arm64"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-controls:jar:mac"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-controls:jar:mac"
+version = "27.0.1.1"
 checksum = "sha256:79ab6e0abd369c760fd6c01fe87760e81cc8f90fa98c547ec23613fb786f61af"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-controls:jar:mac@27.0.1.1", "org.openjfx:javafx-graphics:jar:@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["darwin-amd64"]
-deps = [
-  "org.openjfx:javafx-controls:jar:mac@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-controls:jar:mac-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-controls:jar:mac-aarch64"
+version = "27.0.1.1"
 checksum = "sha256:b0ffde4e9ae3b0eccc128e7d293b7cebbdd4f7dd41cd6f72197ba2d5968eac5c"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["darwin-arm64"]
 deps = [
   "org.openjfx:javafx-controls:jar:mac-aarch64@27.0.1.1",
   "org.openjfx:javafx-graphics:jar:@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+platforms = ["darwin-arm64"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-controls:jar:win"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-controls:jar:win"
+version = "27.0.1.1"
 checksum = "sha256:1c22758486d660805f42f5e47e5fe85a7e70349a58c30163ad74cd59949f08bd"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-controls:jar:win@27.0.1.1", "org.openjfx:javafx-graphics:jar:@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["windows-amd64"]
-deps = [
-  "org.openjfx:javafx-controls:jar:win@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-fxml:jar:"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-fxml:jar:"
+version = "27.0.1.1"
 checksum = "sha256:1b366c9576ed6510cc83535dfa54837cbe8b192bb90014fc9503efb10a4b6f5c"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
 deps = [
   "org.openjfx:javafx-controls:jar:@27.0.1.1",
   "org.openjfx:javafx-fxml:jar:linux-aarch64@27.0.1.1",
@@ -544,174 +596,228 @@ deps = [
   "org.openjfx:javafx-fxml:jar:mac@27.0.1.1",
   "org.openjfx:javafx-fxml:jar:win@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-fxml:jar:linux"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-fxml:jar:linux"
+version = "27.0.1.1"
 checksum = "sha256:6d04589c7c6976bb151570300e94e96f3aa2de87494ff6a983f2e54d4da55b4b"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-controls:jar:@27.0.1.1", "org.openjfx:javafx-fxml:jar:linux@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["linux-amd64"]
-deps = [
-  "org.openjfx:javafx-controls:jar:@27.0.1.1",
-  "org.openjfx:javafx-fxml:jar:linux@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-fxml:jar:linux-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-fxml:jar:linux-aarch64"
+version = "27.0.1.1"
 checksum = "sha256:1fc73603bb1c9f205550053be6dfaff0fd06447625c0f0ad156017826f3dbbe1"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["linux-arm64"]
 deps = [
   "org.openjfx:javafx-controls:jar:@27.0.1.1",
   "org.openjfx:javafx-fxml:jar:linux-aarch64@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+platforms = ["linux-arm64"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-fxml:jar:mac"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-fxml:jar:mac"
+version = "27.0.1.1"
 checksum = "sha256:f6a618359f6317841854f24e3a2488c0ab8dd8b594c900241a63e216d6dc3b58"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-controls:jar:@27.0.1.1", "org.openjfx:javafx-fxml:jar:mac@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["darwin-amd64"]
-deps = [
-  "org.openjfx:javafx-controls:jar:@27.0.1.1",
-  "org.openjfx:javafx-fxml:jar:mac@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-fxml:jar:mac-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-fxml:jar:mac-aarch64"
+version = "27.0.1.1"
 checksum = "sha256:35585064297fa380f12d5548085f878f21a791172fd1e720ecd8ebde657d289f"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["darwin-arm64"]
 deps = [
   "org.openjfx:javafx-controls:jar:@27.0.1.1",
   "org.openjfx:javafx-fxml:jar:mac-aarch64@27.0.1.1",
 ]
-
-[[artifact]]
-name     = "org.openjfx:javafx-fxml:jar:win"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:14476836f23a59bede78484ada8b3167bd29d35a47d4c8cf924db19cf1b721de"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["windows-amd64"]
-deps = [
-  "org.openjfx:javafx-controls:jar:@27.0.1.1",
-  "org.openjfx:javafx-fxml:jar:win@27.0.1.1",
-]
-
-[[artifact]]
-name     = "org.openjfx:javafx-graphics:jar:"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:3c491d46bdbf2e6b2654834b29eb6f26da290c35acb1d58d78defccecfe8bb5b"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-deps = [
-  "org.openjfx:javafx-base:jar:@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:linux-aarch64@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:linux@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:mac-aarch64@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:mac@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:win@27.0.1.1",
-]
-
-[[artifact]]
-name     = "org.openjfx:javafx-graphics:jar:linux"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:84eb4123a893a5e2bc002e752530ae3ac7cb288641211f93661b33acd0b97d1b"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["linux-amd64"]
-deps = [
-  "org.openjfx:javafx-base:jar:@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:linux@27.0.1.1",
-]
-
-[[artifact]]
-name     = "org.openjfx:javafx-graphics:jar:linux-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:41e7db48cbb1095e489c8590c7ca78cec4454342edeb74b712fa9342e4810e1e"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["linux-arm64"]
-deps = [
-  "org.openjfx:javafx-base:jar:@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:linux-aarch64@27.0.1.1",
-]
-
-[[artifact]]
-name     = "org.openjfx:javafx-graphics:jar:mac"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6f0e2c9ee6360cb3b62698d90872f3044e79052f1b748d3bf91f7cbe2517cd2c"
-scopes   = ["main"]
-licenses = ["GPLv2+CE"]
-platforms = ["darwin-amd64"]
-deps = [
-  "org.openjfx:javafx-base:jar:@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:mac@27.0.1.1",
-]
-
-[[artifact]]
-name     = "org.openjfx:javafx-graphics:jar:mac-aarch64"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:a8bcd1f316a71359506764165f78f84210bf0e852d0612234fb335b452866c88"
-scopes   = ["main"]
 licenses = ["GPLv2+CE"]
 platforms = ["darwin-arm64"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-fxml:jar:win"
+version = "27.0.1.1"
+checksum = "sha256:14476836f23a59bede78484ada8b3167bd29d35a47d4c8cf924db19cf1b721de"
+deps = ["org.openjfx:javafx-controls:jar:@27.0.1.1", "org.openjfx:javafx-fxml:jar:win@27.0.1.1"]
+licenses = ["GPLv2+CE"]
+platforms = ["windows-amd64"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-graphics:jar:"
+version = "27.0.1.1"
+checksum = "sha256:3c491d46bdbf2e6b2654834b29eb6f26da290c35acb1d58d78defccecfe8bb5b"
+deps = [
+  "org.openjfx:javafx-base:jar:@27.0.1.1",
+  "org.openjfx:javafx-graphics:jar:linux-aarch64@27.0.1.1",
+  "org.openjfx:javafx-graphics:jar:linux@27.0.1.1",
+  "org.openjfx:javafx-graphics:jar:mac-aarch64@27.0.1.1",
+  "org.openjfx:javafx-graphics:jar:mac@27.0.1.1",
+  "org.openjfx:javafx-graphics:jar:win@27.0.1.1",
+]
+licenses = ["GPLv2+CE"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-graphics:jar:linux"
+version = "27.0.1.1"
+checksum = "sha256:84eb4123a893a5e2bc002e752530ae3ac7cb288641211f93661b33acd0b97d1b"
+deps = ["org.openjfx:javafx-base:jar:@27.0.1.1", "org.openjfx:javafx-graphics:jar:linux@27.0.1.1"]
+licenses = ["GPLv2+CE"]
+platforms = ["linux-amd64"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-graphics:jar:linux-aarch64"
+version = "27.0.1.1"
+checksum = "sha256:41e7db48cbb1095e489c8590c7ca78cec4454342edeb74b712fa9342e4810e1e"
+deps = [
+  "org.openjfx:javafx-base:jar:@27.0.1.1",
+  "org.openjfx:javafx-graphics:jar:linux-aarch64@27.0.1.1",
+]
+licenses = ["GPLv2+CE"]
+platforms = ["linux-arm64"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-graphics:jar:mac"
+version = "27.0.1.1"
+checksum = "sha256:6f0e2c9ee6360cb3b62698d90872f3044e79052f1b748d3bf91f7cbe2517cd2c"
+deps = ["org.openjfx:javafx-base:jar:@27.0.1.1", "org.openjfx:javafx-graphics:jar:mac@27.0.1.1"]
+licenses = ["GPLv2+CE"]
+platforms = ["darwin-amd64"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-graphics:jar:mac-aarch64"
+version = "27.0.1.1"
+checksum = "sha256:a8bcd1f316a71359506764165f78f84210bf0e852d0612234fb335b452866c88"
 deps = [
   "org.openjfx:javafx-base:jar:@27.0.1.1",
   "org.openjfx:javafx-graphics:jar:mac-aarch64@27.0.1.1",
 ]
+licenses = ["GPLv2+CE"]
+platforms = ["darwin-arm64"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.openjfx:javafx-graphics:jar:win"
-version  = "27.0.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.openjfx:javafx-graphics:jar:win"
+version = "27.0.1.1"
 checksum = "sha256:2374ed4488e8686b79e75ab36c0ff3685c2b3d52e18715838a7cd88113a064a0"
-scopes   = ["main"]
+deps = ["org.openjfx:javafx-base:jar:@27.0.1.1", "org.openjfx:javafx-graphics:jar:win@27.0.1.1"]
 licenses = ["GPLv2+CE"]
 platforms = ["windows-amd64"]
-deps = [
-  "org.openjfx:javafx-base:jar:@27.0.1.1",
-  "org.openjfx:javafx-graphics:jar:win@27.0.1.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.pcollections:pcollections:jar:"
-version  = "5.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.pcollections:pcollections:jar:"
+version = "5.0.0"
 checksum = "sha256:d42da212e052cbeedfea5eb20641b74ee574bc02302c584a16718db5376fa92c"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.safere:safere:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.safere:safere:jar:"
+version = "1.0.0"
 checksum = "sha256:388c5a91ad8648f96d55a6b0e7068d40b38c4fb9e19139026fc2c0168f54dd95"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
-'''
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.guards]]
+version = "0.74.1"
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+
+[pack.java.members]
+
+[pack.java.members."."]
+digest = "sha256:6cc4fec37a9ead0ebc0fe3e63a0a64f6065cc24cb48e0d9e49a1eb29fe04585d"
+
+[[pack.java.unpublished]]
+name = "org.openjfx:javafx-base:jar:${javafx.platform}"
+version = "27.0.1.1"
+members = ["."]
+needed-by = ["org.openjfx:javafx-base:jar:"]
+platforms = ["windows-arm64"]
+
+[[pack.java.unpublished]]
+name = "org.openjfx:javafx-controls:jar:${javafx.platform}"
+version = "27.0.1.1"
+members = ["."]
+needed-by = ["org.openjfx:javafx-controls:jar:"]
+platforms = ["windows-arm64"]
+
+[[pack.java.unpublished]]
+name = "org.openjfx:javafx-fxml:jar:${javafx.platform}"
+version = "27.0.1.1"
+members = ["."]
+needed-by = ["org.openjfx:javafx-fxml:jar:"]
+platforms = ["windows-arm64"]
+
+[[pack.java.unpublished]]
+name = "org.openjfx:javafx-graphics:jar:${javafx.platform}"
+version = "27.0.1.1"
+members = ["."]
+needed-by = ["org.openjfx:javafx-graphics:jar:"]
+platforms = ["windows-arm64"]

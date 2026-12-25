@@ -1,258 +1,279 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
 java = "sha256:351ec54ed92170811d37e02e69e1dc35e96aa72dafa44f757fdf73ae1be8fa4b"
 
 [pack.java]
-
-[[pack.java.guards]]
-pack = "cc.jumpkick.guards:monorepo"
-root = "."
-sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"
-source = "pack:java"
-version = "0.74.0"
-
-[pack.java.members]
-app = '''
-version = 1
-generated-by = "jk 0.70.2"
-resolution-algorithm = "pubgrub-v1"
-kotlin = "2.4.21"
-jk-min = "0.52.0"
-
-[[artifact]]
-name     = "ch.qos.logback:logback-classic:jar:"
-version  = "1.6.6"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:5230217ccba7a9d31dda1dd878e5606037a7972282c7d3f8eac1efa80e9463d9"
-scopes   = ["main"]
-licenses = ["EPL-2.0", "LGPL-2.1-only"]
-deps = [
-  "ch.qos.logback:logback-core:jar:@1.6.6",
-  "org.slf4j:slf4j-api:jar:@2.0.19",
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
 ]
 
-[[artifact]]
-name     = "ch.qos.logback:logback-core:jar:"
-version  = "1.6.6"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:5458415d5d58a97ab670632f9b2bdac2d6f7e0e11455b45dd4e64e90d12670ab"
-scopes   = ["main"]
+[[pack.java.artifact]]
+name = "ch.qos.logback:logback-classic:jar:"
+version = "1.6.6"
+checksum = "sha256:5230217ccba7a9d31dda1dd878e5606037a7972282c7d3f8eac1efa80e9463d9"
+deps = ["ch.qos.logback:logback-core:jar:@1.6.6", "org.slf4j:slf4j-api:jar:@2.0.19"]
 licenses = ["EPL-2.0", "LGPL-2.1-only"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "co.touchlab:stately-concurrency-jvm:jar:"
-version  = "2.1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "ch.qos.logback:logback-core:jar:"
+version = "1.6.6"
+checksum = "sha256:5458415d5d58a97ab670632f9b2bdac2d6f7e0e11455b45dd4e64e90d12670ab"
+licenses = ["EPL-2.0", "LGPL-2.1-only"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "co.touchlab:stately-concurrency-jvm:jar:"
+version = "2.1.0"
 checksum = "sha256:86739675892fb1c17d6bd36d05347e89ff313957421bb01a45a743ce774e8e29"
-scopes   = ["main", "test"]
-licenses = ["Apache-2.0"]
 deps = [
   "co.touchlab:stately-strict-jvm:jar:@2.1.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "co.touchlab:stately-concurrency:jar:"
-version  = "2.1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "stately-concurrency-2.1.0.module"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "co.touchlab:stately-concurrency:jar:"
+version = "2.1.0"
 deps = [
   "co.touchlab:stately-concurrency-jvm:jar:@2.1.0",
   "co.touchlab:stately-strict:jar:@2.1.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "co.touchlab:stately-concurrent-collections-jvm:jar:"
-version  = "2.1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:0e0d9e7f20eaee18f7862309064c8db58ce6a3a861d8871f561546af63df1893"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "stately-concurrency-2.1.0.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "co.touchlab:stately-concurrent-collections-jvm:jar:"
+version = "2.1.0"
+checksum = "sha256:0e0d9e7f20eaee18f7862309064c8db58ce6a3a861d8871f561546af63df1893"
 deps = [
   "co.touchlab:stately-concurrency-jvm:jar:@2.1.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "co.touchlab:stately-concurrent-collections:jar:"
-version  = "2.1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "stately-concurrent-collections-2.1.0.module"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "co.touchlab:stately-concurrent-collections:jar:"
+version = "2.1.0"
 deps = [
   "co.touchlab:stately-concurrency:jar:@2.1.0",
   "co.touchlab:stately-concurrent-collections-jvm:jar:@2.1.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
+licenses = ["Apache-2.0"]
+path = "stately-concurrent-collections-2.1.0.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "co.touchlab:stately-strict-jvm:jar:"
-version  = "2.1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "co.touchlab:stately-strict-jvm:jar:"
+version = "2.1.0"
 checksum = "sha256:581070db2802cbad81f6e6e2d9d2494835443153b314458d53aa43c68260c9fa"
-scopes   = ["main", "test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "co.touchlab:stately-strict:jar:"
-version  = "2.1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "stately-strict-2.1.0.module"
-scopes   = ["main", "test"]
-licenses = ["Apache-2.0"]
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "co.touchlab:stately-strict:jar:"
+version = "2.1.0"
 deps = [
   "co.touchlab:stately-strict-jvm:jar:@2.1.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "com.charleskorn.kaml:kaml-jvm:jar:"
-version  = "0.79.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:2617129ac934b8c5152e6fc616222428809ede444fe7fa83231917bea141ea7f"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+path = "stately-strict-2.1.0.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "com.charleskorn.kaml:kaml-jvm:jar:"
+version = "0.79.0"
+checksum = "sha256:2617129ac934b8c5152e6fc616222428809ede444fe7fa83231917bea141ea7f"
 deps = [
   "com.squareup.okio:okio-jvm:jar:@3.12.0",
   "it.krzeminski:snakeyaml-engine-kmp-jvm:jar:@3.1.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:@1.11.0",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-annotations:jar:"
-version  = "2.22"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-annotations:jar:"
+version = "2.22"
 checksum = "sha256:21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-core:jar:"
-version  = "2.22.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-core:jar:"
+version = "2.22.2"
 checksum = "sha256:ff167a6317be15895706c26668f45b898efe40ab8780970658210fe1393d52a6"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.fasterxml.jackson.core:jackson-databind:jar:"
-version  = "2.22.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.core:jackson-databind:jar:"
+version = "2.22.2"
 checksum = "sha256:d0da14c12b16b5d54719aa172d83b542ff4abeb8b0fb7db476fde8ceece760ca"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.22",
   "com.fasterxml.jackson.core:jackson-core:jar:@2.22.2",
 ]
-
-[[artifact]]
-name     = "com.fasterxml.jackson.module:jackson-module-kotlin:jar:"
-version  = "2.22.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:174e917ea64c0559df824e92317782a92eba7278de488d4a11df0b8597791874"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.fasterxml.jackson.module:jackson-module-kotlin:jar:"
+version = "2.22.2"
+checksum = "sha256:174e917ea64c0559df824e92317782a92eba7278de488d4a11df0b8597791874"
 deps = [
   "com.fasterxml.jackson.core:jackson-annotations:jar:@2.22",
   "com.fasterxml.jackson.core:jackson-databind:jar:@2.22.2",
   "org.jetbrains.kotlin:kotlin-reflect:jar:@2.3.21",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.h2database:h2:jar:"
-version  = "2.5.252"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.h2database:h2:jar:"
+version = "2.5.252"
 checksum = "sha256:90b11dc413da82070ef15fc943282c1408e6ffd34fa68998335fea8603b5ff20"
-scopes   = ["main"]
 licenses = ["MPL-2.0", "EPL-1.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.squareup.okio:okio-jvm:jar:"
-version  = "3.12.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.squareup.okio:okio-jvm:jar:"
+version = "3.12.0"
 checksum = "sha256:b5f5f280bb628e9f58f8bd39e7bcd2b0919dc66d90f05b80d3aab22f1b99cbea"
-scopes   = ["main"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.typesafe:config:jar:"
-version  = "1.4.9"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "com.typesafe:config:jar:"
+version = "1.4.9"
 checksum = "sha256:47d13e3196c84f2a8ccd014ae563738c3da5b7406b38e03505ec0601a2f4fc37"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.insert-koin:koin-core-annotations-jvm:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-core-annotations-jvm:jar:"
+version = "4.2.2"
 checksum = "sha256:50079c79a7dbbb6bebebf5922a63ba4759fd9286dcdb5d502a383cb7c0bc60c0"
-scopes   = ["test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.insert-koin:koin-core-annotations:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "koin-core-annotations-4.2.2.module"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-core-annotations:jar:"
+version = "4.2.2"
 deps = [
   "io.insert-koin:koin-core-annotations-jvm:jar:@4.2.2",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-core-jvm:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6d88966bbd7e65631f6a962f46a959b857e39e6fcc45b4088997b1d54fef0004"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "koin-core-annotations-4.2.2.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-core-jvm:jar:"
+version = "4.2.2"
+checksum = "sha256:6d88966bbd7e65631f6a962f46a959b857e39e6fcc45b4088997b1d54fef0004"
 deps = [
   "co.touchlab:stately-concurrency-jvm:jar:@2.1.0",
   "co.touchlab:stately-concurrent-collections-jvm:jar:@2.1.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-core:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "koin-core-4.2.2.module"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-core:jar:"
+version = "4.2.2"
 deps = [
   "co.touchlab:stately-concurrency:jar:@2.1.0",
   "co.touchlab:stately-concurrent-collections:jar:@2.1.0",
   "io.insert-koin:koin-core-jvm:jar:@4.2.2",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-ktor-jvm:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:2da3a6a202f46fc5bdc28caff66cb8d0f9658743a0399433acc4b5c16b0fd278"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+path = "koin-core-4.2.2.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-ktor-jvm:jar:"
+version = "4.2.2"
+checksum = "sha256:2da3a6a202f46fc5bdc28caff66cb8d0f9658743a0399433acc4b5c16b0fd278"
 deps = [
   "io.insert-koin:koin-core-jvm:jar:@4.2.2",
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
@@ -260,14 +281,15 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-ktor:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "koin-ktor-4.2.2.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-ktor:jar:"
+version = "4.2.2"
 deps = [
   "io.insert-koin:koin-core:jar:@4.2.2",
   "io.insert-koin:koin-ktor-jvm:jar:@4.2.2",
@@ -276,27 +298,32 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-logger-slf4j:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:7bab2047f607d59da31cbfbf425a4671a337b48132880c2a204960229ffa419b"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+path = "koin-ktor-4.2.2.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-logger-slf4j:jar:"
+version = "4.2.2"
+checksum = "sha256:7bab2047f607d59da31cbfbf425a4671a337b48132880c2a204960229ffa419b"
 deps = [
   "io.insert-koin:koin-core-jvm:jar:@4.2.2",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-test-jvm:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6f5e5a257a0370b03e5d4e229b2d991a3c9043af70f7955bda96ffebd19334f2"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-test-jvm:jar:"
+version = "4.2.2"
+checksum = "sha256:6f5e5a257a0370b03e5d4e229b2d991a3c9043af70f7955bda96ffebd19334f2"
 deps = [
   "io.insert-koin:koin-core-annotations-jvm:jar:@4.2.2",
   "io.insert-koin:koin-core-jvm:jar:@4.2.2",
@@ -304,14 +331,15 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlin:kotlin-test:jar:@2.3.20",
 ]
-
-[[artifact]]
-name     = "io.insert-koin:koin-test:jar:"
-version  = "4.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "koin-test-4.2.2.module"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.insert-koin:koin-test:jar:"
+version = "4.2.2"
 deps = [
   "io.insert-koin:koin-core-annotations:jar:@4.2.2",
   "io.insert-koin:koin-core:jar:@4.2.2",
@@ -319,14 +347,17 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlin:kotlin-test:jar:@2.3.20",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-client-apache5-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6e4c9a13324121e9e8eb579b99a4dae93f9e5f1c1367e4e7fc67991a97943e5a"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+path = "koin-test-4.2.2.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-client-apache5-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:6e4c9a13324121e9e8eb579b99a4dae93f9e5f1c1367e4e7fc67991a97943e5a"
 deps = [
   "io.ktor:ktor-client-core-jvm:jar:@3.6.1",
   "org.apache.httpcomponents.client5:httpclient5:jar:@5.6.4",
@@ -334,14 +365,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-client-cio-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6f2b3194e8fbb28250b84e8868b1064731b54f1a950379b2a1c6d83c59e1d018"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-client-cio-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:6f2b3194e8fbb28250b84e8868b1064731b54f1a950379b2a1c6d83c59e1d018"
 deps = [
   "io.ktor:ktor-client-core-jvm:jar:@3.6.1",
   "io.ktor:ktor-http-cio-jvm:jar:@3.6.1",
@@ -351,14 +384,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-client-core-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:3a288b4d75a52d3b2460765067c2fc035bcd18ffcaa0a2296f4b9983cd2f041f"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-client-core-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:3a288b4d75a52d3b2460765067c2fc035bcd18ffcaa0a2296f4b9983cd2f041f"
 deps = [
   "io.ktor:ktor-events-jvm:jar:@3.6.1",
   "io.ktor:ktor-http-cio-jvm:jar:@3.6.1",
@@ -370,42 +405,48 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-events-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9759d0e39dcb8682479c5303625180b90b9cff94d70a5caf78081ba33f78d154"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-events-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:9759d0e39dcb8682479c5303625180b90b9cff94d70a5caf78081ba33f78d154"
 deps = [
   "io.ktor:ktor-utils-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-events:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-events-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-events:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-events-jvm:jar:@3.6.1",
   "io.ktor:ktor-utils:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-http-cio-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:cef2c4f69393eea3937bf3deeca4622a048951b76f38f699ea1d706ef5f5d3b7"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "ktor-events-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-http-cio-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:cef2c4f69393eea3937bf3deeca4622a048951b76f38f699ea1d706ef5f5d3b7"
 deps = [
   "io.ktor:ktor-http-jvm:jar:@3.6.1",
   "io.ktor:ktor-io-jvm:jar:@3.6.1",
@@ -414,14 +455,15 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-http-cio:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-http-cio-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-http-cio:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-http-cio-jvm:jar:@3.6.1",
   "io.ktor:ktor-http:jar:@3.6.1",
@@ -429,14 +471,17 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-http-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:77bcd2f92be9c226c2434bcda04c95edc5d407fc3d1b3774a6401b8d95b7f671"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "ktor-http-cio-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-http-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:77bcd2f92be9c226c2434bcda04c95edc5d407fc3d1b3774a6401b8d95b7f671"
 deps = [
   "io.ktor:ktor-utils-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
@@ -444,14 +489,15 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-http:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-http-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-http:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-http-jvm:jar:@3.6.1",
   "io.ktor:ktor-utils:jar:@3.6.1",
@@ -459,70 +505,81 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
   "org.jetbrains.kotlinx:kotlinx-serialization-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-io-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:94934d96b37c38f17dd7dfaaf9c50cd9c0255bea5ae60fd4cd2476838bd525d8"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "ktor-http-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-io-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:94934d96b37c38f17dd7dfaaf9c50cd9c0255bea5ae60fd4cd2476838bd525d8"
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.jetbrains.kotlinx:kotlinx-io-core-jvm:jar:@0.9.1",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-io:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-io-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-io:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-io-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
   "org.jetbrains.kotlinx:kotlinx-io-core:jar:@0.9.1",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-network-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:3d1c8dba07e2d8939015fdb8436e2d28f3c7465e578ab938f9ff67cba5a4f535"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "ktor-io-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-network-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:3d1c8dba07e2d8939015fdb8436e2d28f3c7465e578ab938f9ff67cba5a4f535"
 deps = [
   "io.ktor:ktor-utils-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-network-tls-certificates-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:90a2d77d100fb14cebf9acc6938f0a504fdd977acdf82ac1f9993dc8037df242"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-network-tls-certificates-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:90a2d77d100fb14cebf9acc6938f0a504fdd977acdf82ac1f9993dc8037df242"
 deps = [
   "io.ktor:ktor-network-tls-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-network-tls-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6491dfadbcd02cbe05660b42d841305044ad1a92d31f229037d2fe32a23550f8"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-network-tls-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:6491dfadbcd02cbe05660b42d841305044ad1a92d31f229037d2fe32a23550f8"
 deps = [
   "io.ktor:ktor-http-jvm:jar:@3.6.1",
   "io.ktor:ktor-network-jvm:jar:@3.6.1",
@@ -531,14 +588,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-openapi-schema-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6d543198b0454dbe6d6d671f2c6a5c41a4bbd377d73e17018add3a05ae45037f"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-openapi-schema-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:6d543198b0454dbe6d6d671f2c6a5c41a4bbd377d73e17018add3a05ae45037f"
 deps = [
   "com.charleskorn.kaml:kaml-jvm:jar:@0.79.0",
   "io.ktor:ktor-http-jvm:jar:@3.6.1",
@@ -550,14 +609,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-serialization-jackson-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:bca4c83d6991ce6e1870dcd1d5e864726120d7b790930b0876d110aa244afcfc"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-serialization-jackson-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:bca4c83d6991ce6e1870dcd1d5e864726120d7b790930b0876d110aa244afcfc"
 deps = [
   "com.fasterxml.jackson.core:jackson-databind:jar:@2.22.2",
   "com.fasterxml.jackson.module:jackson-module-kotlin:jar:@2.22.2",
@@ -566,42 +627,48 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-serialization-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:c453ea5c53456c10b0cca4c86477190885042cfd92c68596bd36e34832da4e57"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-serialization-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:c453ea5c53456c10b0cca4c86477190885042cfd92c68596bd36e34832da4e57"
 deps = [
   "io.ktor:ktor-websockets-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-serialization:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-serialization-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-serialization:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-serialization-jvm:jar:@3.6.1",
   "io.ktor:ktor-websockets:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-auth-api-key-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:347d322b33adaad6dce55d1fa3ce2c18e1aba1f2b999df5c9ac92433031c12b9"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+path = "ktor-serialization-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-auth-api-key-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:347d322b33adaad6dce55d1fa3ce2c18e1aba1f2b999df5c9ac92433031c12b9"
 deps = [
   "io.ktor:ktor-server-auth-jvm:jar:@3.6.1",
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
@@ -609,14 +676,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-auth-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:47dab95a14ee9afe5e5235d9dd150da16f2457a3e04c697eab7bc05f08cc7008"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-auth-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:47dab95a14ee9afe5e5235d9dd150da16f2457a3e04c697eab7bc05f08cc7008"
 deps = [
   "io.ktor:ktor-client-core-jvm:jar:@3.6.1",
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
@@ -627,14 +696,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-call-logging-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:17eea8847b35416bad440bacfc35f69f3bcc22df47ed256d00821376081d7081"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-call-logging-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:17eea8847b35416bad440bacfc35f69f3bcc22df47ed256d00821376081d7081"
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "org.fusesource.jansi:jansi:jar:@2.4.3",
@@ -643,14 +714,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-content-negotiation-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:63e2acbad0421791d4301cc5eacd96f498c9bbc3e57793da1665a5ab52e156db"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-content-negotiation-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:63e2acbad0421791d4301cc5eacd96f498c9bbc3e57793da1665a5ab52e156db"
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "io.ktor:ktor-server-routing-openapi-jvm:jar:@3.6.1",
@@ -658,14 +731,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-core-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:273c891aab65cb5548734209b28d7e4220b5369b012ec4a56057103ed83ec272"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-core-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:273c891aab65cb5548734209b28d7e4220b5369b012ec4a56057103ed83ec272"
 deps = [
   "com.typesafe:config:jar:@1.4.9",
   "io.ktor:ktor-events-jvm:jar:@3.6.1",
@@ -679,14 +754,15 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-core:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-server-core-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-core:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-events:jar:@3.6.1",
   "io.ktor:ktor-http-cio:jar:@3.6.1",
@@ -699,56 +775,65 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
+licenses = ["Apache-2.0"]
+path = "ktor-server-core-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.ktor:ktor-server-csrf-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-csrf-jvm:jar:"
+version = "3.6.1"
 checksum = "sha256:36a2a61da203eec8bff46626c166ece773841c3b8fa1cc0039fa1a9ec8a82260"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.ktor:ktor-server-di-jvm:jar:"
-version  = "3.4.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-di-jvm:jar:"
+version = "3.4.0"
 checksum = "sha256:591cca1d18973066f0c3946ba0738d6e48d48594725d24c3320e83a982b7bd86"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-di:jar:"
-version  = "3.4.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-server-di-3.4.0.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-di:jar:"
+version = "3.4.0"
 deps = [
   "io.ktor:ktor-server-core:jar:@3.6.1",
   "io.ktor:ktor-server-di-jvm:jar:@3.4.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-netty-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:da3bdf81fc86f6129570132c04c2de565b963c8d748eaa8c42d295f79428bb49"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+path = "ktor-server-di-3.4.0.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-netty-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:da3bdf81fc86f6129570132c04c2de565b963c8d748eaa8c42d295f79428bb49"
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "io.netty:netty-codec-http2:jar:@4.2.17.Final",
@@ -761,14 +846,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-routing-openapi-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b752c0dc144bd5921f7d6edf095fdbc7ecb0b1cf4e774f7e10a64e879c6b2d76"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-routing-openapi-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:b752c0dc144bd5921f7d6edf095fdbc7ecb0b1cf4e774f7e10a64e879c6b2d76"
 deps = [
   "com.charleskorn.kaml:kaml-jvm:jar:@0.79.0",
   "io.ktor:ktor-openapi-schema-jvm:jar:@3.6.1",
@@ -781,14 +868,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-sessions-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ae04912ad16034c9fc83469cc2bdbe3b9b4d21c92e42deb835b95784e19f3594"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-sessions-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:ae04912ad16034c9fc83469cc2bdbe3b9b4d21c92e42deb835b95784e19f3594"
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
@@ -797,14 +886,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-test-host-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:608ce4457e16c3344fdbca5e599ebbff67811f640837fb4e0346f659ac9f9b4b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-test-host-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:608ce4457e16c3344fdbca5e599ebbff67811f640837fb4e0346f659ac9f9b4b"
 deps = [
   "io.ktor:ktor-client-apache5-jvm:jar:@3.6.1",
   "io.ktor:ktor-client-cio-jvm:jar:@3.6.1",
@@ -820,14 +911,16 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-debug:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-server-websockets-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:58d843a1dde40f39082446a95aba014c2afe6970f91670cb57ea40a18f61d9eb"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-server-websockets-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:58d843a1dde40f39082446a95aba014c2afe6970f91670cb57ea40a18f61d9eb"
 deps = [
   "io.ktor:ktor-server-core-jvm:jar:@3.6.1",
   "io.ktor:ktor-websocket-serialization-jvm:jar:@3.6.1",
@@ -836,42 +929,48 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-sse-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:365f54d957081de3a7c4d17937a9ece27ad8cc3140ae35a5e8159ea019508445"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-sse-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:365f54d957081de3a7c4d17937a9ece27ad8cc3140ae35a5e8159ea019508445"
 deps = [
   "io.ktor:ktor-utils-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-test-dispatcher-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9beb3ca21153b8057f367ff8ac2aa6502e942360bef21ec6b5578abd83e363a5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-test-dispatcher-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:9beb3ca21153b8057f367ff8ac2aa6502e942360bef21ec6b5578abd83e363a5"
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-utils-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:0df228f4d134facd49218a5a309fb20a16ff53759dbcdf52714b7129572beafc"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-utils-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:0df228f4d134facd49218a5a309fb20a16ff53759dbcdf52714b7129572beafc"
 deps = [
   "io.ktor:ktor-io-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
@@ -879,14 +978,15 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-utils:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-utils-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-utils:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-io:jar:@3.6.1",
   "io.ktor:ktor-utils-jvm:jar:@3.6.1",
@@ -894,28 +994,33 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
   "org.jetbrains.kotlinx:kotlinx-serialization-core:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-websocket-serialization-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:d8dd32ed720cd6f940ef5df74a9f081a42c6c537e6b0a3762bc79f68730d868e"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+path = "ktor-utils-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-websocket-serialization-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:d8dd32ed720cd6f940ef5df74a9f081a42c6c537e6b0a3762bc79f68730d868e"
 deps = [
   "io.ktor:ktor-serialization-jvm:jar:@3.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-websockets-jvm:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:58a3b887d3f220bfcf1e6405386409dbc8eccc5072ff9bb1e75c70cf6388fb2d"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-websockets-jvm:jar:"
+version = "3.6.1"
+checksum = "sha256:58a3b887d3f220bfcf1e6405386409dbc8eccc5072ff9bb1e75c70cf6388fb2d"
 deps = [
   "io.ktor:ktor-http-jvm:jar:@3.6.1",
   "io.ktor:ktor-utils-jvm:jar:@3.6.1",
@@ -923,14 +1028,15 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "io.ktor:ktor-websockets:jar:"
-version  = "3.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "ktor-websockets-3.6.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "io.ktor:ktor-websockets:jar:"
+version = "3.6.1"
 deps = [
   "io.ktor:ktor-http:jar:@3.6.1",
   "io.ktor:ktor-utils:jar:@3.6.1",
@@ -938,38 +1044,43 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:@1.11.0",
 ]
+licenses = ["Apache-2.0"]
+path = "ktor-websockets-3.6.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-buffer:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-buffer:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:0d249178ec0204b35a6ad3e5ac8a6c2ecb3eb496c6cdae40b8eca4fa3cb6a0c7"
-scopes   = ["main"]
+deps = ["io.netty:netty-common:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-common:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-base:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-base:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:3b92bc3b7d231fa6f4889b2b9281cae6b634428b8121fb1b9b5fccba1543d352"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-classes-quic:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:542e718fdd8fa4f6d57bef9f91a5fa01200940cb8b381fd4c21fb5c170276c71"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-classes-quic:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:542e718fdd8fa4f6d57bef9f91a5fa01200940cb8b381fd4c21fb5c170276c71"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -977,28 +1088,32 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-compression:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:425b287a1f36986a5c8edd76379a49decdf99d284f3454f3fa607a073bfb2c18"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-compression:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:425b287a1f36986a5c8edd76379a49decdf99d284f3454f3fa607a073bfb2c18"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http2:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:450af97424cf58d2d72ad4d476d9e290f2fdf69fa181c289a6e6dd176bb86a7b"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http2:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:450af97424cf58d2d72ad4d476d9e290f2fdf69fa181c289a6e6dd176bb86a7b"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -1007,14 +1122,16 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http3:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9fcf9873e31b2899c407b42d320aaf6afeb69807e63d9a865c391b4339fa24c7"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http3:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:9fcf9873e31b2899c407b42d320aaf6afeb69807e63d9a865c391b4339fa24c7"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -1032,14 +1149,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:a5bde91ac82ab90579df6559c0bd7ea6ae37460e3f18116ab4122194283b3669"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:a5bde91ac82ab90579df6559c0bd7ea6ae37460e3f18116ab4122194283b3669"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -1048,86 +1167,88 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-marshalling:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ee5ffed638da6b7e2b4567559bd5f78b18f635cdaa4f3b6d23aa27ccf6cb57c2"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-marshalling:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:ee5ffed638da6b7e2b4567559bd5f78b18f635cdaa4f3b6d23aa27ccf6cb57c2"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-excluded-by = [
-  "org.jboss.marshalling:jboss-marshalling <- io.netty:netty-codec@4.2.17.Final",
-]
+excluded-by = ["org.jboss.marshalling:jboss-marshalling <- io.netty:netty-codec@4.2.17.Final"]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:linux-aarch_64"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:linux-aarch_64"
+version = "4.2.17.Final"
 checksum = "sha256:350ba4c87cb8d2066d895f511605e1479da2c25e2bf5c2cf5dcb4cd34fcaae75"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:linux-x86_64"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:linux-x86_64"
+version = "4.2.17.Final"
 checksum = "sha256:9225b069850e2238126359b6d3ad00df1c8c528ce5123682b8090c09ec37bdbf"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:osx-aarch_64"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:osx-aarch_64"
+version = "4.2.17.Final"
 checksum = "sha256:a6b5bee555259e6b955ecc45f0425a000332d35d545a9a97e5730f0e939c0065"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:osx-x86_64"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:osx-x86_64"
+version = "4.2.17.Final"
 checksum = "sha256:d8c48589adfafd798d1c4b3996d9b19dc7bd9f1785524b821388e2db73a52dd2"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:windows-x86_64"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:windows-x86_64"
+version = "4.2.17.Final"
 checksum = "sha256:1540888c76d55eff98899d7f1cd109fddda137992e170ee4096871886e15f4b8"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-protobuf:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-protobuf:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:44b2fcc4bc1d6c01edafe6ae6c8a7de7c3c5bad59697a93b6b879a45a78a5387"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -1138,14 +1259,16 @@ excluded-by = [
   "com.google.protobuf.nano:protobuf-javanano <- io.netty:netty-codec@4.2.17.Final",
   "com.google.protobuf:protobuf-java <- io.netty:netty-codec@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ac76f972446a2f72818441f746d0e73c58519a4687bf680d2b687d7dc5e28e2e"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:ac76f972446a2f72818441f746d0e73c58519a4687bf680d2b687d7dc5e28e2e"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -1155,22 +1278,26 @@ deps = [
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-common:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-common:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:502aae2a6680e9bca3558a3fa098f06dc4d87340b8b714e925a6d690871c092a"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-handler:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-handler:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:4df11c7520b556c5e2c84b939182699d48fcbb09e97a6bb5e1c0b6835227d126"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-codec-base:jar:@4.2.17.Final",
@@ -1179,53 +1306,59 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-resolver:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:7a4b599b9c0c29a505d3b7311f142df883fb27d0f67495a7cbaf533b0e456623"
-scopes   = ["main"]
+deps = ["io.netty:netty-common:jar:@4.2.17.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-common:jar:@4.2.17.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-classes-epoll:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-classes-epoll:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:4e21d8a2e3429d9de967a716d58119f57585786bd2f7213bf5b27770425269de"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport-native-unix-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-classes-kqueue:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-classes-kqueue:jar:"
+version = "4.2.17.Final"
 checksum = "sha256:f0b2dd4757a22345b0b28e2856dc7ee44e5dea256cc520ddc27e4dce4ea9efb3"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport-native-unix-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-native-epoll:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:2ec723390beed7009d1083fa9890fba35ecd13fa66aba47dbf385aa134b91dae"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-epoll:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:2ec723390beed7009d1083fa9890fba35ecd13fa66aba47dbf385aa134b91dae"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
@@ -1233,14 +1366,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-native-kqueue:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ee387808689fe8f1ea71c0e257e9944d0d6f30725da0d43abfd7074ba8875a63"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-kqueue:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:ee387808689fe8f1ea71c0e257e9944d0d6f30725da0d43abfd7074ba8875a63"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
@@ -1248,155 +1383,180 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-native-unix-common:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:e01aa467b9104de54a57c08c290f70b22e53ec97cf5583c87c112170ef5832cc"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-unix-common:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:e01aa467b9104de54a57c08c290f70b22e53ec97cf5583c87c112170ef5832cc"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-transport:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport:jar:"
-version  = "4.2.17.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:d2409ce3a735cbab4188d0ea5d82abed823a6a07a8389f49af4a9e1243a562bc"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport:jar:"
+version = "4.2.17.Final"
+checksum = "sha256:d2409ce3a735cbab4188d0ea5d82abed823a6a07a8389f49af4a9e1243a562bc"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.17.Final",
   "io.netty:netty-common:jar:@4.2.17.Final",
   "io.netty:netty-resolver:jar:@4.2.17.Final",
 ]
-
-[[artifact]]
-name     = "it.krzeminski:snakeyaml-engine-kmp-jvm:jar:"
-version  = "3.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:733e1347e3ec909e8a7ee199e48a64d0180569461b3bc08c8a6bb1335f5ce1bd"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "it.krzeminski:snakeyaml-engine-kmp-jvm:jar:"
+version = "3.1.1"
+checksum = "sha256:733e1347e3ec909e8a7ee199e48a64d0180569461b3bc08c8a6bb1335f5ce1bd"
 deps = [
   "com.squareup.okio:okio-jvm:jar:@3.12.0",
   "net.thauvin.erik.urlencoder:urlencoder-lib-jvm:jar:@1.6.0",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "net.bytebuddy:byte-buddy-agent:jar:"
-version  = "1.17.6"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "net.bytebuddy:byte-buddy-agent:jar:"
+version = "1.17.6"
 checksum = "sha256:8a80959465bb09848cd41a89301490c55b9d940dc6ec30d8abac0f63b39fd5d0"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "net.bytebuddy:byte-buddy:jar:"
-version  = "1.17.6"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "net.bytebuddy:byte-buddy:jar:"
+version = "1.17.6"
 checksum = "sha256:d26382a839cb26d5c62a0b0f04715bcef55a531f96ac6ce40de452a1c0539e70"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "net.java.dev.jna:jna-platform:jar:"
-version  = "5.9.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "net.java.dev.jna:jna-platform:jar:"
+version = "5.9.0"
 checksum = "sha256:1903bc6d87f3ab92023957b91f45a9c8eb3515bad030356ce977201e5141b724"
-scopes   = ["test"]
+deps = ["net.java.dev.jna:jna:jar:@5.9.0"]
 licenses = ["LGPL-2.1-or-later", "Apache-2.0"]
-deps = [
-  "net.java.dev.jna:jna:jar:@5.9.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "net.java.dev.jna:jna:jar:"
-version  = "5.9.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "net.java.dev.jna:jna:jar:"
+version = "5.9.0"
 checksum = "sha256:eafcc780b445434d3c5ae7fa2fb6665de1a7560d537d2c408a8e80cd14d27161"
-scopes   = ["test"]
 licenses = ["LGPL-2.1-or-later", "Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "net.thauvin.erik.urlencoder:urlencoder-lib-jvm:jar:"
-version  = "1.6.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "net.thauvin.erik.urlencoder:urlencoder-lib-jvm:jar:"
+version = "1.6.0"
 checksum = "sha256:8d0fd2aeb48d19dc49c563ebc00f274947e45f716c107535c12ead63decd688d"
-scopes   = ["main"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.apache.httpcomponents.client5:httpclient5:jar:"
-version  = "5.6.4"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.apache.httpcomponents.client5:httpclient5:jar:"
+version = "5.6.4"
 checksum = "sha256:bdef5f8841145cd76c4c605ff301bc840eea0d5292332b7b892a93316c0d8ee1"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
 deps = [
   "org.apache.httpcomponents.core5:httpcore5-h2:jar:@5.4.3",
   "org.apache.httpcomponents.core5:httpcore5:jar:@5.4.3",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.apache.httpcomponents.core5:httpcore5-h2:jar:"
-version  = "5.4.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.apache.httpcomponents.core5:httpcore5-h2:jar:"
+version = "5.4.3"
 checksum = "sha256:c7db7026b8e2dea39132b04a6069f6671e2858309b20a146ec5c7dd6ed73a0b6"
-scopes   = ["test"]
+deps = ["org.apache.httpcomponents.core5:httpcore5:jar:@5.4.3"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.apache.httpcomponents.core5:httpcore5:jar:@5.4.3",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.apache.httpcomponents.core5:httpcore5:jar:"
-version  = "5.4.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.apache.httpcomponents.core5:httpcore5:jar:"
+version = "5.4.3"
 checksum = "sha256:18bfbbabb478dfb67f31aeaf428c387f3c3df654582e1309f708ee1f3086830a"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
 checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.eclipse.jetty.alpn:alpn-api:jar:"
-version  = "1.1.3.v20160715"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.eclipse.jetty.alpn:alpn-api:jar:"
+version = "1.1.3.v20160715"
 checksum = "sha256:07be99758b699e194f70fb9784d94202dc6c98212877829e3d72b020f2660576"
-scopes   = ["main"]
 licenses = ["Apache-2.0", "Eclipse Public License - Version 1.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.fusesource.jansi:jansi:jar:"
-version  = "2.4.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.fusesource.jansi:jansi:jar:"
+version = "2.4.3"
 checksum = "sha256:ec168cf31c4c3849348dfff7a04e90170615f7784f1255ee6747b98a854c04c5"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.exposed:exposed-core:jar:"
-version  = "1.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.exposed:exposed-core:jar:"
+version = "1.6.1"
 checksum = "sha256:8f7366315b2cca5a92f72c1011583b74d4926beb2598ae2d50ce8d1a62338919"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "org.jetbrains.kotlin:kotlin-reflect:jar:@2.3.21",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
@@ -1404,95 +1564,111 @@ deps = [
   "org.jetbrains.kotlinx:kotlinx-datetime-jvm:jar:@0.8.0-0.6.x-compat",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "org.jetbrains.exposed:exposed-dao:jar:"
-version  = "1.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:006384523d049fae44b7e102e165987114b4fb3a4700710f18b7937f58d81398"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.exposed:exposed-dao:jar:"
+version = "1.6.1"
+checksum = "sha256:006384523d049fae44b7e102e165987114b4fb3a4700710f18b7937f58d81398"
 deps = [
   "org.jetbrains.exposed:exposed-core:jar:@1.6.1",
   "org.jetbrains.exposed:exposed-jdbc:jar:@1.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
-
-[[artifact]]
-name     = "org.jetbrains.exposed:exposed-jdbc:jar:"
-version  = "1.6.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9fa98df52849bdd6174a47f9ee72e794a0a93026d03062f94ee0a926ae516e08"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.exposed:exposed-jdbc:jar:"
+version = "1.6.1"
+checksum = "sha256:9fa98df52849bdd6174a47f9ee72e794a0a93026d03062f94ee0a926ae516e08"
 deps = [
   "org.jetbrains.exposed:exposed-core:jar:@1.6.1",
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-reflect:jar:"
-version  = "2.3.21"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-reflect:jar:"
+version = "2.3.21"
 checksum = "sha256:33e37d9dfa86c7a29ab34e975b5f4a1287b458878611051f3485652220c1a2cb"
-scopes   = ["main", "test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
-version  = "2.4.21"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
+version = "2.4.21"
 checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
-scopes   = ["main", "test"]
+deps = ["org.jetbrains:annotations:jar:@13.0"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains:annotations:jar:@23.0.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-test:jar:"
-version  = "2.3.20"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+domain = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
+version = "2.4.21"
+checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+deps = ["org.jetbrains:annotations:jar:@23.0.0"]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-test:jar:"
+version = "2.3.20"
 checksum = "sha256:d6c9ccf82f67e6cf7fdaf9e0cea419dac4dfa58620a1653d3dba45f544a289ac"
-scopes   = ["test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:"
+version = "1.11.0"
 checksum = "sha256:d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa"
-scopes   = ["main", "test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21", "org.jetbrains:annotations:jar:@23.0.0"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-  "org.jetbrains:annotations:jar:@23.0.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "kotlinx-coroutines-core-1.11.0.module"
-scopes   = ["main"]
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-core:jar:"
+version = "1.11.0"
+deps = ["org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
-]
+path = "kotlinx-coroutines-core-1.11.0.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-coroutines-debug:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-debug:jar:"
+version = "1.11.0"
 checksum = "sha256:8de3d5f6f938e58a5bca46270a8ef6448c99548510be7e3f798bca813462afcf"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
 deps = [
   "net.bytebuddy:byte-buddy-agent:jar:@1.17.6",
   "net.bytebuddy:byte-buddy:jar:@1.17.6",
@@ -1501,496 +1677,344 @@ deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
 ]
-
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1043471e7d5f99680df3a056cf766276e0fe339e48030dea503fc1c94c33743e"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:jar:"
+version = "1.11.0"
+checksum = "sha256:1043471e7d5f99680df3a056cf766276e0fe339e48030dea503fc1c94c33743e"
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.slf4j:slf4j-api:jar:@2.0.19",
 ]
-
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:d4f7ee71da708af4719dceb6d3200c8f9dc5146ea1a812cb628ed53c64196f96"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:jar:"
+version = "1.11.0"
+checksum = "sha256:d4f7ee71da708af4719dceb6d3200c8f9dc5146ea1a812cb628ed53c64196f96"
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:jar:@1.11.0",
   "org.jetbrains:annotations:jar:@23.0.0",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-datetime-jvm:jar:"
-version  = "0.8.0-0.6.x-compat"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-datetime-jvm:jar:"
+version = "0.8.0-0.6.x-compat"
 checksum = "sha256:c764cb4882bb30a5b4279e07324ef60ed4f82f23a7bb420ee62550266d0f6162"
-scopes   = ["main"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:jar:"
-version  = "0.9.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:jar:"
+version = "0.9.1"
 checksum = "sha256:8589de0b7c476bfdd02a24641685f609ade72f5e595cf2909c168acdba7e6ba4"
-scopes   = ["main", "test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-io-bytestring:jar:"
-version  = "0.9.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "kotlinx-io-bytestring-0.9.1.module"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-io-bytestring:jar:"
+version = "0.9.1"
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:jar:@0.9.1",
 ]
+licenses = ["Apache-2.0"]
+path = "kotlinx-io-bytestring-0.9.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-io-core-jvm:jar:"
-version  = "0.9.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-io-core-jvm:jar:"
+version = "0.9.1"
 checksum = "sha256:765d8851d8ca694706931331b92386844800867e041b720f1f193dbda874d370"
-scopes   = ["main", "test"]
-licenses = ["Apache-2.0"]
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:jar:@0.9.1",
 ]
-
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-io-core:jar:"
-version  = "0.9.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "kotlinx-io-core-0.9.1.module"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-io-core:jar:"
+version = "0.9.1"
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-io-bytestring:jar:@0.9.1",
   "org.jetbrains.kotlinx:kotlinx-io-core-jvm:jar:@0.9.1",
 ]
+licenses = ["Apache-2.0"]
+path = "kotlinx-io-core-0.9.1.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:"
+version = "1.11.0"
 checksum = "sha256:f4a801c647d4351327cd9e1ac4113e2be9ea37a64ab0abae269c25a52e28f35d"
-scopes   = ["main", "test"]
+deps = ["org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-serialization-core:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-path     = "kotlinx-serialization-core-1.11.0.module"
-scopes   = ["main"]
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-serialization-core:jar:"
+version = "1.11.0"
+deps = ["org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:@1.11.0"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:@1.11.0",
-]
+path = "kotlinx-serialization-core-1.11.0.module"
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:"
-version  = "1.11.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:"
+version = "1.11.0"
 checksum = "sha256:563a25b4eb5c9128ae9c2479f3d1a5c44dcd176112b91cf03682e906eba5c935"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "org.jetbrains.kotlin:kotlin-stdlib:jar:@2.4.21",
   "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:@1.11.0",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jetbrains:annotations:jar:"
-version  = "23.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains:annotations:jar:"
+version = "13.0"
+checksum = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+domain = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains:annotations:jar:"
+version = "23.0.0"
 checksum = "sha256:7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.0"
 checksum = "sha256:1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
 checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.0"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.slf4j:slf4j-api:jar:"
-version  = "2.0.19"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+app = ["test"]
+domain = ["test"]
+
+[[pack.java.artifact]]
+name = "org.slf4j:slf4j-api:jar:"
+version = "2.0.19"
 checksum = "sha256:e91ff6d720609e7a194ffe758c3ed5c84e798617ae07b0a0f6a4fe229741b4bb"
-scopes   = ["main", "test"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-api"
-version    = "2.4.21"
-checksum   = "sha256:c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
+[pack.java.artifact.members]
+app = ["main", "test"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-cri-impl"
-version    = "2.4.21"
-checksum   = "sha256:d1849f9b98033f5333905409074ca90e6a0e17258cd0eb8befa47d795e695841"
+[[pack.java.guards]]
+version = "0.74.1"
+pack = "cc.jumpkick.guards:monorepo"
+root = "."
+sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"
+source = "pack:java"
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
-version    = "2.4.21"
-checksum   = "sha256:3152b3e1fbaa4d48f3681734a2c0efc438359a48c8a3c5cac00d874670de1377"
+[pack.java.members]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
-version    = "2.4.21"
-closure = [
-  "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21",
-  "org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21",
-  "org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21",
-  "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21",
-  "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.21",
-  "org.jetbrains.kotlin:kotlin-daemon-client:2.4.21",
-  "org.jetbrains.kotlin:kotlin-daemon-embeddable:2.4.21",
-  "org.jetbrains.kotlin:kotlin-reflect:1.6.10",
-  "org.jetbrains.kotlin:kotlin-script-runtime:2.4.21",
-  "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
-  "org.jetbrains.kotlin:kotlin-tooling-core:2.4.21",
-  "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
-  "org.jetbrains:annotations:13.0",
-]
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-compiler-embeddable"
-version    = "2.4.21"
-checksum   = "sha256:ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-compiler-runner"
-version    = "2.4.21"
-checksum   = "sha256:75cd5956405697559e6925ebc5808449a2e12002d4f017275281ad3d4c0c7985"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-daemon-client"
-version    = "2.4.21"
-checksum   = "sha256:095903c4c4713bf91a562d226d7ba0464cf5424e76342d487deec494451ab29b"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-daemon-embeddable"
-version    = "2.4.21"
-checksum   = "sha256:7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-reflect"
-version    = "1.6.10"
-checksum   = "sha256:3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-script-runtime"
-version    = "2.4.21"
-checksum   = "sha256:a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-stdlib"
-version    = "2.4.21"
-checksum   = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-tooling-core"
-version    = "2.4.21"
-checksum   = "sha256:5fc5db083803232857408ed5c25bcc307c703b04bdef6cb2c34ebf4db611a622"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"
-version    = "1.8.0"
-checksum   = "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
-
-[[tool]]
-coordinate = "org.jetbrains:annotations"
-version    = "13.0"
-checksum   = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
-'''
-domain = '''
-version = 1
-generated-by = "jk 0.70.2"
-resolution-algorithm = "pubgrub-v1"
+[pack.java.members.app]
+digest = "sha256:99f689090841283243834d42962babd65cc547fc020a05e5ed297d8230a5539d"
 kotlin = "2.4.21"
-jk-min = "0.52.0"
 
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
+[pack.java.members.domain]
+digest = "sha256:eb9b6bb5210f749431f1c3298d632587c76f4ba76c3306e409653979d2e2f476"
+kotlin = "2.4.21"
 
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
-version  = "2.4.21"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains:annotations:jar:@23.0.0",
-]
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-api"
+version = "2.4.21"
+checksum = "sha256:c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
+members = ["app", "domain"]
 
-[[artifact]]
-name     = "org.jetbrains:annotations:jar:"
-version  = "23.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-cri-impl"
+version = "2.4.21"
+checksum = "sha256:d1849f9b98033f5333905409074ca90e6a0e17258cd0eb8befa47d795e695841"
+members = ["app", "domain"]
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-impl"
+version = "2.4.21"
+checksum = "sha256:3152b3e1fbaa4d48f3681734a2c0efc438359a48c8a3c5cac00d874670de1377"
+members = ["app", "domain"]
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.junit.platform:junit-platform-commons:jar:@6.1.3",
-  "org.opentest4j:opentest4j:jar:@1.3.0",
-]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
-  "org.junit.platform:junit-platform-engine:jar:@6.1.3",
-]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
-]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
-  "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
-  "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
-]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.junit.platform:junit-platform-commons:jar:@6.1.3",
-  "org.opentest4j:opentest4j:jar:@1.3.0",
-]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-  "org.junit.platform:junit-platform-engine:jar:@6.1.3",
-]
-
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-api"
-version    = "2.4.21"
-checksum   = "sha256:c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-cri-impl"
-version    = "2.4.21"
-checksum   = "sha256:d1849f9b98033f5333905409074ca90e6a0e17258cd0eb8befa47d795e695841"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
-version    = "2.4.21"
-checksum   = "sha256:3152b3e1fbaa4d48f3681734a2c0efc438359a48c8a3c5cac00d874670de1377"
-
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
-version    = "2.4.21"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-impl"
+version = "2.4.21"
 closure = [
   "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21",
   "org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21",
@@ -2006,54 +2030,64 @@ closure = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
   "org.jetbrains:annotations:13.0",
 ]
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-compiler-embeddable"
-version    = "2.4.21"
-checksum   = "sha256:ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-compiler-embeddable"
+version = "2.4.21"
+checksum = "sha256:ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-compiler-runner"
-version    = "2.4.21"
-checksum   = "sha256:75cd5956405697559e6925ebc5808449a2e12002d4f017275281ad3d4c0c7985"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-compiler-runner"
+version = "2.4.21"
+checksum = "sha256:75cd5956405697559e6925ebc5808449a2e12002d4f017275281ad3d4c0c7985"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-daemon-client"
-version    = "2.4.21"
-checksum   = "sha256:095903c4c4713bf91a562d226d7ba0464cf5424e76342d487deec494451ab29b"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-daemon-client"
+version = "2.4.21"
+checksum = "sha256:095903c4c4713bf91a562d226d7ba0464cf5424e76342d487deec494451ab29b"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-daemon-embeddable"
-version    = "2.4.21"
-checksum   = "sha256:7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-daemon-embeddable"
+version = "2.4.21"
+checksum = "sha256:7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-reflect"
-version    = "1.6.10"
-checksum   = "sha256:3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-reflect"
+version = "1.6.10"
+checksum = "sha256:3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-script-runtime"
-version    = "2.4.21"
-checksum   = "sha256:a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-script-runtime"
+version = "2.4.21"
+checksum = "sha256:a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-stdlib"
-version    = "2.4.21"
-checksum   = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-stdlib"
+version = "2.4.21"
+checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-tooling-core"
-version    = "2.4.21"
-checksum   = "sha256:5fc5db083803232857408ed5c25bcc307c703b04bdef6cb2c34ebf4db611a622"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-tooling-core"
+version = "2.4.21"
+checksum = "sha256:5fc5db083803232857408ed5c25bcc307c703b04bdef6cb2c34ebf4db611a622"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"
-version    = "1.8.0"
-checksum   = "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"
+version = "1.8.0"
+checksum = "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+members = ["app", "domain"]
 
-[[tool]]
-coordinate = "org.jetbrains:annotations"
-version    = "13.0"
-checksum   = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
-'''
+[[pack.java.tool]]
+name = "org.jetbrains:annotations"
+version = "13.0"
+checksum = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+members = ["app", "domain"]

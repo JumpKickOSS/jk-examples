@@ -1,226 +1,262 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
-java = "sha256:619945bdd33b304ee104bb7205d96f768a518751d5d7e75d0cf65c41e5bbf02c"
+java = "sha256:69747e1764495ffb4460a68841ba80f5292890593f4115df4cd318f0091ec0c3"
 
 [pack.java]
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
+]
 
-[[pack.java.guards]]
-pack = "cc.jumpkick.guards:library"
-root = "."
-sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
-source = "pack:java"
-version = "0.74.0"
-
-[pack.java.members]
-"." = '''
-version = 1
-generated-by = "jk 0.70.2"
-resolution-algorithm = "pubgrub-v1"
-scala = "3.10.0"
-jk-min = "0.52.0"
-
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
 checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.1"
 checksum = "sha256:070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
-scopes   = ["main", "test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
 checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.1"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.scala-lang:scala-library:jar:"
-version  = "3.10.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.scala-lang:scala-library:jar:"
+version = "3.10.0"
 checksum = "sha256:b47befb29e02bbc08a10bbd387b35cf80ff9bf04fda8fdf3dda6c8ad6895f325"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.scala-lang:scala3-library_3:jar:"
-version  = "3.10.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.scala-lang:scala3-library_3:jar:"
+version = "3.10.0"
 checksum = "sha256:4daaede24ddfeea082bbed096ba0c492d99e8428632e9fd3c38f82cf7aad4b63"
-scopes   = ["main"]
+deps = ["org.scala-lang:scala-library:jar:@3.10.0"]
 licenses = ["Apache-2.0"]
-deps = [
-  "org.scala-lang:scala-library:jar:@3.10.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[tool]]
-coordinate = "io.get-coursier:interface"
-version    = "1.0.29-M4"
-checksum   = "sha256:a9173f8348005f7a64ae4748854c473e8acdc3433afad0cd37d82167aec272fc"
+[pack.java.artifact.members]
+"." = ["main"]
 
-[[tool]]
-coordinate = "org.jline:jline-native"
-version    = "4.3.1"
-checksum   = "sha256:ff94ab4bccc3c1549444082ce07a2760cbf1ad4dae04e43508597bd802bcb231"
+[[pack.java.guards]]
+version = "0.74.1"
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
 
-[[tool]]
-coordinate = "org.jline:jline-reader"
-version    = "4.3.1"
-checksum   = "sha256:02aa899906086ce9d9c992bb05aed776045e5915a180e717dcb661fb87ab84d3"
+[pack.java.members]
 
-[[tool]]
-coordinate = "org.jline:jline-terminal"
-version    = "4.3.1"
-checksum   = "sha256:272927363471fdbf2f38710befbfe866acc1ed3472062a8ced02b16686f27bcc"
+[pack.java.members."."]
+digest = "sha256:aa12d22446b35ef6286937aeec97c6bd2747878b3fbfd2f3d7d1af0cf4442d47"
+scala = "3.10.0"
 
-[[tool]]
-coordinate = "org.jline:jline-terminal-jni"
-version    = "4.3.1"
-checksum   = "sha256:1c4873798f36412827087013e424199bced29da7c8421f3850cfe7f31f274c1c"
+[[pack.java.tool]]
+name = "io.get-coursier:interface"
+version = "1.0.29-M4"
+checksum = "sha256:a9173f8348005f7a64ae4748854c473e8acdc3433afad0cd37d82167aec272fc"
+members = ["."]
 
-[[tool]]
-coordinate = "org.ow2.asm:asm"
-version    = "9.10.1"
-checksum   = "sha256:ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+[[pack.java.tool]]
+name = "org.jline:jline-native"
+version = "4.3.1"
+checksum = "sha256:ff94ab4bccc3c1549444082ce07a2760cbf1ad4dae04e43508597bd802bcb231"
+members = ["."]
 
-[[tool]]
-coordinate = "org.ow2.asm:asm-analysis"
-version    = "9.10.1"
-checksum   = "sha256:dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc"
+[[pack.java.tool]]
+name = "org.jline:jline-reader"
+version = "4.3.1"
+checksum = "sha256:02aa899906086ce9d9c992bb05aed776045e5915a180e717dcb661fb87ab84d3"
+members = ["."]
 
-[[tool]]
-coordinate = "org.ow2.asm:asm-commons"
-version    = "9.10.1"
-checksum   = "sha256:6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895"
+[[pack.java.tool]]
+name = "org.jline:jline-terminal"
+version = "4.3.1"
+checksum = "sha256:272927363471fdbf2f38710befbfe866acc1ed3472062a8ced02b16686f27bcc"
+members = ["."]
 
-[[tool]]
-coordinate = "org.ow2.asm:asm-tree"
-version    = "9.10.1"
-checksum   = "sha256:3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
+[[pack.java.tool]]
+name = "org.jline:jline-terminal-jni"
+version = "4.3.1"
+checksum = "sha256:1c4873798f36412827087013e424199bced29da7c8421f3850cfe7f31f274c1c"
+members = ["."]
 
-[[tool]]
-coordinate = "org.ow2.asm:asm-util"
-version    = "9.10.1"
-checksum   = "sha256:1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c"
+[[pack.java.tool]]
+name = "org.ow2.asm:asm"
+version = "9.10.1"
+checksum = "sha256:ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala-library"
-version    = "3.10.0"
-checksum   = "sha256:b47befb29e02bbc08a10bbd387b35cf80ff9bf04fda8fdf3dda6c8ad6895f325"
+[[pack.java.tool]]
+name = "org.ow2.asm:asm-analysis"
+version = "9.10.1"
+checksum = "sha256:dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-compiler_3"
-version    = "3.10.0"
-checksum   = "sha256:51e241938950723faebe420eb4d3bd4da3a1b686f6be574ad0ff4040a6b4bc1f"
+[[pack.java.tool]]
+name = "org.ow2.asm:asm-commons"
+version = "9.10.1"
+checksum = "sha256:6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-compiler_3"
-version    = "3.10.0"
-with       = ["org.scala-lang:scala3-sbt-bridge:3.10.0"]
+[[pack.java.tool]]
+name = "org.ow2.asm:asm-tree"
+version = "9.10.1"
+checksum = "sha256:3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.ow2.asm:asm-util"
+version = "9.10.1"
+checksum = "sha256:1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.scala-lang:scala-library"
+version = "3.10.0"
+checksum = "sha256:b47befb29e02bbc08a10bbd387b35cf80ff9bf04fda8fdf3dda6c8ad6895f325"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-compiler_3"
+version = "3.10.0"
+checksum = "sha256:51e241938950723faebe420eb4d3bd4da3a1b686f6be574ad0ff4040a6b4bc1f"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-compiler_3"
+version = "3.10.0"
 closure = [
   "io.get-coursier:interface:1.0.29-M4",
   "org.jline:jline-native:4.3.1",
@@ -244,49 +280,59 @@ closure = [
   "org.scala-sbt:util-interface:1.11.5",
   "org.slf4j:slf4j-api:1.7.36",
 ]
+members = ["."]
+with = ["org.scala-lang:scala3-sbt-bridge:3.10.0"]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-directives-parser_3"
-version    = "3.10.0"
-checksum   = "sha256:2d28f3366f452296134228b0a165ca33cf9a962ae97566085ba59c8031cc2b2b"
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-directives-parser_3"
+version = "3.10.0"
+checksum = "sha256:2d28f3366f452296134228b0a165ca33cf9a962ae97566085ba59c8031cc2b2b"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-interfaces"
-version    = "3.10.0"
-checksum   = "sha256:2293237c57462efcc200e1cf9ec7b5764c17458b3886689cc16c5ec9a5552ddf"
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-interfaces"
+version = "3.10.0"
+checksum = "sha256:2293237c57462efcc200e1cf9ec7b5764c17458b3886689cc16c5ec9a5552ddf"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-library_3"
-version    = "3.10.0"
-checksum   = "sha256:4daaede24ddfeea082bbed096ba0c492d99e8428632e9fd3c38f82cf7aad4b63"
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-library_3"
+version = "3.10.0"
+checksum = "sha256:4daaede24ddfeea082bbed096ba0c492d99e8428632e9fd3c38f82cf7aad4b63"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-repl_3"
-version    = "3.10.0"
-checksum   = "sha256:648c00039a5b4234ba5e618fe9df615c14cd87a679d3943d915f3ccd2a451f0f"
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-repl_3"
+version = "3.10.0"
+checksum = "sha256:648c00039a5b4234ba5e618fe9df615c14cd87a679d3943d915f3ccd2a451f0f"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:scala3-sbt-bridge"
-version    = "3.10.0"
-checksum   = "sha256:c74f713b223693b361a5204c2d319b926565cf394370462fe7777e20c9022439"
+[[pack.java.tool]]
+name = "org.scala-lang:scala3-sbt-bridge"
+version = "3.10.0"
+checksum = "sha256:c74f713b223693b361a5204c2d319b926565cf394370462fe7777e20c9022439"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-lang:tasty-core_3"
-version    = "3.10.0"
-checksum   = "sha256:cd8088db4457e84610cfdf0381e8c2f92f409fb565ad5d792a3bdc7d37526058"
+[[pack.java.tool]]
+name = "org.scala-lang:tasty-core_3"
+version = "3.10.0"
+checksum = "sha256:cd8088db4457e84610cfdf0381e8c2f92f409fb565ad5d792a3bdc7d37526058"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-sbt:compiler-interface"
-version    = "1.12.0"
-checksum   = "sha256:92f487a505eafdd0a033e4ff4f38a81509a655c76257c64e6808dd873cc145c3"
+[[pack.java.tool]]
+name = "org.scala-sbt:compiler-interface"
+version = "1.12.0"
+checksum = "sha256:92f487a505eafdd0a033e4ff4f38a81509a655c76257c64e6808dd873cc145c3"
+members = ["."]
 
-[[tool]]
-coordinate = "org.scala-sbt:util-interface"
-version    = "1.11.5"
-checksum   = "sha256:1fc950a9e1a35385e79316e23c120d4fd184f6a7af0274e00a703b0dc76376af"
+[[pack.java.tool]]
+name = "org.scala-sbt:util-interface"
+version = "1.11.5"
+checksum = "sha256:1fc950a9e1a35385e79316e23c120d4fd184f6a7af0274e00a703b0dc76376af"
+members = ["."]
 
-[[tool]]
-coordinate = "org.slf4j:slf4j-api"
-version    = "1.7.36"
-checksum   = "sha256:d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
-'''
+[[pack.java.tool]]
+name = "org.slf4j:slf4j-api"
+version = "1.7.36"
+checksum = "sha256:d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+members = ["."]

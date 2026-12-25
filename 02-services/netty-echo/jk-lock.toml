@@ -1,98 +1,99 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
-java = "sha256:e238eec343480901a793c27282ba96268c820f60c7a456b51c61d025daffc229"
+java = "sha256:c0457b5aca0194026f41ef4d52f073055990056660d684574696b31c26f2bf83"
 
 [pack.java]
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
+]
 
-[[pack.java.guards]]
-pack = "cc.jumpkick.guards:library"
-root = "."
-sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
-source = "pack:java"
-version = "0.74.0"
-
-[pack.java.members]
-"." = '''
-version = 1
-generated-by = "jk 0.70.0"
-resolution-algorithm = "pubgrub-v1"
-jk-min = "0.52.0"
-
-[[artifact]]
-name     = "com.github.ben-manes.caffeine:caffeine:jar:"
-version  = "3.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[[pack.java.artifact]]
+name = "com.github.ben-manes.caffeine:caffeine:jar:"
+version = "3.3.0"
 checksum = "sha256:5d015adc655191c8f9a152c4cc871170a04d28040ed281d0e74ade87d6ae8aff"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.google.errorprone:error_prone_annotations:jar:@2.51.0",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.github.kevinstern:software-and-algorithms:jar:"
-version  = "1.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.github.kevinstern:software-and-algorithms:jar:"
+version = "1.0"
 checksum = "sha256:61ab82439cef37343b14f53154c461619375373a56b9338e895709fb54e0864c"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto.service:auto-service-annotations:jar:"
-version  = "1.1.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto.service:auto-service-annotations:jar:"
+version = "1.1.1"
 checksum = "sha256:16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto.value:auto-value-annotations:jar:"
-version  = "1.11.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto.value:auto-value-annotations:jar:"
+version = "1.11.1"
 checksum = "sha256:6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.auto:auto-common:jar:"
-version  = "1.2.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.auto:auto-common:jar:"
+version = "1.2.2"
 checksum = "sha256:f50b1ce8a41fad31a8a819c052f8ffa362ea0a3dbe9ef8f7c7dc9a36d4738a59"
-scopes   = ["processor"]
+deps = ["com.google.guava:guava:jar:@33.7.2-jre"]
 licenses = ["Apache-2.0"]
-deps = [
-  "com.google.guava:guava:jar:@33.7.2-jre",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_annotation:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_annotation:jar:"
+version = "2.51.0"
 checksum = "sha256:e9a7e46490fa272381a427e91dd266189c6b6b622985821a092d24acad3aa7c9"
-scopes   = ["processor"]
+deps = ["com.google.guava:guava:jar:@33.7.2-jre"]
 licenses = ["Apache-2.0"]
-deps = [
-  "com.google.guava:guava:jar:@33.7.2-jre",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_annotations:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_annotations:jar:"
+version = "2.51.0"
 checksum = "sha256:51a6d8348c7e307e47183859c07597dc8a2899c5d1b6f18a471bccaa3203d5cf"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.errorprone:error_prone_check_api:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_check_api:jar:"
+version = "2.51.0"
 checksum = "sha256:208d9ae3f9de9b9f2e6e773b27a5c4c363cc62f27d4699bd6fde57be373e0174"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.github.ben-manes.caffeine:caffeine:jar:@3.3.0",
   "com.github.kevinstern:software-and-algorithms:jar:@1.0",
@@ -105,14 +106,16 @@ deps = [
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.safere:safere:jar:@1.0.0",
 ]
-
-[[artifact]]
-name     = "com.google.errorprone:error_prone_core:jar:"
-version  = "2.51.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9a2e2d326fc686c7a0497ab508fde32c298f59cbb78b88e3f26a24fa8e30c31d"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.errorprone:error_prone_core:jar:"
+version = "2.51.0"
+checksum = "sha256:9a2e2d326fc686c7a0497ab508fde32c298f59cbb78b88e3f26a24fa8e30c31d"
 deps = [
   "com.google.auto.service:auto-service-annotations:jar:@1.1.1",
   "com.google.auto.value:auto-value-annotations:jar:@1.11.1",
@@ -128,35 +131,41 @@ deps = [
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.pcollections:pcollections:jar:@5.0.0",
 ]
-
-[[artifact]]
-name     = "com.google.googlejavaformat:google-java-format:jar:"
-version  = "1.37.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:49874ad1d6b1006d2f8660482135609eb124888e0046c3dbfefc706a0387c700"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.googlejavaformat:google-java-format:jar:"
+version = "1.37.0"
+checksum = "sha256:49874ad1d6b1006d2f8660482135609eb124888e0046c3dbfefc706a0387c700"
 deps = [
   "com.google.guava:guava:jar:@33.7.2-jre",
   "org.commonmark:commonmark-ext-gfm-tables:jar:@0.29.0",
   "org.commonmark:commonmark:jar:@0.29.0",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:failureaccess:jar:"
-version  = "1.0.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:failureaccess:jar:"
+version = "1.0.3"
 checksum = "sha256:cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:guava:jar:"
-version  = "33.7.2-jre"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:guava:jar:"
+version = "33.7.2-jre"
 checksum = "sha256:b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c"
-scopes   = ["processor"]
-licenses = ["Apache-2.0"]
 deps = [
   "com.google.errorprone:error_prone_annotations:jar:@2.51.0",
   "com.google.guava:failureaccess:jar:@1.0.3",
@@ -164,67 +173,81 @@ deps = [
   "com.google.j2objc:j2objc-annotations:jar:@3.1",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.guava:listenablefuture:jar:"
-version  = "9999.0-empty-to-avoid-conflict-with-guava"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.guava:listenablefuture:jar:"
+version = "9999.0-empty-to-avoid-conflict-with-guava"
 checksum = "sha256:b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.j2objc:j2objc-annotations:jar:"
-version  = "3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.j2objc:j2objc-annotations:jar:"
+version = "3.1"
 checksum = "sha256:84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.google.protobuf:protobuf-java:jar:"
-version  = "4.36.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.google.protobuf:protobuf-java:jar:"
+version = "4.36.2"
 checksum = "sha256:0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "com.uber.nullaway:nullaway:jar:"
-version  = "0.14.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "com.uber.nullaway:nullaway:jar:"
+version = "0.14.3"
 checksum = "sha256:440d3217f6a74d3b8dab766b0c63dbfbb87bea36d798879865218249dc3f1604"
-scopes   = ["processor"]
-licenses = ["MIT"]
 deps = [
   "com.google.guava:guava:jar:@33.7.2-jre",
   "org.checkerframework:dataflow-nullaway:jar:@4.3.1",
   "org.jspecify:jspecify:jar:@1.0.1",
 ]
+licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.github.eisop:dataflow-errorprone:jar:"
-version  = "3.41.0-eisop1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.github.eisop:dataflow-errorprone:jar:"
+version = "3.41.0-eisop1"
 checksum = "sha256:10434fba4e53f55fa9c76904cde414b918932548c9dfc4e2d634ac05ff7a7d10"
-scopes   = ["processor"]
 licenses = ["GPL-2.0-with-classpath-exception"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.github.java-diff-utils:java-diff-utils:jar:"
-version  = "4.17"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.github.java-diff-utils:java-diff-utils:jar:"
+version = "4.17"
 checksum = "sha256:3e3b6e149bf5d091422689ad6fcc22baad503a52b1139a9baf250fb6de633024"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-all:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-all:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:6e7bf785132e387c74685f02fe8aa207e523a807d6c12c43b9d6c37febd195f6"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -276,38 +299,42 @@ deps = [
   "io.netty:netty-transport-udt:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-buffer:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-buffer:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:794136fc6be78e44a286c2b1420a182e135c6d06eb8c397030c1551ee50acccd"
-scopes   = ["main"]
+deps = ["io.netty:netty-common:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-common:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-base:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-base:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:5a66da26b86d7eecedd9e0d8fe0e22ef1733bbf873e476cb9b860afbed22210c"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-classes-quic:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:eb558b7906be9f37cfff0ef71acb0865aa3b7cf2e52ba0a646e6e79d487d1711"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-classes-quic:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:eb558b7906be9f37cfff0ef71acb0865aa3b7cf2e52ba0a646e6e79d487d1711"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -315,14 +342,16 @@ deps = [
   "io.netty:netty-handler:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-compression:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:7ebae4ac80c01e2d279d0e50d377bcdaf0cf8f2f65797e0578afc810a66ab57d"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-compression:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:7ebae4ac80c01e2d279d0e50d377bcdaf0cf8f2f65797e0578afc810a66ab57d"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -335,28 +364,32 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-dns:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:8296127e74eb871eea6e17520ad5d12aec37700252a61165057b28df6e5f9499"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-dns:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:8296127e74eb871eea6e17520ad5d12aec37700252a61165057b28df6e5f9499"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-haproxy:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:7c39ebbb12a0669756957e84f9a8c60ce4572b88eb739a52b5e87df099a0891b"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-haproxy:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:7c39ebbb12a0669756957e84f9a8c60ce4572b88eb739a52b5e87df099a0891b"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -367,14 +400,16 @@ excluded-by = [
   "io.netty:netty-codec-base <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http2:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:168790c8d10d2e7cc53fa08906162e3d6c23b4528e7d062eea328d4a281484c6"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http2:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:168790c8d10d2e7cc53fa08906162e3d6c23b4528e7d062eea328d4a281484c6"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -391,14 +426,16 @@ excluded-by = [
   "io.netty:netty-handler <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http3:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:9d3698b9787ddb46226c3e3e4d1d51415503b18eb3be9da19b4918b4cb6e63bf"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http3:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:9d3698b9787ddb46226c3e3e4d1d51415503b18eb3be9da19b4918b4cb6e63bf"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -425,14 +462,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-http:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:d08b0d473c48c61ebb2bc4d145111fa1777832aee4d2be1024891e904e36eaf5"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-http:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:d08b0d473c48c61ebb2bc4d145111fa1777832aee4d2be1024891e904e36eaf5"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -449,14 +488,16 @@ excluded-by = [
   "io.netty:netty-handler <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-marshalling:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:49ceb3f4f29f7f29a9acbb31b134b1c886d8fb843278d8dab530bf83cd6dfd0d"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-marshalling:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:49ceb3f4f29f7f29a9acbb31b134b1c886d8fb843278d8dab530bf83cd6dfd0d"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -470,14 +511,16 @@ excluded-by = [
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
   "org.jboss.marshalling:jboss-marshalling <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-memcache:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-memcache:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:99c6eb1073b8cd9b119f37e9eafbfda9396a7c4cc322f0d34902e714516a3f6a"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -490,14 +533,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-mqtt:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-mqtt:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:66978b0b72b4a53fb992058af688e962021e9e92774321a44220b46164f6dfa2"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -510,69 +555,71 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:linux-aarch_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:linux-aarch_64"
+version = "4.2.20.Final"
 checksum = "sha256:14d096f65bf5727bf2abe6f5cb74a8d1b85e185e5956235ee9ebd51bc0c7a89f"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:linux-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:linux-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:6208c52346d7802b43f4d523dce64d25053c64d53e857d5e9ef43af046db0a5a"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:osx-aarch_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:osx-aarch_64"
+version = "4.2.20.Final"
 checksum = "sha256:794da379e32791394ef1eab5093179b267e31418be7dde5988def345c88181c1"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:osx-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:osx-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:76f43c0c3abebc083b764376d224bab76e0422023f44d3b93298594571c9ef21"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-native-quic:jar:windows-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-native-quic:jar:windows-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:d99b1946e93e278c52af3f049c20703b705a7f51f37badc8a6c0b951321dd10e"
-scopes   = ["main"]
+deps = ["io.netty:netty-codec-classes-quic:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-codec-classes-quic:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-protobuf:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-protobuf:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:dc995dcfc841c8593c482604d38aab0fa414e9a7c8ea49dc36ebf188064a6470"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -587,14 +634,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-redis:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-redis:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:206c0b23f8e1dd0589cad40bccd412d8e9b05c7e73613ca37208fc057448642d"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -607,14 +656,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-smtp:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-smtp:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:ed26c3299585ccc8700d897141b418c2ce0d234fc9f8813bc9988f2194ca1d67"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -627,14 +678,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-socks:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-socks:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:8510f0ceee40a4254760b2927431e2403a6588c4068022e2440356acfc5e24c1"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -647,14 +700,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-codec-stomp:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-stomp:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:06b75a5577f100cc28bebc1cd0dec9716155ab71c5a28431263bef87c4597df4"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -667,14 +722,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec-xml:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:47b9dd4bb1a6833944ab3df7bed90d6e28295f5a60a47da467a46e108534b60d"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec-xml:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:47b9dd4bb1a6833944ab3df7bed90d6e28295f5a60a47da467a46e108534b60d"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -686,14 +743,16 @@ excluded-by = [
   "io.netty:netty-codec-base <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-codec:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:f6616d7c26c6198c7fa3d94e20a1a0d17e8ef9fc2433de792f4009cf38b00c15"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-codec:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:f6616d7c26c6198c7fa3d94e20a1a0d17e8ef9fc2433de792f4009cf38b00c15"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -712,22 +771,26 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-common:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-common:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:5807fef7eb619bc0a5d1c0e6c83199ea9bca8503203a3eb73cfdccec2d215743"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-handler-proxy:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-handler-proxy:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:9fd508051bb39829117e4dbfa2d0b485aafb88d2d627ae6ec1fed5a3faa3842a"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -746,14 +809,16 @@ excluded-by = [
   "io.netty:netty-handler <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-handler-ssl-ocsp:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:383b419fca4988d1c81ba6ba0d558d943776634ad70d8f7bc26ac8e114c71e5c"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-handler-ssl-ocsp:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:383b419fca4988d1c81ba6ba0d558d943776634ad70d8f7bc26ac8e114c71e5c"
 deps = [
   "io.netty:netty-codec-http:jar:@4.2.20.Final",
   "io.netty:netty-handler:jar:@4.2.20.Final",
@@ -766,14 +831,16 @@ excluded-by = [
   "io.netty:netty-resolver-dns <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-handler:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:211dbbba074298046b37f841ad9ca89ed91968f6b9e97400c99ab4e6177b1f96"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-handler:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:211dbbba074298046b37f841ad9ca89ed91968f6b9e97400c99ab4e6177b1f96"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -782,49 +849,53 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-resolver-dns-classes-macos:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:fb3b1eeeadc78c311a1258cbe6c35b038937339f1e6d05820518dc11884d0a1b"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver-dns-classes-macos:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:fb3b1eeeadc78c311a1258cbe6c35b038937339f1e6d05820518dc11884d0a1b"
 deps = [
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-resolver-dns:jar:@4.2.20.Final",
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-resolver-dns-native-macos:jar:osx-aarch_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver-dns-native-macos:jar:osx-aarch_64"
+version = "4.2.20.Final"
 checksum = "sha256:90049da3f2cdb2ce343fe679e5999b209f2b47b2932c63a196c32815239856de"
-scopes   = ["main"]
+deps = ["io.netty:netty-resolver-dns-classes-macos:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-resolver-dns-classes-macos:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:7af5846288020c1e3cebefe1bcef96515203ed96464f4fdf0215f816de4509cb"
-scopes   = ["main"]
+deps = ["io.netty:netty-resolver-dns-classes-macos:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-resolver-dns-classes-macos:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-resolver-dns:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver-dns:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:9a1dc5abc7f146bf0ff0938dceb384f7c972dc052cd9cd2f367cb30a0718fa71"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec-base:jar:@4.2.20.Final",
@@ -834,67 +905,75 @@ deps = [
   "io.netty:netty-resolver:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-resolver:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-resolver:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:cb7a6027e4f366fb28dcea7e1f7088ca16bd23c2cc38e8ddfdac77a77bd144dc"
-scopes   = ["main"]
+deps = ["io.netty:netty-common:jar:@4.2.20.Final"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-common:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-classes-epoll:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-classes-epoll:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:814438f990be4eddb997f4bee67617e19bab8554d9ee2c7bd8c9c8adb970bf69"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-classes-io_uring:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-classes-io_uring:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:9b47d19a7c39abeeaf3091c38c0e1d7de0a940a0e39fa7ae52defff0f33b8232"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-classes-kqueue:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-classes-kqueue:jar:"
+version = "4.2.20.Final"
 checksum = "sha256:62be6151dfb8a76a3902e2f0b7ce410482e91015e8ecdc89ee9e0944c30cf6eb"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-epoll:jar:linux-aarch_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-epoll:jar:linux-aarch_64"
+version = "4.2.20.Final"
 checksum = "sha256:19318b1d161d7f0916e2cd2184d5a7baa1ddb4f5c7a0b03e2881678f919933bd"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -902,14 +981,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-epoll:jar:linux-riscv64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-epoll:jar:linux-riscv64"
+version = "4.2.20.Final"
 checksum = "sha256:f85d39830f4b018d8d304863a7aa447038f036adef402e831aa566ed8185a42f"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -917,14 +998,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-epoll:jar:linux-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-epoll:jar:linux-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:3f13d5fc5b96d1a02209c0082be84b4308736da8abcff18285fbbef3a333143a"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -932,14 +1015,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-io_uring:jar:linux-aarch_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-io_uring:jar:linux-aarch_64"
+version = "4.2.20.Final"
 checksum = "sha256:2655539705fbd60ed2c0442fb00c8cba25eb98f102ddd5f19bb60fe93b927654"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -947,14 +1032,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-io_uring:jar:linux-riscv64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-io_uring:jar:linux-riscv64"
+version = "4.2.20.Final"
 checksum = "sha256:ae61e6df214fdf6be23321a810995e5a86fed82f81bb32aabfc3d50012f5d449"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -962,14 +1049,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-io_uring:jar:linux-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-io_uring:jar:linux-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:ec22404f0260d75ce7b1b4a3b9b61a1472671cc6b44399c42529cfb42e1f613f"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -977,14 +1066,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-kqueue:jar:osx-aarch_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-kqueue:jar:osx-aarch_64"
+version = "4.2.20.Final"
 checksum = "sha256:a5930920f9ae417aafdfa19b65c3b657326a7f7fc48b9fc27e072a574b36ec5d"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -992,14 +1083,16 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "io.netty:netty-transport-native-kqueue:jar:osx-x86_64"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-kqueue:jar:osx-x86_64"
+version = "4.2.20.Final"
 checksum = "sha256:053143c77b10fa7d90ec76a92b0cd4904c6708df6ce48552ef51475e474635e5"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -1007,44 +1100,47 @@ deps = [
   "io.netty:netty-transport-native-unix-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-native-unix-common:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6f600d5cbd3ce39e50680de66b00d7e6a9652dac7d08a5b022101d717cb7fb52"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-native-unix-common:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:6f600d5cbd3ce39e50680de66b00d7e6a9652dac7d08a5b022101d717cb7fb52"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-transport:jar:@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-rxtx:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:f1d23cf88c8bce3ce75324c590aca05e556cc870cd00cbcf11996e1e8961c6f7"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
-deps = [
-  "io.netty:netty-buffer:jar:@4.2.20.Final",
-  "io.netty:netty-transport:jar:@4.2.20.Final",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-rxtx:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:f1d23cf88c8bce3ce75324c590aca05e556cc870cd00cbcf11996e1e8961c6f7"
+deps = ["io.netty:netty-buffer:jar:@4.2.20.Final", "io.netty:netty-transport:jar:@4.2.20.Final"]
 excluded-by = [
   "io.netty:netty-buffer <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
   "org.rxtx:rxtx <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-sctp:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:60b56e32029756cd13b8df1fdfdfa08c2cb600fb3bb5ab2574e0276df52a84fd"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-sctp:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:60b56e32029756cd13b8df1fdfdfa08c2cb600fb3bb5ab2574e0276df52a84fd"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-codec:jar:@4.2.20.Final",
@@ -1057,14 +1153,16 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport-udt:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b642ad48b478cf97d6e04b6a01330493549c9dfc397017a04c5f7b23caca0ca6"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport-udt:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:b642ad48b478cf97d6e04b6a01330493549c9dfc397017a04c5f7b23caca0ca6"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
@@ -1076,196 +1174,241 @@ excluded-by = [
   "io.netty:netty-common <- io.netty:netty-all@4.2.20.Final",
   "io.netty:netty-transport <- io.netty:netty-all@4.2.20.Final",
 ]
-
-[[artifact]]
-name     = "io.netty:netty-transport:jar:"
-version  = "4.2.20.Final"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:ff4f1f8158c714c1b485ef10cf2456fbd3c1b2930256b70287aeb7dc3ad94783"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "io.netty:netty-transport:jar:"
+version = "4.2.20.Final"
+checksum = "sha256:ff4f1f8158c714c1b485ef10cf2456fbd3c1b2930256b70287aeb7dc3ad94783"
 deps = [
   "io.netty:netty-buffer:jar:@4.2.20.Final",
   "io.netty:netty-common:jar:@4.2.20.Final",
   "io.netty:netty-resolver:jar:@4.2.20.Final",
 ]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "javax.inject:javax.inject:jar:"
-version  = "1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "javax.inject:javax.inject:jar:"
+version = "1"
 checksum = "sha256:91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
-scopes   = ["processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
 checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.checkerframework:checker-qual:jar:"
-version  = "4.3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:checker-qual:jar:"
+version = "4.3.1"
 checksum = "sha256:66c061a19e20fb005c173169534aba7bf78e904a8a6da6fe8c6e97d277f6d347"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.checkerframework:dataflow-nullaway:jar:"
-version  = "4.3.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.checkerframework:dataflow-nullaway:jar:"
+version = "4.3.1"
 checksum = "sha256:dc7b9ceddc9a68a1ffa9d66b5d62967ca3843712a671127c5a6c184f23a4f940"
-scopes   = ["processor"]
+deps = ["org.checkerframework:checker-qual:jar:@4.3.1"]
 licenses = ["GPL-2.0-with-classpath-exception"]
-deps = [
-  "org.checkerframework:checker-qual:jar:@4.3.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.commonmark:commonmark-ext-gfm-tables:jar:"
-version  = "0.29.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.commonmark:commonmark-ext-gfm-tables:jar:"
+version = "0.29.0"
 checksum = "sha256:f263d284c0795b0ddd6071d4fa969f67d460644c20828e51957ad5aec0d75612"
-scopes   = ["processor"]
+deps = ["org.commonmark:commonmark:jar:@0.29.0"]
 licenses = ["BSD-2-Clause"]
-deps = [
-  "org.commonmark:commonmark:jar:@0.29.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.commonmark:commonmark:jar:"
-version  = "0.29.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.commonmark:commonmark:jar:"
+version = "0.29.0"
 checksum = "sha256:4c9b0fa481e36d7176f38e572c134656424cf9601bc190855d0f89478df901c6"
-scopes   = ["processor"]
 licenses = ["BSD-2-Clause"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.1"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.1"
 checksum = "sha256:070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
-scopes   = ["main", "test", "processor"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main", "test", "processor"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
 checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.1"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.1",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.1",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.pcollections:pcollections:jar:"
-version  = "5.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.pcollections:pcollections:jar:"
+version = "5.0.0"
 checksum = "sha256:d42da212e052cbeedfea5eb20641b74ee574bc02302c584a16718db5376fa92c"
-scopes   = ["processor"]
 licenses = ["MIT"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.safere:safere:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.artifact]]
+name = "org.safere:safere:jar:"
+version = "1.0.0"
 checksum = "sha256:388c5a91ad8648f96d55a6b0e7068d40b38c4fb9e19139026fc2c0168f54dd95"
-scopes   = ["processor"]
 licenses = ["BSD-3-Clause"]
-'''
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["processor"]
+
+[[pack.java.guards]]
+version = "0.74.1"
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
+
+[pack.java.members]
+
+[pack.java.members."."]
+digest = "sha256:240ec08c0c57ad14dac07db80f01fd21b3242615c9b704ab8afa8868139edc13"

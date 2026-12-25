@@ -1,180 +1,208 @@
 # jk-lock.toml: written by jk. Edit jk.toml and run jk lock instead of editing this file.
-form = 1
+form = 2
 
 [inputs]
-java = "sha256:38195b0895999022690dab023a9797174150e8d3b91f9098f718d6440d0a2050"
+java = "sha256:58bf68fe202be2237e5f2cf0335326f3cb575410a6065123d1eb581e370d1024"
 
 [pack.java]
-
-[[pack.java.guards]]
-pack = "cc.jumpkick.guards:library"
-root = "."
-sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
-source = "pack:java"
-version = "0.74.0"
-
-[pack.java.members]
-"." = '''
-version = 1
-generated-by = "jk 0.70.2"
-resolution-algorithm = "pubgrub-v1"
-kotlin = "2.4.21"
-jk-min = "0.52.0"
-
-[[artifact]]
-name     = "org.apiguardian:apiguardian-api:jar:"
-version  = "1.1.2"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
-scopes   = ["test"]
-licenses = ["Apache-2.0"]
-
-[[artifact]]
-name     = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
-version  = "2.4.21"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
-scopes   = ["main"]
-licenses = ["Apache-2.0"]
-deps = [
-  "org.jetbrains:annotations:jar:@13.0",
+platforms = [
+  "darwin-amd64",
+  "darwin-arm64",
+  "linux-amd64",
+  "linux-arm64",
+  "windows-amd64",
+  "windows-arm64",
 ]
 
-[[artifact]]
-name     = "org.jetbrains:annotations:jar:"
-version  = "13.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[[pack.java.artifact]]
+name = "org.apiguardian:apiguardian-api:jar:"
+version = "1.1.2"
+checksum = "sha256:b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains.kotlin:kotlin-stdlib:jar:"
+version = "2.4.21"
+checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+deps = ["org.jetbrains:annotations:jar:@13.0"]
+licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jetbrains:annotations:jar:"
+version = "13.0"
 checksum = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
-scopes   = ["main"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.jspecify:jspecify:jar:"
-version  = "1.0.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["main"]
+
+[[pack.java.artifact]]
+name = "org.jspecify:jspecify:jar:"
+version = "1.0.0"
 checksum = "sha256:1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-api:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-api:jar:"
+version = "6.1.3"
 checksum = "sha256:555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-engine:jar:"
+version = "6.1.3"
+checksum = "sha256:414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter-params:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter-params:jar:"
+version = "6.1.3"
+checksum = "sha256:05c51cedba2c06a9770707391e006cee825876937dea580b94a265ce145d4939"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
 ]
-
-[[artifact]]
-name     = "org.junit.jupiter:junit-jupiter:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.jupiter:junit-jupiter:jar:"
+version = "6.1.3"
+checksum = "sha256:6b0a14075c74221de53047e363860b7d19fce802bebc152df2c35c4089c6c379"
 deps = [
   "org.junit.jupiter:junit-jupiter-api:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-engine:jar:@6.1.3",
   "org.junit.jupiter:junit-jupiter-params:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-commons:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-commons:jar:"
+version = "6.1.3"
 checksum = "sha256:a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3"
-scopes   = ["test"]
+deps = ["org.apiguardian:apiguardian-api:jar:@1.1.2", "org.jspecify:jspecify:jar:@1.0.0"]
 licenses = ["EPL-2.0"]
-deps = [
-  "org.apiguardian:apiguardian-api:jar:@1.1.2",
-  "org.jspecify:jspecify:jar:@1.0.0",
-]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.junit.platform:junit-platform-engine:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-engine:jar:"
+version = "6.1.3"
 checksum = "sha256:21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c"
-scopes   = ["test"]
-licenses = ["EPL-2.0"]
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-commons:jar:@6.1.3",
   "org.opentest4j:opentest4j:jar:@1.3.0",
 ]
-
-[[artifact]]
-name     = "org.junit.platform:junit-platform-launcher:jar:"
-version  = "6.1.3"
-source   = "central+https://repo.maven.apache.org/maven2/"
-checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
-scopes   = ["test"]
 licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
+
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.junit.platform:junit-platform-launcher:jar:"
+version = "6.1.3"
+checksum = "sha256:1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6"
 deps = [
   "org.apiguardian:apiguardian-api:jar:@1.1.2",
   "org.jspecify:jspecify:jar:@1.0.0",
   "org.junit.platform:junit-platform-engine:jar:@6.1.3",
 ]
+licenses = ["EPL-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[artifact]]
-name     = "org.opentest4j:opentest4j:jar:"
-version  = "1.3.0"
-source   = "central+https://repo.maven.apache.org/maven2/"
+[pack.java.artifact.members]
+"." = ["test"]
+
+[[pack.java.artifact]]
+name = "org.opentest4j:opentest4j:jar:"
+version = "1.3.0"
 checksum = "sha256:48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
-scopes   = ["test"]
 licenses = ["Apache-2.0"]
+source = "central+https://repo.maven.apache.org/maven2/"
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-api"
-version    = "2.4.21"
-checksum   = "sha256:c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
+[pack.java.artifact.members]
+"." = ["test"]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-cri-impl"
-version    = "2.4.21"
-checksum   = "sha256:d1849f9b98033f5333905409074ca90e6a0e17258cd0eb8befa47d795e695841"
+[[pack.java.guards]]
+version = "0.74.1"
+pack = "cc.jumpkick.guards:library"
+root = "."
+sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
+source = "pack:java"
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
-version    = "2.4.21"
-checksum   = "sha256:3152b3e1fbaa4d48f3681734a2c0efc438359a48c8a3c5cac00d874670de1377"
+[pack.java.members]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-build-tools-impl"
-version    = "2.4.21"
+[pack.java.members."."]
+digest = "sha256:eb9b6bb5210f749431f1c3298d632587c76f4ba76c3306e409653979d2e2f476"
+kotlin = "2.4.21"
+
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-api"
+version = "2.4.21"
+checksum = "sha256:c5cd6a49bd072b529ae10809111c16a7aa0f92147e95d288354017fd65799461"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-cri-impl"
+version = "2.4.21"
+checksum = "sha256:d1849f9b98033f5333905409074ca90e6a0e17258cd0eb8befa47d795e695841"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-impl"
+version = "2.4.21"
+checksum = "sha256:3152b3e1fbaa4d48f3681734a2c0efc438359a48c8a3c5cac00d874670de1377"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-build-tools-impl"
+version = "2.4.21"
 closure = [
   "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21",
   "org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21",
@@ -190,54 +218,64 @@ closure = [
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
   "org.jetbrains:annotations:13.0",
 ]
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-compiler-embeddable"
-version    = "2.4.21"
-checksum   = "sha256:ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-compiler-embeddable"
+version = "2.4.21"
+checksum = "sha256:ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-compiler-runner"
-version    = "2.4.21"
-checksum   = "sha256:75cd5956405697559e6925ebc5808449a2e12002d4f017275281ad3d4c0c7985"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-compiler-runner"
+version = "2.4.21"
+checksum = "sha256:75cd5956405697559e6925ebc5808449a2e12002d4f017275281ad3d4c0c7985"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-daemon-client"
-version    = "2.4.21"
-checksum   = "sha256:095903c4c4713bf91a562d226d7ba0464cf5424e76342d487deec494451ab29b"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-daemon-client"
+version = "2.4.21"
+checksum = "sha256:095903c4c4713bf91a562d226d7ba0464cf5424e76342d487deec494451ab29b"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-daemon-embeddable"
-version    = "2.4.21"
-checksum   = "sha256:7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-daemon-embeddable"
+version = "2.4.21"
+checksum = "sha256:7b3ef24674e5bcffcadfc4e43202ea314194939ecbcdd90a4770b2f1b04e0d07"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-reflect"
-version    = "1.6.10"
-checksum   = "sha256:3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-reflect"
+version = "1.6.10"
+checksum = "sha256:3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-script-runtime"
-version    = "2.4.21"
-checksum   = "sha256:a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-script-runtime"
+version = "2.4.21"
+checksum = "sha256:a658cf5902a1525a06c264a5e42b437e97a6679ddeef8ca641246f270cf6a013"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-stdlib"
-version    = "2.4.21"
-checksum   = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-stdlib"
+version = "2.4.21"
+checksum = "sha256:bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlin:kotlin-tooling-core"
-version    = "2.4.21"
-checksum   = "sha256:5fc5db083803232857408ed5c25bcc307c703b04bdef6cb2c34ebf4db611a622"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlin:kotlin-tooling-core"
+version = "2.4.21"
+checksum = "sha256:5fc5db083803232857408ed5c25bcc307c703b04bdef6cb2c34ebf4db611a622"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"
-version    = "1.8.0"
-checksum   = "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+[[pack.java.tool]]
+name = "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"
+version = "1.8.0"
+checksum = "sha256:9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+members = ["."]
 
-[[tool]]
-coordinate = "org.jetbrains:annotations"
-version    = "13.0"
-checksum   = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
-'''
+[[pack.java.tool]]
+name = "org.jetbrains:annotations"
+version = "13.0"
+checksum = "sha256:ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+members = ["."]
