@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:b88a4a5dd226385ce6e15419d46881a2ea1fd938851db5bb4e795009a4e66826"
+java = "sha256:db51dba56b200fc947043faf6ec0b31c2886993231cc48d3ada9412caff42926"
 
 [pack.java]
 platforms = [
@@ -451,7 +451,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["processor"]
 
 [[pack.java.guards]]
-version = "0.74.2"
+version = "0.74.3"
 pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
@@ -460,14 +460,14 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:d78e672b54014740d043031a43db67f54d4accb5cb98f393d317f9350f3a2ea1"
+digest = "sha256:0531a53e6fea8a78c881fe73445307f08012fabe1bef846250ef0962bd1cb10c"
 
 [[pack.java.plugin]]
 name = "path:hello"
 version = "local"
-checksum = "sha256:05911d65a32c5ee4c3dc5614498190cd427689790d84491a43bae0f2e0faee65"
+checksum = "sha256:9a92d943cda90863c584601db28f3cd8d85eeef1726a0c8dfd17d5867dcc4199"
 closure = [
-  "cc.jumpkick:jk-plugin-sdk:0.74.2 sha256:3747100051a81dd07e9213532dac2083e75b8b032397cdd44ae9b1646186649d",
-  "cc.jumpkick:jk-host:0.74.2 sha256:31f3a7192bcdf8924beb20cbf807622491b807159dae47910a6154f3cb90661b",
+  "cc.jumpkick:jk-plugin-sdk:0.74.3 sha256:3747100051a81dd07e9213532dac2083e75b8b032397cdd44ae9b1646186649d",
+  "cc.jumpkick:jk-host:0.74.3 sha256:31f3a7192bcdf8924beb20cbf807622491b807159dae47910a6154f3cb90661b",
 ]
 members = ["."]

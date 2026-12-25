@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:aaa1b0a63fa0ef7db2fd6edeba182cf8eb382ad802d47242e23afd4c1a57762d"
+java = "sha256:84f0d00558f815a0ea758ffe6894f70e5d1653139b644be8aecbcaa43a4f7d08"
 
 [pack.java]
 platforms = [
@@ -1531,7 +1531,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["main", "test"]
 
 [[pack.java.guards]]
-version = "0.74.2"
+version = "0.74.3"
 pack = "cc.jumpkick.guards:spring"
 root = "."
 sha256 = "0db8c7ca1d70b172f23982d1edb646eb7f466adb085707cdd937b440a23e3e3d"

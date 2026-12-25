@@ -1328,14 +1328,14 @@ source = "central+https://repo.maven.apache.org/maven2/"
 app = ["main", "test"]
 
 [[pack.java.guards]]
-version = "0.74.2"
+version = "0.74.3"
 pack = "cc.jumpkick.guards:spring"
 root = "."
 sha256 = "0db8c7ca1d70b172f23982d1edb646eb7f466adb085707cdd937b440a23e3e3d"
 source = "pack:java"
 
 [[pack.java.guards]]
-version = "0.74.2"
+version = "0.74.3"
 pack = "cc.jumpkick.guards:monorepo"
 root = "."
 sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"

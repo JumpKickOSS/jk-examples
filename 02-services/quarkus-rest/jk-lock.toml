@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:4db528483e55f78f89d1cea81fee28bf96e4d432c156602bfec6075d98fb96ba"
+java = "sha256:f05e3b850a10c755e32c99f35340d6ddcf2f9d69a259d6411ebf91843fb9e6c4"
 
 [pack.java]
 platforms = [
@@ -4259,7 +4259,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["main", "test"]
 
 [[pack.java.guards]]
-version = "0.74.2"
+version = "0.74.3"
 pack = "cc.jumpkick.guards:quarkus"
 root = "."
 sha256 = "585664c14dbf97a313422d54fccafef5db9ed6501fcfdd50844d6231252622c6"
@@ -4268,7 +4268,7 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:7fef43098c59e90fe64dcc1c31a97116fed6b8dee7324b814a7f6c89dde21749"
+digest = "sha256:fd3d9905404d9f8ce15335ef99e7b609fab8a7555a5f627721d735506524f6cf"
 
 [pack.java.members.".".native]
 checksum = "sha256:5e6e2c1334224ca1580d1d1f675e600a61dd3035d199c25f853594d6ec30fb0b"
@@ -5652,9 +5652,9 @@ closure = [
   "org.yaml:snakeyaml:2.6 sha256:c8f7a98e7394adda02f6317249710e4d1b4c7a25aa8c7eace0c2eea52eb8bf85",
   "org.yaml:snakeyaml:2.6!pom sha256:2773b0e948964d21e37b0e1dcf39025e627b873e0ce6aa2a47e23c374303e0c4",
 ]
-inputs = "sha256:1638e0a676989d7f136b1fd4062b34f9bbc0f9b00763fbdff39baa3e203d15f1"
+inputs = "sha256:0ddd78e15a64f140acb8ac3c6405b12e7445ece677d328c3267b48843aacca66"
 members = ["."]
-plugin = "quarkus 1.0.0 jk 0.74.2 jar 79acfaf811504ea6"
+plugin = "quarkus 1.0.0 jk 0.74.3 jar 79acfaf811504ea6"
 resolved-by = "quarkus/deployment"
 
 [[pack.java.tool]]
@@ -6641,7 +6641,7 @@ closure = [
   "org.yaml:snakeyaml:2.6!pom sha256:2773b0e948964d21e37b0e1dcf39025e627b873e0ce6aa2a47e23c374303e0c4",
   "tools.jackson:jackson-bom:3.0.2!pom sha256:8ff9e60dad555f731a751f2148f568dfa86116964f9e87d238e2ba9b57c8d1f4",
 ]
-inputs = "sha256:4fb324d861fdb25f9029b8682e9d1a9281ec49707891b743231748a3976c113a"
+inputs = "sha256:7e965532640fbabd8434e5f54ebb35059e32a94bd6a8201f905b1d1b4fde9c12"
 members = ["."]
-plugin = "quarkus 1.0.0 jk 0.74.2 jar 79acfaf811504ea6"
+plugin = "quarkus 1.0.0 jk 0.74.3 jar 79acfaf811504ea6"
 resolved-by = "quarkus/test-deployment"
