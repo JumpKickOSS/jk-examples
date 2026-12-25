@@ -189,14 +189,11 @@ def stale_first_party_pins():
         if SKIP_DIRS & set(lock.relative_to(ROOT).parts):
             continue
         text = lock.read_text(encoding="utf-8")
-        m = re.search(r'^generated-by = "jk ([^"]+)"', text, re.M)
-        if m and "SNAPSHOT" not in m[1]:
-            writers.add(m[1])
-        # A lock whose graph did not move keeps its generated-by; its starter-pack rows still say
-        # which jk wrote it, as a jk pins them at its own version only.
-        for v in re.findall(r'^source = "pack:java"\nversion = "([^"]+)"', text, re.M):
-            if "SNAPSHOT" not in v:
-                writers.add(v)
+        # A lock's starter-pack rows say which jk wrote it, as a jk pins them at its own version only.
+        for row in re.findall(r'^\[\[pack\.java\.guards\]\]\n((?:[\w-]+ = .*\n)+)', text, re.M):
+            v = re.search(r'^version = "([^"]+)"', row, re.M)
+            if v and 'source = "pack:java"' in row and "SNAPSHOT" not in v[1]:
+                writers.add(v[1])
     if not writers:
         return []
     want = max(writers, key=version_key)
