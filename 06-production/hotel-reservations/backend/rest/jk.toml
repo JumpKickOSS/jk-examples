@@ -17,15 +17,17 @@ aot     = true
 
 # The production image: the default base (a JRE of the project's `java`), a non-root user, and a
 # JEP 514 AOT cache trained by a run of the app inside the image's own JVM.
-[java.image]
-name      = "kestrel-vine-hotels"
-user      = "65532:65532"
-ports     = [8080]
-aot-cache = true
+[image]
+name  = "kestrel-vine-hotels"
+user  = "65532:65532"
+ports = [8080]
 
-[java.image.env]
+[image.env]
 JAVA_OPTS = "-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError"
 LOGGING_STRUCTURED_FORMAT_CONSOLE = "ecs"   # JSON log lines in production; plain text in dev
+
+[java.image]
+aot-cache = true
 
 # The AOT training run alone: no database exists at build time, so skip the migrations (a runtime
 # switch; Spring AOT fixed spring.flyway.enabled at build time) and exit once every bean is up. The

@@ -1,0 +1,11 @@
+pack = "node"
+name = "web"
+description = "The single-page front end the Go server embeds"
+
+[node]
+version = 24
+
+# The Go server's image has this front end in it. This table gives it an image of its own too, on
+# nginx, which hands /api to the host "api".
+[image.files]
+"nginx/api.conf" = "/etc/nginx/site.d/api.conf"

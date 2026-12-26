@@ -151,9 +151,8 @@ uses a Spring annotation (a stub `Component` stands in for Spring) and must be f
 - **Startup.** Spring AOT (`[java.spring-boot] aot = true`) generates bean definitions at build time
   for `jk native -m backend/rest`; a JVM build starts without them, and `jk build` warns so. jOOQ's
   array types and the generated records' constructors, which GraalVM's metadata repository lacks, are
-  in `backend/rest/src/main/resources/META-INF/native-image/`. The image is to carry a JEP 514 AOT
-  cache trained by starting the app inside the image's JVM (not trained by JumpKick 0.74: `jk image`
-  warns `built without [java.image] aot-cache`).
+  in `backend/rest/src/main/resources/META-INF/native-image/`. The image carries a JEP 514 AOT
+  cache trained by starting the app inside the image's JVM.
   The training run has no database, so `[java.image.training-env]` turns migrations off and exits once
   the context has refreshed; the image itself never sees those settings. Migrations are switched by
   `hotel.migrate-on-start` (read at run time) rather than `spring.flyway.enabled`, because Spring AOT

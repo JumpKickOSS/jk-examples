@@ -1,0 +1,6 @@
+pack = "node"
+name = "storefront"
+description = "A SvelteKit server that renders what the Go server answers"
+
+[node]
+version = 24

@@ -14,5 +14,5 @@ jk dev                            # the app, serving the bundle from its build (
 jk image -m app --tarball target/vite-react-image.tar
 ```
 
-Known gap: the image is built without the AOT cache `[java.image] aot-cache` asks for (JumpKick 0.74
-does not train it yet, and `jk image` warns so).
+The image holds the SPA in the app's jar, and the AOT cache `[java.image] aot-cache` asks for: jk trains
+it with the image's own JVM.

@@ -1,0 +1,7 @@
+name = "go-frontends"
+version = "0.1.0"
+
+# The root is the Go server; `web` is a Vite SPA it embeds; `storefront` is a SvelteKit server of its
+# own that asks the Go server for its data.
+[workspace]
+members = [".", "web", "storefront"]

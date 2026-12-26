@@ -18,8 +18,8 @@ One module, every knob the `[java.spring-boot]` plugin has, plus the core `[java
 - `[java.runtime-dependencies] h2` — runtime only.
 - The CycloneDX SBOM jk writes into every jar (`META-INF/sbom/application.cdx.json`) is what the
   actuator's `sbom` endpoint serves: `curl -s localhost:8080/actuator/sbom/application`.
-- `[java.image]` on the default base (a JRE of the project's `java`) with `aot-cache = true`, which
-  JumpKick 0.74 does not train yet (`jk image` warns `built without [java.image] aot-cache`).
+- `[java.image]` on the default base (a JRE of the project's `java`) with `aot-cache = true`: jk
+  trains the cache with the image's own JVM.
 - The `cc.jumpkick.guards:spring` pack in `jk-guards.toml`.
 
 ```sh

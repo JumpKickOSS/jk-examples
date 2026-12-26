@@ -22,7 +22,7 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 |---|---|
 | `01-start/` | One small project per language: the first thing to read. |
 | `02-services/` | Backend services on a framework (Spring Boot, Micronaut, Ktor, Netty). |
-| `03-fullstack/` | A JVM backend beside a front end jk builds as a node module, or the front end alone. |
+| `03-fullstack/` | A JVM or Go backend beside a front end jk builds as a node module, or the front end alone. |
 | `04-clients/` | Apps people run on a device or a desktop: Android, JavaFX. |
 | `05-recipes/` | One jk feature per project: codegen, lint, test tiers, packaging, build logic, migration, supply chain. |
 | `06-production/` | Production-shaped applications that use everything together. |
@@ -56,7 +56,7 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 | `02-services/ktor-petshop/` | Kotlin | Multi-module Ktor + **Koin** + **Exposed** + H2 pet shop — Kotlin workspace dogfood; the `domain` library's sources jar (its Dokka javadoc jar is not built by JumpKick 0.74) and `[java.build-info]`. |
 | `02-services/netty-echo/` | Java | Small Netty echo server on the published `netty-all` (4.2 `MultiThreadIoEventLoopGroup`), an `EmbeddedChannel` handler test and `[java.image]` — lightweight harness seed. |
 
-### 03-fullstack — a JVM backend and a front end
+### 03-fullstack — a backend and a front end
 
 | Dir | Shows |
 |---|---|
@@ -64,7 +64,8 @@ need. `ports/` and `bench/` are validation and measurement, not teaching materia
 | `03-fullstack/vite-react/` | A Boot app serving a Vite + React SPA from its image: `jk new -t …/webapp --frontend vite-react`, the SPA a node module whose bundle the Boot jar carries under `static/`. |
 | `03-fullstack/two-frontends/` | One Boot API, a Vite admin SPA and a Next storefront that both call it (Vite's proxy, a Next `rewrites()`); `jk dev -m app` runs the API serving the admin bundle (JumpKick 0.74 runs one program per session and infers no front-end dev server). |
 | `03-fullstack/vite-sidecar/` | `[java.node] dir = "web"`: a Vite front end as a node build of the JVM module, its bundle in the jar under `static/`, and `[dev] ready` gating `jk dev`'s front door. |
-| `03-fullstack/angular/` | An Angular SPA as a node module: `ng build` and `ng test` (Vitest) as jk steps, inferred from `angular.json`; `[java.image] kind = "static"` ships it on nginx. |
+| `03-fullstack/go-frontends/` | **A Go server and two front ends**: a Vite SPA embedded in the program and a SvelteKit server that calls it; one `jk image` for all, the SPA inside the Go image or on nginx. |
+| `03-fullstack/angular/` | An Angular SPA as a node module: `ng build` and `ng test` (Vitest) as jk steps, inferred from `angular.json`; `jk image` ships it on nginx. |
 | `03-fullstack/next-standalone/` | A Next.js standalone server as a node module: `jk build`, `jk run`, a distroless Node.js image. |
 | `03-fullstack/sveltekit-node/` | SvelteKit on adapter-node: a Node.js server `jk run` starts and `jk image` ships. |
 
@@ -159,9 +160,7 @@ benchmarks are not members.
   Grails, a front end). `jk guard` is clean everywhere; where a scenario has tests, the built-in
   `integration` suite and one `[test.suites.<tag>]` per other cost tag give every tagged test
   exactly one tier (`jk test -s <tag>`).
-- **`[java.image]`** on the default base (a JRE of the project's `java`) with `aot-cache = true` on every runnable service
-  (JumpKick 0.74 does not train an image's AOT cache yet: `jk image` warns `built without
-  [java.image] aot-cache`).
+- **`[java.image]`** on the default base (a JRE of the project's `java`) with `aot-cache = true` on every runnable service.
 - **Agent files at every scenario root**, written by `jk agents`: `AGENTS.md` with jk's section
   between the `<!-- BEGIN:jumpkick … -->` and `<!-- END:jumpkick -->` markers, `CLAUDE.md` importing it, and
   `.mcp.json` plus `.claude/settings.json` registering `jk mcp` and jk's hook. jk owns the section

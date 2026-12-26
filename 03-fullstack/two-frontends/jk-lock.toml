@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:c7ca29600221c0fcdc937245b5021230bc271872072ff8984e48893d29ca5e57"
+java = "sha256:10a3e122628658539ff74d289b3fae008e66eed3ab2ca388eaf0c46a1c204c19"
 
 [pack.java]
 platforms = [

@@ -40,7 +40,7 @@ jk build                                      # Node.js, the bundle and its Vite
 unzip -l target/app/app-0.1.0-SNAPSHOT.jar | grep static/index.html
 java -jar target/app/app-0.1.0-SNAPSHOT.jar   # http://localhost:8080/ and /about and /api/hello
 jk guard                                      # spring + monorepo packs
-jk image -m app                               # optional: JRE 25 image (no AOT cache in JumpKick 0.74)
+jk image -m app                               # optional: JRE 25 image, the SPA inside, with a trained AOT cache
 ```
 
 ## Two live loops with one command

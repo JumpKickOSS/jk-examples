@@ -19,7 +19,7 @@ jk build
 jk test
 jk run             # then: curl -s localhost:8080/hello
 jk guard
-jk image           # optional: an OCI image (no AOT cache in JumpKick 0.74)
+jk image           # optional: an OCI image with a trained AOT cache
 jk native          # optional: GraalVM native executable, then ./target/hello-http
 ```
 
