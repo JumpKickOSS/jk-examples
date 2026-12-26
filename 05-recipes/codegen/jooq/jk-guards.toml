@@ -2,16 +2,3 @@
 # lists its rules. Add your own [guards.<id>] tables below; exempt a site with `allow` and a reason.
 [guards]
 extends = ["cc.jumpkick.guards:library:0.74.3"]
-
-# Generated code: the generator owns these packages and writes no @NullMarked package-info.
-[[guards.null-marked-packages.allow]]
-in     = "com.acme.jooq"
-reason = "the jOOQ classes the codegen step writes from the migrations; the generator does not annotate them, and a package-info in src would mark code it owns"
-
-[[guards.null-marked-packages.allow]]
-in     = "com.acme.jooq.tables"
-reason = "the jOOQ classes the codegen step writes from the migrations; the generator does not annotate them, and a package-info in src would mark code it owns"
-
-[[guards.null-marked-packages.allow]]
-in     = "com.acme.jooq.tables.records"
-reason = "the jOOQ classes the codegen step writes from the migrations; the generator does not annotate them, and a package-info in src would mark code it owns"
