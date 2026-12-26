@@ -13,7 +13,7 @@ version = 25
 main = "dev.jkexamples.talks.Application"
 
 [java.quarkus]
-version = "3.40.1.2"
+version = "4.0.2.1"
 
 [java.dependencies]
 quarkus-rest-jackson          = { group = "io.quarkus", name = "quarkus-rest-jackson" }
@@ -27,9 +27,9 @@ quarkus-smallrye-health       = { group = "io.quarkus", name = "quarkus-smallrye
 # src/test: plain JUnit, no container. src/integration (`jk test -g`): @QuarkusTest on a PostgreSQL
 # that Quarkus Dev Services starts in Docker or Podman.
 [java.test-dependencies]
-quarkus-junit5 = { group = "io.quarkus", name = "quarkus-junit5" }
-rest-assured   = { group = "io.rest-assured", name = "rest-assured" }
-assertj-core   = "3.27.7"
+quarkus-junit = { group = "io.quarkus", name = "quarkus-junit" }
+rest-assured  = { group = "io.rest-assured", name = "rest-assured" }
+assertj-core  = "3.27.7"
 
 [java.native]
 enabled = true
