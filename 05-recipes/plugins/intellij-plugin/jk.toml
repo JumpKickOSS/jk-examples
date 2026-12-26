@@ -1,5 +1,5 @@
 # An IntelliJ Platform plugin: compiled against the platform modules it names, tested in a headless IDE,
-# packaged as the zip an IDE installs from disk (target/sort-lines-1.0.0.zip).
+# packaged as the zip an IDE installs from disk (target/sort-lines-1.0.0-SNAPSHOT.zip).
 
 name    = "sort-lines"
 version = "1.0.0"

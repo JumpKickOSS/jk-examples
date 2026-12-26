@@ -35,7 +35,7 @@ committed lock serves Linux, macOS and Windows.
 
 ## One jar to hand someone
 
-Add `assembly = true` under `[java.application]` and `jk build` also writes `target/loans-0.1.0-all.jar`,
+Add `assembly = true` under `[java.application]` and `jk build` also writes `target/loans-0.1.0-SNAPSHOT-all.jar`,
 which runs with `java -jar`. JavaFX then loads from the classpath, so the main class has to be one
 that does not extend `Application`; that's what `Launcher` is for. With a fat jar present,
 `jk run` starts that instead.

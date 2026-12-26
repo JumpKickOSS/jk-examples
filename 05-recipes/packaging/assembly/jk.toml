@@ -7,7 +7,7 @@ version = 25
 
 [java.application]
 main     = "demo.App"
-assembly = true # also writes target/assembly-0.0.1-all.jar
+assembly = true # also writes target/assembly-0.0.1-SNAPSHOT-all.jar
 
 # Bundled into the fat jar — main hashes with it, so the jar cannot run without it.
 [java.dependencies]
