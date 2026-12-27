@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:b4cfcc91dcc426a38130d526411742c5d666a5ecbd5e4a03a248a5314510e5a6"
+java = "sha256:1af5a4be89c0cc66037027733eab46f081219d053717a46929110597ae60230f"
 
 [pack.java]
 platforms = [
@@ -483,7 +483,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["processor"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
@@ -492,12 +492,12 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:13e03e435fd193f273593db1aaad585d145465caa922564fa40307a7ba01830b"
+digest = "sha256:a61b494a3017f8cb722fafb10723b4b30067353486453f7642ad15a8fd1cb7d0"
 
 [[pack.java.tool]]
 name = "com.h2database:h2"
-version = "2.5.250"
-checksum = "sha256:82a80a2ac06901b03cdb233c663d21c4f49c884bf6d0cf85022729e8db9ab86f"
+version = "2.6.260"
+checksum = "sha256:f56d88d44918981255857ae400f0df7f81cc4b085dd93b0aedccd76f76b9dbc7"
 members = ["."]
 
 [[pack.java.tool]]
@@ -534,7 +534,7 @@ members = ["."]
 name = "org.jooq:jooq-codegen"
 version = "3.21.9"
 closure = [
-  "com.h2database:h2:2.5.250",
+  "com.h2database:h2:2.6.260",
   "io.r2dbc:r2dbc-spi:1.0.0.RELEASE",
   "jakarta.activation:jakarta.activation-api:2.1.3",
   "jakarta.xml.bind:jakarta.xml.bind-api:4.0.2",
@@ -545,7 +545,7 @@ closure = [
   "org.reactivestreams:reactive-streams:1.0.3",
 ]
 members = ["."]
-with = ["org.jooq:jooq-meta-extensions:3.21.9", "com.h2database:h2:2.5.250"]
+with = ["org.jooq:jooq-meta-extensions:3.21.9", "com.h2database:h2:2.6.260"]
 
 [[pack.java.tool]]
 name = "org.jooq:jooq-meta"

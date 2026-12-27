@@ -50,7 +50,7 @@ docker run --rm -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://db:5432/talks qua
   `[java.test-dependencies]` only.
 - Tiers by directory: logic in `src/test`, anything that needs a container in `src/integration`.
 - `[java.native] enabled = true` asks for a native build under `jk native` without changing what
-  `jk build` ships. JumpKick 0.74 does not run Quarkus's own native build yet and refuses.
+  `jk build` ships. JumpKick 0.75 does not run Quarkus's own native build yet and refuses.
 
 ## Validates
 

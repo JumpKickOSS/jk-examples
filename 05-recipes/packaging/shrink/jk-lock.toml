@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:66e2a6815e3c05b87604486f1c38e5d5846c45731245a81883cc44ace57d1fd6"
+java = "sha256:93b787d9c706f51357c184a929ed5f8df795fa013edc30e770827b2e5a84cd78"
 
 [pack.java]
 platforms = [
@@ -461,7 +461,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["processor"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
@@ -470,10 +470,10 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:cd9fc5d670049f7d0a5da7aa257cfa260bb6814fa2ee0c8f0c90f133ddc1ee83"
+digest = "sha256:59f71ec4ed9e2e95d5cf0baf380b21d3dd76f2286fa3112edfe10e646566a598"
 
 [[pack.java.tool]]
 name = "com.android.tools:r8"
-version = "9.5.28"
-checksum = "sha256:38a9ffaaebbd17d1514e3ecbff5a85b989bb13c551b9e224c7409514eea84ff5"
+version = "9.6.3"
+checksum = "sha256:1b6a1ae2e088c7821256c71e1e5df7b0d0b1e4ed397bede779bfe116754895ac"
 members = ["."]

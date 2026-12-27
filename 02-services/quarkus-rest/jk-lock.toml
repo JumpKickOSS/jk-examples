@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:12ddefb21bdd0971be416258b861e96be939c4ce7b8d4949831723a640da8f48"
+java = "sha256:1cef53098c8f0e730e7bb280476599f98454ba6a11e059907a41a088d936a77e"
 
 [pack.java]
 platforms = [
@@ -4522,16 +4522,16 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["main"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:quarkus"
 root = "."
-sha256 = "585664c14dbf97a313422d54fccafef5db9ed6501fcfdd50844d6231252622c6"
+sha256 = "2aab7be7bf9e5ccc165d7e6f9734ecc0ef7a553a1919833a762058477d5efe2e"
 source = "pack:java"
 
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:1ebcb0658439a168891df5094d7e52e39869492284004fada4e3988f5b830ffb"
+digest = "sha256:d457b6752aabf661ccc30475d2456a935aea390511d24f1f927a74f7e90eab08"
 
 [pack.java.members.".".native]
 checksum = "sha256:5e6e2c1334224ca1580d1d1f675e600a61dd3035d199c25f853594d6ec30fb0b"
@@ -5972,9 +5972,9 @@ closure = [
   "tools.jackson:jackson-bom:3.1.8!pom sha256:7d30fd957d415689e8684c887a742d11236d5166813ac87302dffa4787ea81c8",
   "tools.jackson:jackson-bom:3.1.9!pom sha256:a5faffad416b0a27d223df3cddb52d856c07557928ba745c2f9397158fd61739",
 ]
-inputs = "sha256:1677a2b9016715e1788ed708ee23e62296aa709d4663cca32a9577fd0323f285"
+inputs = "sha256:5b2ab5bbac8060b854198a8f8de2ae24dedf0e96fca76c300fc0504c43b7d4cb"
 members = ["."]
-plugin = "quarkus 1.0.0 jk 0.74.3-SNAPSHOT jar 4c3d64c8b108ed23"
+plugin = "quarkus 1.0.0 jk 0.75.0 jar eb69e7b6e5bd829f"
 resolved-by = "quarkus/deployment"
 
 [[pack.java.tool]]
@@ -7001,7 +7001,7 @@ closure = [
   "tools.jackson:jackson-bom:3.1.9!pom sha256:a5faffad416b0a27d223df3cddb52d856c07557928ba745c2f9397158fd61739",
   "tools.jackson:jackson-bom:3.2.3!pom sha256:ad181b150b3f22bcf8ead7227d51ccc09e610c457c8bcc97d8958d2439ef16ec",
 ]
-inputs = "sha256:e4233f5639275a4d763ab4c34bc0f9dd3ee89da43800d24b999bcc89821cfdea"
+inputs = "sha256:23e3fb579f742e625422aae5e0f7c9bd4e83a66f9dae44eb5e45b8e3e8ffc149"
 members = ["."]
-plugin = "quarkus 1.0.0 jk 0.74.3-SNAPSHOT jar 4c3d64c8b108ed23"
+plugin = "quarkus 1.0.0 jk 0.75.0 jar eb69e7b6e5bd829f"
 resolved-by = "quarkus/test-deployment"

@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:ed2c2ffd82ed6f057f9f857d3107d35a90a419aaceee57b1f622c44cde239abc"
+java = "sha256:63c7a4163e1a53ceb92aea4cc3ac7e7482c31c4449eec8a754f4aa9b87815d6a"
 
 [pack.java]
 platforms = [
@@ -1282,6 +1282,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 name = "org.xmlunit:xmlunit-core:jar:"
 version = "2.11.0"
 checksum = "sha256:50970e6069c21182689eb44ae9f8193970e080b6f37fc13f22aa4201cca2dfe4"
+deps = ["jakarta.xml.bind:jakarta.xml.bind-api:jar:@4.0.5"]
 licenses = ["Apache-2.0"]
 pinned-by = "org.springframework.boot:spring-boot-dependencies:4.1.2"
 source = "central+https://repo.maven.apache.org/maven2/"
@@ -1327,7 +1328,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["main"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:spring"
 root = "."
 sha256 = "0db8c7ca1d70b172f23982d1edb646eb7f466adb085707cdd937b440a23e3e3d"
@@ -1336,7 +1337,7 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:d7b7f48a32e50125e5d5ea7fd7d83637cf75a72cee60ccff486dc677010a1ab3"
+digest = "sha256:be7635958b4c4639de5ca01009a11d47f15eb10fa31b6672f02cae808c4ae1b4"
 
 [[pack.java.tool]]
 name = "org.openapitools:openapi-generator-cli"

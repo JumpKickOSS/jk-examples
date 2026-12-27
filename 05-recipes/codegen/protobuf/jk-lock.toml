@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:cb5e0eb307efa0561935db002b210892ad4547a2ffd5e05bc7712b522f06cf41"
+java = "sha256:117344c2303df79c6c61d77e84bd9a6b37f1ceb1c05d43302706d525a7abb5a8"
 
 [pack.java]
 platforms = [
@@ -77,7 +77,7 @@ licenses = ["Apache-2.0"]
 source = "central+https://repo.maven.apache.org/maven2/"
 
 [pack.java.artifact.members]
-"." = ["main", "test"]
+"." = ["test"]
 
 [[pack.java.artifact]]
 name = "org.junit.jupiter:junit-jupiter-api:jar:"
@@ -194,7 +194,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["test"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
@@ -203,7 +203,7 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:919eadafbaa4755fb2dac49285b360392c1f48e019e10218f9e4a95a6d72e618"
+digest = "sha256:3069659e035b1c53f1147692239db97656a5345ac267399ee1366547e70b5f08"
 kotlin = "2.4.21"
 
 [[pack.java.tool]]

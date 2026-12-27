@@ -2755,7 +2755,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:2d6f8a780ddb672001ca5f9ad5225c26d989a7964829664298fb1c2d71f6e93a"
+digest = "sha256:4c6eefcfc2b23dbe8cdb8fa2439d4adeda510c1510a6d5e74e86b43d15b41a7b"
 
 [[pack.java.tool]]
 name = "org.apache.groovy:groovy"
@@ -2771,6 +2771,6 @@ members = ["."]
 
 [[pack.java.tool]]
 name = "org.springframework.boot:spring-boot-loader"
-version = "4.2.1"
-checksum = "sha256:5af7d8198bd116a4c9e1744f6e6eb135b9bfa0717127e3f33d7ba43061adcc88"
+version = "4.1.1"
+checksum = "sha256:44b15032ec77953fe1eaa7a895f2a7e0309ebe6556ea62abd289018a57031724"
 members = ["."]

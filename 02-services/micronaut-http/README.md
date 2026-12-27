@@ -7,8 +7,7 @@ Minimal Micronaut service on the built-in `[java.micronaut]` plugin. It demonstr
 - `assembly = true` — one runnable fat jar (Maven shade parity).
 - A bare `[java.native]` — `jk native` builds a GraalVM executable at `target/hello-http` (about a
   minute and a half; `jk build` stays on the JVM). The plugin supplies Micronaut's native-image
-  arguments; Micronaut AOT is not run by JumpKick 0.74 (`jk build` warns `built without [micronaut]
-  step micronaut-aot`).
+  arguments; JumpKick does not run Micronaut AOT.
 - `[java.image]` on the default base (a JRE of the project's `java`) with `aot-cache = true` — `jk image` writes a shippable container.
 - `@MicronautTest` with `@Client("/")` as the smoke test, in the default suite: the one
   `jk test` runs, beside the `integration` suite and the `[test.suites.<tag>]` tiers.
@@ -28,4 +27,3 @@ jk native          # optional: GraalVM native executable, then ./target/hello-ht
 `HOSTNAME` your shell exports; where that name does not resolve to this machine (Fedora and RHEL
 export it), the injected client waits on a socket nothing answers.
 
-Optional deploy optimization, not for every edit cycle: `[java.micronaut] aot = true`.

@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:6d0f5ae7d021f1e334ba206288bbca0f5561d0c4d846c0425d727c42f171bbc0"
+java = "sha256:de2ef83a37216ab2b9f5257b0330de646d7ea365bebf654662123436328f1703"
 
 [pack.java]
 platforms = [
@@ -2605,7 +2605,7 @@ transport-native-epoll = ["main"]
 transport-native-kqueue = ["main"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:monorepo"
 root = "."
 sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"

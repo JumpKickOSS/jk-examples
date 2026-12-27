@@ -1112,61 +1112,8 @@ source = "central+https://repo.maven.apache.org/maven2/"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:c86970b50a92aa668234f045924803f1abae1efdfb3b09eeff8c602b0bd97705"
+digest = "sha256:7768aead8b5d2821537328d3e1046280e4f33964562412153b0cf8b5f64bf3ce"
 
 [pack.java.members.".".native]
 checksum = "sha256:5e6e2c1334224ca1580d1d1f675e600a61dd3035d199c25f853594d6ec30fb0b"
 metadata-repository = "1.1.21"
-
-[[pack.java.tool]]
-name = "com.squareup:javapoet"
-version = "1.13.0"
-checksum = "sha256:4c7517e848a71b36d069d12bb3bf46a70fd4cda3105d822b0ed2e19c00b69291"
-members = ["."]
-
-[[pack.java.tool]]
-name = "info.picocli:picocli"
-version = "4.7.7"
-checksum = "sha256:f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8"
-members = ["."]
-
-[[pack.java.tool]]
-name = "io.micronaut.aot:micronaut-aot-api"
-version = "3.1.0"
-checksum = "sha256:560f75c3d547918a4fdc242618320eba579fa16a202fd9787fd51f5a4b7fc47e"
-members = ["."]
-
-[[pack.java.tool]]
-name = "io.micronaut.aot:micronaut-aot-cli"
-version = "3.1.0"
-checksum = "sha256:e9e29937968eb36d3c7bd7b255b7e57f79b5178bff3f9c7e5ac38a791b70f99c"
-members = ["."]
-
-[[pack.java.tool]]
-name = "io.micronaut.aot:micronaut-aot-cli"
-version = "3.1.0"
-closure = [
-  "com.squareup:javapoet:1.13.0",
-  "info.picocli:picocli:4.7.7",
-  "io.micronaut.aot:micronaut-aot-api:3.1.0",
-  "io.micronaut.aot:micronaut-aot-cli:3.1.0",
-  "io.micronaut.aot:micronaut-aot-core:3.1.0",
-  "io.micronaut.aot:micronaut-aot-std-optimizers:3.1.0",
-]
-members = ["."]
-with = [
-  "io.micronaut.aot:micronaut-aot-api:3.1.0",
-  "io.micronaut.aot:micronaut-aot-std-optimizers:3.1.0",
-]
-
-[[pack.java.tool]]
-name = "io.micronaut.aot:micronaut-aot-core"
-version = "3.1.0"
-checksum = "sha256:e000cdfda82659f6c1dbab447645757b8417434b7a2b24b97654ba35888961ec"
-members = ["."]
-
-[[pack.java.tool]]
-name = "io.micronaut.aot:micronaut-aot-std-optimizers"
-version = "3.1.0"
-checksum = "sha256:f87dd07b327b95518b2a20c03ee28c52eab73adfaef72df1f6a2eeeb5464408f"
-members = ["."]

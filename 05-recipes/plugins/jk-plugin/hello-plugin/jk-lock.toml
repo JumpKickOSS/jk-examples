@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:98c3d316551347a4d5cb51398fddc80f83afb72bf6cbd9d02878b58ac5c671dc"
+java = "sha256:4616ecedc76376b61cb6793251193a4db6ed399eee83ae0a6a9d365a4c67ecf4"
 
 [pack.java]
 platforms = [
@@ -16,8 +16,8 @@ platforms = [
 
 [[pack.java.artifact]]
 name = "cc.jumpkick:jk-host:jar:"
-version = "0.74.3"
-checksum = "sha256:31f3a7192bcdf8924beb20cbf807622491b807159dae47910a6154f3cb90661b"
+version = "0.75.0"
+checksum = "sha256:ade309499651ada7a802c40e6adbf696eb08b891aa6bc1baedafafd9622277f0"
 deps = ["org.jspecify:jspecify:jar:@1.0.1"]
 licenses = ["Apache-2.0"]
 source = "jumpkick+https://jumpkick.build/repo/"
@@ -27,9 +27,9 @@ source = "jumpkick+https://jumpkick.build/repo/"
 
 [[pack.java.artifact]]
 name = "cc.jumpkick:jk-plugin-sdk:jar:"
-version = "0.74.3"
-checksum = "sha256:3747100051a81dd07e9213532dac2083e75b8b032397cdd44ae9b1646186649d"
-deps = ["cc.jumpkick:jk-host:jar:@0.74.3"]
+version = "0.75.0"
+checksum = "sha256:9a83007e8d3ba6d043fa4935c44b5f1739742f0144f4d80575bf6f7fea922ae1"
+deps = ["cc.jumpkick:jk-host:jar:@0.75.0"]
 licenses = ["Apache-2.0"]
 source = "jumpkick+https://jumpkick.build/repo/"
 
@@ -473,7 +473,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["processor"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
@@ -482,4 +482,4 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:1b7f76fba793d62facdee41fc2d94806ba85517aea30708bdd8eca32ec60a057"
+digest = "sha256:3f32afebcc38752e6750cc86df08203b67e72a35f3ce1c2d7629fd22ec6c336a"

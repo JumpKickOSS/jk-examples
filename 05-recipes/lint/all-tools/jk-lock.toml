@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:2462a3b44cc51487b297e2b377e56c1e4d5e2f3caff875e45fc0a389a329b7b9"
+java = "sha256:b9015d421712490bcc60d1ceb106f155f419029351828c1f7d026ee21737cff0"
 
 [pack.java]
 platforms = [
@@ -170,7 +170,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["test"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:library"
 root = "."
 sha256 = "9f57ed62ff5afedfc9400f25808e8eaf6a5bcce529ea239884c4284b2c0b5fec"
@@ -179,13 +179,19 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:aee5bcd9c5887f3f1b889066f8c144350c82a63ceee3eaf7c1006e3c6115e56d"
+digest = "sha256:b50ba9f2dbb02c9c1284dfa13f6c57f39ce640254d2b2eef68145b5a3d77dfb6"
 kotlin = "2.4.21"
 
 [[pack.java.tool]]
 name = "com.github.oowekyala.ooxml:nice-xml-messages"
 version = "3.1"
 checksum = "sha256:0b4ceb5b8362d43c9c6c49b1bd57f1c5da54d3c5c7c305fa39c0a04462bb4799"
+members = ["."]
+
+[[pack.java.tool]]
+name = "com.github.oowekyala:fx-live-templates"
+version = "1.0"
+checksum = "sha256:d54061073e4e99ee8a5296e52b469d0f5c4dd5b52d55cd36e278177a7b04bd7a"
 members = ["."]
 
 [[pack.java.tool]]
@@ -250,6 +256,12 @@ checksum = "sha256:2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c
 members = ["."]
 
 [[pack.java.tool]]
+name = "com.google.code.gson:gson"
+version = "2.15.0"
+checksum = "sha256:96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"
+members = ["."]
+
+[[pack.java.tool]]
 name = "com.google.errorprone:error_prone_annotations"
 version = "2.48.0"
 checksum = "sha256:b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855"
@@ -262,6 +274,12 @@ checksum = "sha256:4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cd
 members = ["."]
 
 [[pack.java.tool]]
+name = "com.google.errorprone:error_prone_annotations"
+version = "2.52.0"
+checksum = "sha256:24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4"
+members = ["."]
+
+[[pack.java.tool]]
 name = "com.google.guava:failureaccess"
 version = "1.0.3"
 checksum = "sha256:cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
@@ -269,8 +287,8 @@ members = ["."]
 
 [[pack.java.tool]]
 name = "com.google.guava:guava"
-version = "33.7.1-jre"
-checksum = "sha256:796d8e28ac64e83a47c4c5935a8fecc4682650a04bbdead738ef0f5a3a0e6c46"
+version = "33.8.0-jre"
+checksum = "sha256:97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161"
 members = ["."]
 
 [[pack.java.tool]]
@@ -287,34 +305,34 @@ members = ["."]
 
 [[pack.java.tool]]
 name = "com.puppycrawl.tools:checkstyle"
-version = "14.3.0"
-checksum = "sha256:131555de8f1621b3058249c782982f201adca22372cdecc96b8b1f5435d91796"
+version = "14.5.0"
+checksum = "sha256:9446483b60cfce75a84c53efad13c921ffbf909fc219f560c4c6fd0b001fc417"
 members = ["."]
 
 [[pack.java.tool]]
 name = "com.puppycrawl.tools:checkstyle"
-version = "14.3.0"
+version = "14.5.0"
 closure = [
   "com.google.code.findbugs:jsr305:3.0.2",
-  "com.google.errorprone:error_prone_annotations:2.50.0",
+  "com.google.errorprone:error_prone_annotations:2.52.0",
   "com.google.guava:failureaccess:1.0.3",
-  "com.google.guava:guava:33.7.1-jre",
+  "com.google.guava:guava:33.8.0-jre",
   "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
   "com.google.j2objc:j2objc-annotations:3.1",
-  "com.puppycrawl.tools:checkstyle:14.3.0",
+  "com.puppycrawl.tools:checkstyle:14.5.0",
   "commons-beanutils:commons-beanutils:1.11.0",
   "commons-collections:commons-collections:3.2.2",
   "commons-logging:commons-logging:1.4.0",
   "info.picocli:picocli:4.7.7",
-  "net.sf.saxon:Saxon-HE:12.9",
+  "net.sf.saxon:Saxon-HE:13.1",
   "org.antlr:antlr4-runtime:4.13.2",
   "org.javassist:javassist:3.28.0-GA",
   "org.jspecify:jspecify:1.0.1",
   "org.reflections:reflections:0.10.2",
   "org.slf4j:slf4j-api:2.0.20",
   "org.slf4j:slf4j-simple:2.0.20",
-  "org.xmlresolver:xmlresolver:5.3.3",
-  "org.xmlresolver:xmlresolver:5.3.3:data",
+  "org.xmlresolver:xmlresolver:6.1.0",
+  "org.xmlresolver:xmlresolver:6.1.0:data",
 ]
 members = ["."]
 
@@ -573,37 +591,48 @@ members = ["."]
 
 [[pack.java.tool]]
 name = "net.sf.saxon:Saxon-HE"
-version = "12.9"
-checksum = "sha256:8f3a9216a537367132293eacbba9df062eace8f8b16a184af59e2e4839d4cd41"
+version = "13.1"
+checksum = "sha256:91986ee8d80c4bafce10decfff01e618c00bd6368f0103da59b2b88b19cf75d3"
 members = ["."]
 
 [[pack.java.tool]]
 name = "net.sourceforge.pmd:pmd-cli"
-version = "7.28.0"
-checksum = "sha256:fbcbb4984aaac8214a1cfa4492e0d81764ed15bf964a35c47b25ee484562b50a"
+version = "7.30.0"
+checksum = "sha256:bd965f95f43813adcdf302f9f211a7877ff02853366389bbc420fb582e268fc3"
 members = ["."]
 
 [[pack.java.tool]]
 name = "net.sourceforge.pmd:pmd-cli"
-version = "7.28.0"
+version = "7.30.0"
 closure = [
   "com.github.oowekyala.ooxml:nice-xml-messages:3.1",
-  "com.google.code.gson:gson:2.14.0",
-  "com.google.errorprone:error_prone_annotations:2.48.0",
+  "com.github.oowekyala:fx-live-templates:1.0",
+  "com.google.code.gson:gson:2.15.0",
+  "com.google.errorprone:error_prone_annotations:2.50.0",
+  "commons-io:commons-io:2.22.0",
   "info.picocli:picocli:4.7.7",
   "me.tongfei:progressbar:0.10.2",
   "net.sf.saxon:Saxon-HE:12.10",
-  "net.sourceforge.pmd:pmd-cli:7.28.0",
-  "net.sourceforge.pmd:pmd-core:7.28.0",
-  "net.sourceforge.pmd:pmd-designer:7.19.3",
-  "net.sourceforge.pmd:pmd-java:7.28.0",
+  "net.sourceforge.pmd:pmd-cli:7.30.0",
+  "net.sourceforge.pmd:pmd-core:7.30.0",
+  "net.sourceforge.pmd:pmd-designer:7.30.0",
+  "net.sourceforge.pmd:pmd-java:7.30.0",
   "org.antlr:antlr4-runtime:4.13.2",
-  "org.apache.commons:commons-lang3:3.20.0",
+  "org.apache.commons:commons-lang3:3.22.0",
   "org.checkerframework:checker-qual:3.55.1",
+  "org.controlsfx:controlsfx:11.2.6",
+  "org.fxmisc.flowless:flowless:0.6",
+  "org.fxmisc.richtext:richtextfx:0.9.3",
+  "org.fxmisc.undo:undofx:2.1.0",
+  "org.fxmisc.wellbehaved:wellbehavedfx:0.3.3",
   "org.jline:jline-native:3.29.0",
   "org.jline:jline-terminal:3.29.0",
-  "org.ow2.asm:asm:9.10.1",
+  "org.kordamp.ikonli:ikonli-core:2.4.0",
+  "org.kordamp.ikonli:ikonli-fontawesome5-pack:2.4.0",
+  "org.kordamp.ikonli:ikonli-javafx:2.4.0",
+  "org.ow2.asm:asm:9.11.1",
   "org.pcollections:pcollections:4.0.2",
+  "org.reactfx:reactfx:2.0-M5",
   "org.slf4j:jul-to-slf4j:1.7.36",
   "org.slf4j:slf4j-api:1.7.36",
   "org.slf4j:slf4j-simple:1.7.36",
@@ -611,24 +640,24 @@ closure = [
   "org.xmlresolver:xmlresolver:5.3.3:data",
 ]
 members = ["."]
-with = ["net.sourceforge.pmd:pmd-java:7.28.0"]
+with = ["net.sourceforge.pmd:pmd-java:7.30.0"]
 
 [[pack.java.tool]]
 name = "net.sourceforge.pmd:pmd-core"
-version = "7.28.0"
-checksum = "sha256:6bfcd22b89b85589ade100545202e2eaf881e1ce664e5c7c0c21d06d9c1dc673"
+version = "7.30.0"
+checksum = "sha256:73ed5784d49506129741c00985c118c3c9ea962362d4648a9f5aff402e1afd8d"
 members = ["."]
 
 [[pack.java.tool]]
 name = "net.sourceforge.pmd:pmd-designer"
-version = "7.19.3"
-checksum = "sha256:4a0e0569413ab62f1c6feef6a6243dcbbeb9f095fd4a990b528d4acfb90641b4"
+version = "7.30.0"
+checksum = "sha256:e2138e04d3adf8ff4c410ad3b461f5046464840b27ea7569ea2ff73f3c78a084"
 members = ["."]
 
 [[pack.java.tool]]
 name = "net.sourceforge.pmd:pmd-java"
-version = "7.28.0"
-checksum = "sha256:a25a46e2b1ff7b3f6568a7bd429dd201f474482a4e023a636b45a6af667b2f51"
+version = "7.30.0"
+checksum = "sha256:0668fe216ababa2f2484805275f87bff032de8b2ad61de7c9cdec9e1a117ce6a"
 members = ["."]
 
 [[pack.java.tool]]
@@ -645,14 +674,14 @@ members = ["."]
 
 [[pack.java.tool]]
 name = "org.apache.commons:commons-lang3"
-version = "3.20.0"
-checksum = "sha256:69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4"
+version = "3.21.0"
+checksum = "sha256:a2af247ec4db6eb8947e18e23e0433e4871a7c5d0a40e1f92e46ede54ae1defe"
 members = ["."]
 
 [[pack.java.tool]]
 name = "org.apache.commons:commons-lang3"
-version = "3.21.0"
-checksum = "sha256:a2af247ec4db6eb8947e18e23e0433e4871a7c5d0a40e1f92e46ede54ae1defe"
+version = "3.22.0"
+checksum = "sha256:2ea88052c8662bf51874f4159467ba24b040b22dfd54d2596e11936896c76192"
 members = ["."]
 
 [[pack.java.tool]]
@@ -680,9 +709,39 @@ checksum = "sha256:857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745
 members = ["."]
 
 [[pack.java.tool]]
+name = "org.controlsfx:controlsfx"
+version = "11.2.6"
+checksum = "sha256:94b98cc00b40b647f1d768af9fade53e6a544322ad09b430f1061d1bd8e9e469"
+members = ["."]
+
+[[pack.java.tool]]
 name = "org.dom4j:dom4j"
 version = "2.2.0"
 checksum = "sha256:3fae79e081096e1410645eb3557c63b79ca266d510ab479889511109becd1690"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.fxmisc.flowless:flowless"
+version = "0.6"
+checksum = "sha256:500758ee5e1ed4df72cde9393fec9e232e36b5a7c3f28044aab3dc388fbd6c0f"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.fxmisc.richtext:richtextfx"
+version = "0.9.3"
+checksum = "sha256:ef1fe64486f43f0731af1902bf7c00ab7ceacee24f2afe21fe348d72a8d2be3e"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.fxmisc.undo:undofx"
+version = "2.1.0"
+checksum = "sha256:e6395ea14dd522ebe22554b1e4fe6697e61fdda3cacfcedb1755930f80f1ba37"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.fxmisc.wellbehaved:wellbehavedfx"
+version = "0.3.3"
+checksum = "sha256:e291005a8e3233b036450d126cbcd270d5b452397719949519c33c8ba09e257c"
 members = ["."]
 
 [[pack.java.tool]]
@@ -892,15 +951,33 @@ checksum = "sha256:070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683
 members = ["."]
 
 [[pack.java.tool]]
-name = "org.ow2.asm:asm"
-version = "9.10.1"
-checksum = "sha256:ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+name = "org.kordamp.ikonli:ikonli-core"
+version = "2.4.0"
+checksum = "sha256:290da3a9921b5b99eb98b6ba9979046b18f6b1a9271a4f327dea7f0f7c853f0a"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.kordamp.ikonli:ikonli-fontawesome5-pack"
+version = "2.4.0"
+checksum = "sha256:0e2c24653145d4cbe30cb6ec04c09d9b1cda3a532f7e56029cf9036ead656474"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.kordamp.ikonli:ikonli-javafx"
+version = "2.4.0"
+checksum = "sha256:a8497e654f68405d8871cb26823317ecea5b6431e3a2c103f5fc9e802ab65655"
 members = ["."]
 
 [[pack.java.tool]]
 name = "org.ow2.asm:asm"
 version = "9.11"
 checksum = "sha256:5fe3b469b8646e5bc53a897840952d63b712d4923d2a7a26aebc585f1fec7676"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.ow2.asm:asm"
+version = "9.11.1"
+checksum = "sha256:ae4e6e10d59d0a1500317764b21881ad883f8550e33c66e6142f7032c6fb566c"
 members = ["."]
 
 [[pack.java.tool]]
@@ -931,6 +1008,12 @@ members = ["."]
 name = "org.pcollections:pcollections"
 version = "4.0.2"
 checksum = "sha256:2bbeef5797a241300c4f7513cd546239629ed7deda4fc0c31df90bb95f5f13ef"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.reactfx:reactfx"
+version = "2.0-M5"
+checksum = "sha256:bb1fc209cd9c057b17a48033d3794f937ba7a566b3c08b2db8887772769fdd67"
 members = ["."]
 
 [[pack.java.tool]]
@@ -986,4 +1069,17 @@ name = "org.xmlresolver:xmlresolver"
 version = "5.3.3"
 checksum = "sha256:b0c487ad2f3e558be8d829c916d2458d10aca6a5bafa7a4d0524b70845e48a5c"
 classifier = "data"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.xmlresolver:xmlresolver"
+version = "6.1.0"
+checksum = "sha256:1d6e4db99401ae8ba3c390ab7cb4d794a46084e1a36bdcafae91e2338e7c5b0d"
+classifier = "data"
+members = ["."]
+
+[[pack.java.tool]]
+name = "org.xmlresolver:xmlresolver"
+version = "6.1.0"
+checksum = "sha256:bf787a469cfc591e3a896dc8ef388c2c8bce11500cc7d37aed16113728382033"
 members = ["."]

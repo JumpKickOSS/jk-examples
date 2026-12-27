@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:84f0d00558f815a0ea758ffe6894f70e5d1653139b644be8aecbcaa43a4f7d08"
+java = "sha256:84445e07691c12035a459d7e8ade60bf0023c0da6f8af417dc03ad32517aaf69"
 
 [pack.java]
 platforms = [
@@ -1486,6 +1486,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 name = "org.xmlunit:xmlunit-core:jar:"
 version = "2.11.0"
 checksum = "sha256:50970e6069c21182689eb44ae9f8193970e080b6f37fc13f22aa4201cca2dfe4"
+deps = ["jakarta.xml.bind:jakarta.xml.bind-api:jar:@4.0.5"]
 licenses = ["Apache-2.0"]
 pinned-by = "org.springframework.boot:spring-boot-dependencies:4.1.2"
 source = "central+https://repo.maven.apache.org/maven2/"
@@ -1531,7 +1532,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "." = ["main", "test"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:spring"
 root = "."
 sha256 = "0db8c7ca1d70b172f23982d1edb646eb7f466adb085707cdd937b440a23e3e3d"
@@ -1540,7 +1541,7 @@ source = "pack:java"
 [pack.java.members]
 
 [pack.java.members."."]
-digest = "sha256:c12f69aa54df2e9adea34f1285ab5a8e20dcbd00f108d827e8f4fd60ae888075"
+digest = "sha256:28e10111c9400cfdf27641a057ebd4e6466eda68cb85e21574a8779cb0951ca0"
 
 [[pack.java.tool]]
 name = "org.springframework.boot:spring-boot-jarmode-tools"

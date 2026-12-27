@@ -32,6 +32,6 @@ counterpart is `03-fullstack/go-frontends`.
 
 No `[dev.sidecars]` is written. The Java-only jk's root `jk dev` inferred each node module's dev
 server (admin's Vite on 5173, storefront on 3000) beside the app and printed one ready line listing
-both front doors. JumpKick 0.74 does not infer front-end dev servers yet and runs one program per
+both front doors. JumpKick 0.75 does not infer front-end dev servers yet and runs one program per
 session: `jk dev -m app` runs the app (serving admin's bundle from its build, rebuilt and restarted on an
 edit), and a front end's own dev server is declared in `[dev.sidecars]` to run beside it.

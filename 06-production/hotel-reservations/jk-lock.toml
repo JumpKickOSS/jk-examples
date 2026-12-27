@@ -2,7 +2,7 @@
 form = 2
 
 [inputs]
-java = "sha256:3566173c9e1814a0064f217d3dbe89ebfee3f8b168d376c0bee89ddced2c57a7"
+java = "sha256:cea0238979b2d092590365a17f089629102ad158eafd0b1a5c0e4c08ad8b6892"
 
 [pack.java]
 platforms = [
@@ -2598,6 +2598,7 @@ source = "central+https://repo.maven.apache.org/maven2/"
 name = "org.xmlunit:xmlunit-core:jar:"
 version = "2.11.0"
 checksum = "sha256:50970e6069c21182689eb44ae9f8193970e080b6f37fc13f22aa4201cca2dfe4"
+deps = ["jakarta.xml.bind:jakarta.xml.bind-api:jar:@4.0.5"]
 licenses = ["Apache-2.0"]
 pinned-by = "org.springframework.boot:spring-boot-dependencies:4.1.2"
 source = "central+https://repo.maven.apache.org/maven2/"
@@ -2647,14 +2648,14 @@ source = "central+https://repo.maven.apache.org/maven2/"
 "backend/service" = ["main"]
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:spring"
 root = "."
 sha256 = "0db8c7ca1d70b172f23982d1edb646eb7f466adb085707cdd937b440a23e3e3d"
 source = "pack:java"
 
 [[pack.java.guards]]
-version = "0.74.3"
+version = "0.75.0"
 pack = "cc.jumpkick.guards:monorepo"
 root = "."
 sha256 = "08e927acc6ed64672fe162b89237948b3e1b0bb29c00016ad9fefad9ba9f65f7"
@@ -2669,15 +2670,15 @@ digest = "sha256:d914daea1ab9e1b7a55d49c694dade7a933eec7b528e2bfeae22fe7e07cb211
 digest = "sha256:6d7c83ca76e5c95259d761a78131d28f41f376c5211b03ed3c4c8fd0561fc169"
 
 [pack.java.members."backend/rest"]
-digest = "sha256:cc6dc84cff3de3e2fc6df8ade96dba14db13c9c7875285d220d2ef090691d2b1"
+digest = "sha256:6c267937db93df3ebd34d5a76227498c7fb9295ed45021aabf5d1e23c2bd322a"
 
 [pack.java.members."backend/service"]
-digest = "sha256:c6ac6732c5641f0b605dd84d1490604c192cac8198b4f78ac5cf6e8da5345182"
+digest = "sha256:a3d2628a4ca668f2f63cbf0f0e23ebcda96f112043a348ab05e5b716458ddca8"
 
 [[pack.java.tool]]
 name = "com.h2database:h2"
-version = "2.5.250"
-checksum = "sha256:82a80a2ac06901b03cdb233c663d21c4f49c884bf6d0cf85022729e8db9ab86f"
+version = "2.6.260"
+checksum = "sha256:f56d88d44918981255857ae400f0df7f81cc4b085dd93b0aedccd76f76b9dbc7"
 members = ["backend/service"]
 
 [[pack.java.tool]]
@@ -2714,7 +2715,7 @@ members = ["backend/service"]
 name = "org.jooq:jooq-codegen"
 version = "3.21.9"
 closure = [
-  "com.h2database:h2:2.5.250",
+  "com.h2database:h2:2.6.260",
   "io.r2dbc:r2dbc-spi:1.0.0.RELEASE",
   "jakarta.activation:jakarta.activation-api:2.1.3",
   "jakarta.xml.bind:jakarta.xml.bind-api:4.0.2",
@@ -2725,7 +2726,7 @@ closure = [
   "org.reactivestreams:reactive-streams:1.0.3",
 ]
 members = ["backend/service"]
-with = ["org.jooq:jooq-meta-extensions:3.21.9", "com.h2database:h2:2.5.250"]
+with = ["org.jooq:jooq-meta-extensions:3.21.9", "com.h2database:h2:2.6.260"]
 
 [[pack.java.tool]]
 name = "org.jooq:jooq-meta"
