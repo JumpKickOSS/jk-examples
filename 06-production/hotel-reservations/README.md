@@ -134,9 +134,8 @@ The tier is the directory. Guards keep them honest: a test that touches Testcont
 | `dto-only-over-http` | a `@RestController` depends on no domain, jOOQ or service-internal type |
 | `core-is-plain-java` | no Spring, jOOQ or Jakarta in the domain |
 | `jooq-stays-in-service` | SQL lives in the service's repositories |
-| `null-marked` | every backend package is `@NullMarked` (jOOQ's generated package excepted) |
+| `null-marked` | every backend package is `@NullMarked` |
 | `pinned-and-plain` | no Lombok, no floating versions |
-| `containers-are-integration`, `browsers-are-e2e` | expensive tests stay in their tiers |
 | packs `spring`, `monorepo` | Jakarta not javax, no `System.out`, one version per artifact, … |
 
 `jk guard explain <id>` prints any rule with its reason and what to do instead.
