@@ -12,8 +12,8 @@ unzip -l target/shrink-cli-1.0.0-SNAPSHOT-min.jar | grep -c 'org/apache/commons/
 jk guard
 ```
 
-Against the pinned `commons-lang3`, a build writes a 740,652-byte
-`shrink-cli-1.0.0-SNAPSHOT-all.jar` (457 `org/apache/commons/lang3` entries) and a 15,807-byte
+Against the pinned `commons-lang3`, a build writes a 742,311-byte
+`shrink-cli-1.0.0-SNAPSHOT-all.jar` (457 `org/apache/commons/lang3` entries) and a 16,078-byte
 `shrink-cli-1.0.0-SNAPSHOT-min.jar` (2 of them); `java -jar` on the slim jar prints
 `Hello from a shrunk jar`. The numbers move with the pin, which `jk update` moves.
 
